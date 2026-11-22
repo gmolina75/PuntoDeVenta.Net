@@ -4,6 +4,7 @@ using OpenPOS.Presentacion.CAJA;
 using OpenPOS.Presentacion.Configuraciones;
 using OpenPOS.Presentacion.Dashboard;
 using OpenPOS.Presentacion.Inventarios;
+using OpenPOS.Presentacion.Hotel;
 using OpenPOS.Presentacion.Restaurante;
 using OpenPOS.Presentacion.REPORTES;
 using OpenPOS.Presentacion.SunatForms;
@@ -70,7 +71,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
 
             foreach (string boton in botones)
             {
@@ -119,6 +120,10 @@ namespace OpenPOS.Presentacion.Menu
             {
                 Mesas();
             }
+            else if (texto == "Hotel")
+            {
+                Hotel();
+            }
             else if (texto == "Fidelización")
             {
                 Fidelizacion();
@@ -155,6 +160,13 @@ namespace OpenPOS.Presentacion.Menu
         {
             panelVisor.Controls.Clear();
             var ctl = new MapaMesas();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Hotel()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new PanelHabitaciones();
             ctl.Dock = DockStyle.Fill;
             panelVisor.Controls.Add(ctl);
         }

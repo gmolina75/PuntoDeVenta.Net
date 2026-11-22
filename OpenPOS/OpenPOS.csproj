@@ -208,6 +208,8 @@
     <Compile Include="Presentacion\Restaurante\MenuModels.cs" />
     <Compile Include="Presentacion\Restaurante\PanelMesas.cs" />
     <Compile Include="Presentacion\Restaurante\ProgramaFidelizacion.cs" />
+    <Compile Include="Presentacion\Hotel\HotelModels.cs" />
+    <Compile Include="Presentacion\Hotel\PanelHabitaciones.cs" />
     <Compile Include="Presentacion\Dashboard\Panelcontrol.cs">
       <SubType>UserControl</SubType>
     </Compile>
