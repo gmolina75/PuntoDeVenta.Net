@@ -5,6 +5,8 @@ using OpenPOS.Presentacion.Configuraciones;
 using OpenPOS.Presentacion.Dashboard;
 using OpenPOS.Presentacion.Inventarios;
 using OpenPOS.Presentacion.Hotel;
+using OpenPOS.Presentacion.Farmacia;
+using OpenPOS.Presentacion.Minimarket;
 using OpenPOS.Presentacion.Restaurante;
 using OpenPOS.Presentacion.REPORTES;
 using OpenPOS.Presentacion.SunatForms;
@@ -71,7 +73,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Hotel", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
 
             foreach (string boton in botones)
             {
@@ -124,6 +126,14 @@ namespace OpenPOS.Presentacion.Menu
             {
                 Hotel();
             }
+            else if (texto == "Farmacia")
+            {
+                Farmacia();
+            }
+            else if (texto == "Minimarket")
+            {
+                Minimarket();
+            }
             else if (texto == "Fidelización")
             {
                 Fidelizacion();
@@ -167,6 +177,20 @@ namespace OpenPOS.Presentacion.Menu
         {
             panelVisor.Controls.Clear();
             var ctl = new PanelHabitaciones();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Farmacia()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new FrmFarmacia();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Minimarket()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new InventarioMini();
             ctl.Dock = DockStyle.Fill;
             panelVisor.Controls.Add(ctl);
         }

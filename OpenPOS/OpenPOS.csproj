@@ -210,6 +210,14 @@
     <Compile Include="Presentacion\Restaurante\ProgramaFidelizacion.cs" />
     <Compile Include="Presentacion\Hotel\HotelModels.cs" />
     <Compile Include="Presentacion\Hotel\PanelHabitaciones.cs" />
+    <Compile Include="Presentacion\Farmacia\FarmaciaModels.cs" />
+    <Compile Include="Presentacion\Farmacia\InventarioFarmacia.cs" />
+    <Compile Include="Presentacion\Farmacia\FrmFarmacia.cs" />
+    <Compile Include="Presentacion\Minimarket\MinimarketModels.cs" />
+    <Compile Include="Presentacion\Minimarket\InventarioMini.cs" />
+    <Compile Include="Presentacion\Minimarket\VentaMini.cs" />
+    <Compile Include="Presentacion\Minimarket\CompraMini.cs" />
+    <Compile Include="Presentacion\Minimarket\ZonasMini.cs" />
     <Compile Include="Presentacion\Dashboard\Panelcontrol.cs">
       <SubType>UserControl</SubType>
     </Compile>
