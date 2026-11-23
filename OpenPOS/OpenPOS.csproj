@@ -218,6 +218,10 @@
     <Compile Include="Presentacion\Minimarket\VentaMini.cs" />
     <Compile Include="Presentacion\Minimarket\CompraMini.cs" />
     <Compile Include="Presentacion\Minimarket\ZonasMini.cs" />
+    <Compile Include="Presentacion\Bolera\BoleraModels.cs" />
+    <Compile Include="Presentacion\Bolera\PanelCanchas.cs" />
+    <Compile Include="Presentacion\Boleteria\BoleteriaModels.cs" />
+    <Compile Include="Presentacion\Boleteria\PanelBoleteria.cs" />
     <Compile Include="Presentacion\Dashboard\Panelcontrol.cs">
       <SubType>UserControl</SubType>
     </Compile>

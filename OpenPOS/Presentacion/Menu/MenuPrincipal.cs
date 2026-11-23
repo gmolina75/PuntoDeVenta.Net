@@ -7,6 +7,8 @@ using OpenPOS.Presentacion.Inventarios;
 using OpenPOS.Presentacion.Hotel;
 using OpenPOS.Presentacion.Farmacia;
 using OpenPOS.Presentacion.Minimarket;
+using OpenPOS.Presentacion.Bolera;
+using OpenPOS.Presentacion.Boleteria;
 using OpenPOS.Presentacion.Restaurante;
 using OpenPOS.Presentacion.REPORTES;
 using OpenPOS.Presentacion.SunatForms;
@@ -73,7 +75,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
 
             foreach (string boton in botones)
             {
@@ -134,6 +136,14 @@ namespace OpenPOS.Presentacion.Menu
             {
                 Minimarket();
             }
+            else if (texto == "Bolera")
+            {
+                Bolera();
+            }
+            else if (texto == "Boleteria")
+            {
+                Boleteria();
+            }
             else if (texto == "Fidelización")
             {
                 Fidelizacion();
@@ -191,6 +201,20 @@ namespace OpenPOS.Presentacion.Menu
         {
             panelVisor.Controls.Clear();
             var ctl = new InventarioMini();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Bolera()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new PanelCanchas();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Boleteria()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new PanelBoleteria();
             ctl.Dock = DockStyle.Fill;
             panelVisor.Controls.Add(ctl);
         }
