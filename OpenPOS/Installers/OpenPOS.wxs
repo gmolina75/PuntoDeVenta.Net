@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="*" Name="OpenPOS 2026" Language="1033" Version="2026.1.0" Manufacturer="OpenPOS Community" UpgradeCode="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+        <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+        
+        <MediaTemplate />
+        
+        <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="ProgramFilesFolder">
+                <Directory Id="INSTALLFOLDER" Name="OpenPOS">
+                    <Component Id="MainApplication" Guid="*">
+                        <File Id="OpenPOS.exe" Name="openPOS.exe" Source="bin\$(var.Configuration)\openPOS.exe" KeyPath="yes" />
+                    </Component>
+                    
+                    <Component Id="AppConfig" Guid="*">
+                        <File Id="app.config" Name="app.config" Source="app.config" KeyPath="yes" />
+                    </Component>
+                    
+                    <Component Id="License" Guid="*">
+                        <File Id="LICENSE" Name="LICENSE" Source="LICENSE" KeyPath="yes" />
+                    </Component>
+                </Directory>
+            </Directory>
+            
+            <Directory Id="ProgramFiles64Folder">
+                <Directory Id="OPENPOSDATA" Name="OpenPOS">
+                    <Directory Id="DataFolder" Name="Data" />
+                </Directory>
+            </Directory>
+        </Directory>
+        
+        <Feature Id="Complete" Level="1">
+            <ComponentRef Id="MainApplication" />
+            <ComponentRef Id="AppConfig" />
+            <ComponentRef Id="License" />
+        </Feature>
+        
+        <UIRef Id="WixUI_InstallDir" />
+        <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    </Product>
+</Wix>
