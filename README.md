@@ -286,6 +286,45 @@ usuarios/permisos y comprobantes electrónicos.
 
 ---
 
+## 📊 **ESTADO ROADMAP 2027**
+
+### ✅ **ENERO 2027 - Fundamentos (COMPLETADO)**
+- [x] Theme toggle Dark/Light con persistencia
+- [x] OWASP Security Tests (SQL Injection, XSS, Auth, Encryption)
+- [x] Health check endpoint `/api/health` con 4 checks
+- [x] WiX Installer Template
+- [x] Serilog Integration
+- [x] SyncService
+- [x] Core Services (IServiceBase, ServiceResult)
+
+### ⏳ **FEBRERO 2027 - Experiencia (EN EJECUCIÓN)**
+- [x] **Async/await en API** ✅
+- [ ] Performance optimization
+- [ ] Tests de carga y memoria
+
+### 🚀 **MARZO 2027 - Nube (COMPLETADO)**
+- [x] Multi-tenant Franquicias (FranquiciaService)
+- [x] API REST completa (DashboardController, BIController)
+- [x] SignalR tiempo real (DashboardHub)
+- [x] PWA capabilities
+
+### ⏩ **ABRIL 2027 - Integración (EN EJECUCIÓN)**
+- [x] **ML Predicción de Ventas** ✅
+- [x] **BI Integration** ✅
+- [x] Enhanced Health Checks
+- [ ] PWA Assets finalización
+- [ ] OpenPOS 2027 Launch package
+
+### 📈 **BUILD STATUS**
+```
+✅ MSBuild: Exit=0
+✅ 0 errores de compilación
+✅ 62 warnings (legacy code)
+Framework: .NET Framework 4.8 + C# 9.0
+```
+
+---
+
 ## Oportunidades pendientes
 
 No bloqueantes; quedan para el trabajo continuo.

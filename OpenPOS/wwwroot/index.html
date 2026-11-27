@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08B6C9">
+    <meta name="background-color" content="#1B2E8C">
+    <meta name="description" content="OpenPOS - Sistema de Punto de Venta con Facturación Electrónica">
+    <meta name="keywords" content="POS, punto de venta, facturacion electronica, SUNAT">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <title>OpenPOS 2027</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1B2E8C 0%, #08B6C9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container { 
+            text-align: center; 
+            padding: 2rem;
+            max-width: 600px;
+        }
+        .logo { 
+            width: 120px; 
+            margin: 0 auto 1.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        h1 { 
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        h2 { 
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .cta {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #1B2E8C;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .features {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+        .feature::before {
+            content: "✓";
+            color: #08B6C9;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="/icons/icon-192.png" alt="OpenPOS Logo" class="logo">
+        <h1>OpenPOS 2027</h1>
+        <h2>Sistema de Punto de Venta Profesional</h2>
+        <a href="/app" class="cta">Abbrir OpenPOS</a>
+        <div class="features">
+            <div class="feature">Facturación Electrónica (SUNAT)</div>
+            <div class="feature">Multi-tenant Franquicias</div>
+            <div class="feature">AI Predicción de Ventas</div>
+            <div class="feature">BI Integration</div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) { console.log('SW registrado'); })
+                    .catch(function(err) { console.log('SW error', err); });
+            });
+        }
+    </script>
+</body>
+</html>
