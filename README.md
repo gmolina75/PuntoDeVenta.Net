@@ -251,6 +251,41 @@ usuarios/permisos y comprobantes electrónicos.
 
 ---
 
+## ✅ Estado Sprint 1 2027 (COMPLETADO)
+
+### Funcionalidades entregadas:
+
+| ✅ Item | Estado | Detalle |
+|---|---|---|
+| **Theme Toggle** | ✅ Completo | Dark/Light mode con persistencia, botón en Menú Principal |
+| **OWASP Security Tests** | ✅ Completo | Tests de SQL Injection, XSS, Password Hashing, AES Encryption |
+| **Health Check Endpoint** | ✅ Completo | `/api/health` con checks de DB, disco, red, CPU |
+| **WiX Installer Template** | ✅ Completo | Plantilla MSI con UI, accesos directos, componentes |
+| **Serilog Logging** | ✅ Integrado | Logging estructurado con enriquecimiento |
+| **SyncService** | ✅ Implementado | Sincronización offline-online |
+| **HealthCheckService** | ✅ Implementado | Checks de sistema integrados |
+| **API REST Base** | ✅ Implementado | VentasController, Swagger |
+| **Dependency Injection** | ✅ Configurado | Microsoft.Extensions.DependencyInjection |
+
+### Build Status:
+```
+✅ MSBuild: Exit=0 (0 errores, 62 warnings)
+✅ .NET Framework 4.8 + C# 9.0
+✅ OpenPOS.exe: bin/Release/openPOS.exe
+✅ OpenPOS.Tests.exe: bin/Release/OpenPOS.Tests.exe
+```
+
+---
+
+## Próximas entregas (Sprint 2 Febrero 2027):
+
+- [ ] Async/await en UI para operaciones de red/BD
+- [ ] Optimización de rendimiento
+- [ ] Tests de carga y memoria
+- [ ] Documentación técnica actualizada
+
+---
+
 ## Oportunidades pendientes
 
 No bloqueantes; quedan para el trabajo continuo.

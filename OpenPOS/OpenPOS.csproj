@@ -490,6 +490,7 @@
     <Compile Include="CONEXION\SqlScriptRunner.cs" />
     <Compile Include="Servicios\ServiciosCore\IServiceBase.cs" />
     <Compile Include="Servicios\ServiciosCore\ServiceResult.cs" />
+    <Compile Include="Servicios\ServiciosCore\AsyncHelper.cs" />
     <Compile Include="Servicios\Sincronizacion\SyncService.cs" />
     <Compile Include="Servicios\HealthChecks\HealthCheckService.cs" />
     <Compile Include="Presentacion\Reportes\ReportesKardex\REPORTES_DE_INVENTARIOS_todos\FormMovimientosBuscar.cs">
