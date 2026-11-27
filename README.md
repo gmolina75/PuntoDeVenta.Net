@@ -240,6 +240,17 @@ usuarios/permisos y comprobantes electrónicos.
     `UpgradeWizardLog.xml`); `.gitignore` ampliado; **`LICENSE`** añadida.
   - Eliminados archivos y carpetas con caracteres no ASCII (`Diseñoticket`, `diseño`).
 
+## 📚 Recursos Adicionales
+
+- **Sitio web oficial:** https://openpos.com.gt (Landing Page 2026)
+- **Documentación completa:** `OpenPOS/Docs/`
+- **Video Tutoriales:** Disponibles en la landing page
+- **Guía de usuario:** `OpenPOS/Docs/GuiaUsuario.md`
+- **Plantillas para redes sociales:** `OpenPOS/Docs/web/`
+- **Comunidad WhatsApp:** Enlace en la landing page
+
+---
+
 ## Oportunidades pendientes
 
 No bloqueantes; quedan para el trabajo continuo.

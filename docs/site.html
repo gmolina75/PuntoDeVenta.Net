@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenPOS 2026 - El POS Universal Definitivo | 100% Gratis y Profesional</title>
+    <meta name="description" content="OpenPOS es el sistema punto de venta universal definitivo. Hoteles, Farmacias, Minimarkets, Restaurantes, Boleras y Boletería de Eventos con facturación electrónica SRI 2.0.0.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #0c0d12;
+            --bg-card: #14161f;
+            --bg-card-hover: #1b1e2a;
+            --border-color: #232738;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.25);
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Glass header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(12, 13, 18, 0.85);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-card-hover);
+            border-color: #3b4259;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 6rem 1.5rem 4rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span.gradient {
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 760px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Business modules showcase */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .modules-grid {
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #3b82f6;
+            background: var(--bg-card-hover);
+        }
+
+        .card-icon {
+            font-size: 2.25rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card-features li {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        /* Calculator / Donation box */
+        .donation-section {
+            background: linear-gradient(180deg, var(--bg-card) 0%, #0e111a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            max-width: 1000px;
+            margin: 0 auto 5rem;
+            padding: 3.5rem 2rem;
+            text-align: center;
+        }
+
+        .donation-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .donation-desc {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        .donation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .badge-sri {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span>⚡ OpenPOS</span>
+                <span class="logo-badge">v2026.1</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#modulos">Módulos</a></li>
+                <li><a href="#sri">SRI 2.0.0</a></li>
+                <li><a href="#donar">Apoyar Proyecto</a></li>
+                <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net" target="_blank">GitHub</a></li>
+            </ul>
+            <div style="display:flex; gap:0.75rem;">
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-ghost" target="_blank">⭐ Star en GitHub</a>
+                <a href="#descarga" class="btn btn-primary">Descargar Gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="pill-badge">
+                🚀 "La última Coca-Cola del desierto POS" • 100% Código Abierto
+            </div>
+            <h1>El Sistema Punto de Venta Universal <br><span class="gradient">Para Todos los Negocios</span></h1>
+            <p>
+                Diseñado para pequeños y grandes negocios. Hoteles, Farmacias, Minimarkets, Restaurantes, Boleras y Boletería de Eventos con facturación electrónica SRI 2.0.0 automática en un único software potente y gratuito.
+            </p>
+            <div class="hero-actions">
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net/releases" class="btn btn-primary" id="descarga">
+                    📦 Descargar Instalador Windows
+                </a>
+                <a href="https://chat.whatsapp.com/OpenPOSCommunity" class="btn btn-ghost" target="_blank">
+                    💬 Unirse a la Comunidad WhatsApp
+                </a>
+                <a href="#donar" class="btn btn-warning">
+                    ☕ Donar al Proyecto
+                </a>
+            </div>
+        </section>
+
+        <section id="modulos" style="padding: 2rem 0;">
+            <div class="section-title">
+                <h2>Diseñado Para tu Tipo de Negocio</h2>
+                <p>Activa el modo que necesites con un solo clic. Sin plugins de pago ni configuraciones complejas.</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Hotel -->
+                <div class="card">
+                    <span class="card-icon">🏨</span>
+                    <h3>Hotelería & Hospedaje</h3>
+                    <p>Gestión completa de habitaciones por pisos, tarifas dinámicas, check-in, check-out y cargos de servicios extra.</p>
+                    <ul class="card-features">
+                        <li>Mapa visual de habitaciones por color de estado</li>
+                        <li>Check-in y check-out rápido</li>
+                        <li>Facturación directa de servicios de habitación</li>
+                        <li>Control de limpieza y mantenimiento</li>
+                    </ul>
+                </div>
+
+                <!-- Farmacia -->
+                <div class="card">
+                    <span class="card-icon">💊</span>
+                    <h3>Farmacias & Droguerías</h3>
+                    <p>Control estricto de medicamentos con trazabilidad de lotes, alertas de vencimiento automáticas y recetas.</p>
+                    <ul class="card-features">
+                        <li>Despacho por FIFO (primero en vencer, primero en salir)</li>
+                        <li>Alertas preventivas a 30 días de caducidad</li>
+                        <li>Historial de pacientes y recetas médicas</li>
+                        <li>Soporte de medicamentos controlados y copagos</li>
+                    </ul>
+                </div>
+
+                <!-- Minimarket -->
+                <div class="card">
+                    <span class="card-icon">🛒</span>
+                    <h3>Minimarkets & Retail</h3>
+                    <p>Cobro ultra veloz con escaneo de código de barras USB/inalámbrico, precios 2x1 y rotación de stock por zonas.</p>
+                    <ul class="card-features">
+                        <li>Lectura instantánea de códigos EAN/UPC</li>
+                        <li>Promociones automáticas por fecha y volumen</li>
+                        <li>Rotación de inventario ABC por zonas</li>
+                        <li>Órdenes de compra y recepción de proveedores</li>
+                    </ul>
+                </div>
+
+                <!-- Bolera -->
+                <div class="card">
+                    <span class="card-icon">🎳</span>
+                    <h3>Boleras & Centros de Bowling</h3>
+                    <p>Control de canchas en tiempo real, alquiler por horas o minutos, kiosco integrado y tabla de ranking de jugadores.</p>
+                    <ul class="card-features">
+                        <li>Panel gráfico de 12+ canchas en vivo</li>
+                        <li>Tarifación por bloques de tiempo contratados</li>
+                        <li>Registro de scores y Top 10 histórico</li>
+                        <li>Venta cruzada con cafetería y snacks</li>
+                    </ul>
+                </div>
+
+                <!-- Boleteria -->
+                <div class="card">
+                    <span class="card-icon">🎭</span>
+                    <h3>Boletería & Eventos</h3>
+                    <p>Venta de entradas para conciertos, conferencias y obras con control de butacas y códigos QR de acceso anti-fraude.</p>
+                    <ul class="card-features">
+                        <li>Selección de butacas por zonas (Palco, Platea, VIP)</li>
+                        <li>Generación de boleta electrónica con código QR</li>
+                        <li>Control de aforo y ocupación en tiempo real</li>
+                        <li>Reporte de taquilla e ingresos por función</li>
+                    </ul>
+                </div>
+
+                <!-- Restaurante -->
+                <div class="card">
+                    <span class="card-icon">🍽️</span>
+                    <h3>Restaurantes & Cafeterías</h3>
+                    <p>Mapa de 20+ mesas interactivo, comandas, combos, variedades, delivery y fidelización por puntos.</p>
+                    <ul class="card-features">
+                        <li>Mapa de mesas con cambio de color automático</li>
+                        <li>Gestión de combos y variaciones de platos</li>
+                        <li>Fidelización y cashback sin necesidad de apps</li>
+                        <li>División de cuentas y cierres de caja ciegos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SRI Section -->
+        <section id="sri" style="max-width: 1000px; margin: 0 auto 5rem; padding: 2rem 1.5rem;">
+            <div class="card" style="border: 1px solid #059669; background: linear-gradient(135deg, rgba(6,78,59,0.3) 0%, rgba(20,22,31,1) 100%);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <span class="badge-sri">NORMATIVA OFICIAL</span>
+                        <h2 style="font-size:1.85rem; margin-top:0.5rem;">Facturación Electrónica SRI 2.0.0 (Ecuador)</h2>
+                    </div>
+                    <span style="font-size:2.5rem;">🇪🇨</span>
+                </div>
+                <p style="color:#cbd5e1; margin-bottom:1.5rem;">
+                    OpenPOS incluye el motor completo de emisión y autorización automática directa con los WebServices del SRI:
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
+                        <strong>📄 Facturas (01)</strong>
+                        <p style="font-size:0.85rem; color:#94a3b8;">Con cálculo de IVA 15%/12%, ICE y exentos.</p>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
+                        <strong>🚚 Guías de Remisión (06)</strong>
+                        <p style="font-size:0.85rem; color:#94a3b8;">Con ruta, placa de transportista y fechas.</p>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
+                        <strong>📥 Retenciones (07)</strong>
+                        <p style="font-size:0.85rem; color:#94a3b8;">Retención en la fuente y porcentaje IVA.</p>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
+                        <strong>↩️ Notas de Crédito/Débito</strong>
+                        <p style="font-size:0.85rem; color:#94a3b8;">Anulaciones y ajustes con motivo legal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation / Support Box -->
+        <section id="donar" class="donation-section">
+            <span style="font-size: 3rem;">💖</span>
+            <h2 class="donation-title">¿OpenPOS te Ahorra Cientos de Dólares?</h2>
+            <p class="donation-desc">
+                Este software es y seguirá siendo <strong>100% gratuito y sin límites</strong>. Si OpenPOS ayuda a crecer tu negocio o te ahorró costosas suscripciones mensuales, considera hacer una donación voluntaria para financiar nuevos módulos y servidores de soporte.
+            </p>
+            <div class="donation-buttons">
+                <a href="https://paypal.me/opospos/5" class="btn btn-warning" target="_blank">☕ Invitar un Café ($5)</a>
+                <a href="https://paypal.me/opospos/15" class="btn btn-warning" target="_blank">🚀 Apoyo Mensual ($15)</a>
+                <a href="https://paypal.me/opospos/50" class="btn btn-warning" target="_blank">💎 Socio Patrocinador ($50)</a>
+                <a href="https://paypal.me/opospos" class="btn btn-ghost" target="_blank">Monto Libre</a>
+            </div>
+            <p style="font-size:0.85rem; color:#64748b;">
+                Aceptamos PayPal, Tarjetas de Crédito y Criptomonedas. ¡Muchas gracias por tu generosidad!
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 OpenPOS Project. Desarrollado con ❤️ bajo Licencia MIT.</p>
+        <p style="margin-top:0.5rem;">
+            <a href="https://github.com/gmolina75/PuntoDeVenta.Net">Repositorio en GitHub</a> • 
+            <a href="https://github.com/gmolina75/PuntoDeVenta.Net/discussions">Foro de Soporte</a> • 
+            <a href="https://chat.whatsapp.com/OpenPOSCommunity">Comunidad WhatsApp</a>
+        </p>
+    </footer>
+
+</body>
+</html>

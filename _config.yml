@@ -1,0 +1,30 @@
+# GitHub Pages Configuration
+# Site will be published at https://openpos.com.gt
+
+title: OpenPOS 2026
+description: POS Universal 100% Gratis - Hoteles, Farmacias, Minimarkets, Bolera, Boletería
+baseurl: ""
+url: "https://openpos.com.gt"
+twitter_username: ""
+github_username: gmolina75
+
+theme: minima
+markdown: kramdown
+highlighter: rouge
+
+exclude:
+  - node_modules
+  - vendor
+  - .sass-cache
+  - .gemspec
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - CHANGELOG.md
+  - CNAME
+
+collections:
+  docs:
+    output: true
+    permalink: /docs/:path/
