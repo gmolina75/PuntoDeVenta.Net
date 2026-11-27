@@ -1,42 +1,149 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- OpenPOS 2026 MSI Installer -->
+<!-- WiX Toolset v3.x -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-    <Product Id="*" Name="OpenPOS 2026" Language="1033" Version="2026.1.0" Manufacturer="OpenPOS Community" UpgradeCode="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
-        <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+    <!-- Define product variables -->
+    <Product Id="*" 
+             Name="OpenPOS 2026" 
+             Language="1033" 
+             Version="2026.1.0" 
+             Manufacturer="OpenPOS Community" 
+             UpgradeCode="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
         
+        <!-- Package metadata -->
+        <Package InstallerVersion="200" 
+                 Compressed="yes" 
+                 InstallScope="perMachine"
+                 InstallRestrictions="64bit" />
+        
+        <!-- Digital signature placeholder -->
+        <DigitalSignature Id="DigitalSignature" />
+        
+        <!-- Media template for self-contained installer -->
         <MediaTemplate />
         
+        <!-- Installation directory -->
         <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
         <Directory Id="TARGETDIR" Name="SourceDir">
             <Directory Id="ProgramFilesFolder">
                 <Directory Id="INSTALLFOLDER" Name="OpenPOS">
+                    
+                    <!-- Main application executable -->
                     <Component Id="MainApplication" Guid="*">
-                        <File Id="OpenPOS.exe" Name="openPOS.exe" Source="bin\$(var.Configuration)\openPOS.exe" KeyPath="yes" />
+                        <File Id="OpenPOS.exe" 
+                              Name="openPOS.exe" 
+                              Source=".\bin\$(var.Configuration)\openPOS.exe" 
+                              KeyPath="yes" />
                     </Component>
                     
+                    <!-- Application configuration -->
                     <Component Id="AppConfig" Guid="*">
-                        <File Id="app.config" Name="app.config" Source="app.config" KeyPath="yes" />
+                        <File Id="app.config" 
+                              Name="app.config" 
+                              Source=".\app.config" 
+                              KeyPath="yes" />
                     </Component>
                     
+                    <!-- License file -->
                     <Component Id="License" Guid="*">
-                        <File Id="LICENSE" Name="LICENSE" Source="LICENSE" KeyPath="yes" />
+                        <File Id="LICENSE" 
+                              Name="LICENSE" 
+                              Source=".\LICENSE" 
+                              KeyPath="yes" />
                     </Component>
+                    
+                    <!-- Readme file -->
+                    <Component Id="Readme" Guid="*">
+                        <File Id="README" 
+                              Name="README.md" 
+                              Source=".\README.md" 
+                              KeyPath="yes" />
+                    </Component>
+                    
+                    <!-- Application icon -->
+                    <Component Id="AppIcon" Guid="*">
+                        <File Id="OpenPOS.ico" 
+                              Name="openPOS.ico" 
+                              Source=".\Resources\openPOS.ico" 
+                              KeyPath="yes" />
+                    </Component>
+                    
+                    <!-- Data directory creation -->
+                    <Component Id="DataDirectory" Guid="*">
+                        <CreateFolder />
+                    </Component>
+                    
                 </Directory>
             </Directory>
             
+            <!-- Data folder in AppData -->
             <Directory Id="ProgramFiles64Folder">
                 <Directory Id="OPENPOSDATA" Name="OpenPOS">
                     <Directory Id="DataFolder" Name="Data" />
                 </Directory>
             </Directory>
+            
+            <!-- Start Menu Programs folder -->
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="OpenPOSProgramMenuFolder" Name="OpenPOS">
+                    <Component Id="ProgramMenuShortcut" Guid="*">
+                        < Shortcut Id="ApplicationStartMenuShortcut"
+                                    Name="OpenPOS 2026"
+                                    Description="OpenPOS Point of Sale System"
+                                    Target="[INSTALLFOLDER]openPOS.exe"
+                                    WorkingDirectory="INSTALLFOLDER" />
+                        <RemoveFolder Id="CleanUpOpenPOSProgramMenuFolder"
+                                      Directory="OpenPOSProgramMenuFolder"
+                                      OnExperience="uninstall" />
+                        <RegistryValue Root="HKCU"
+                                       Key="SOFTWARE\OpenPOS\2026"
+                                       Name="installed"
+                                       Type="integer"
+                                       Value="1" />
+                    </Component>
+                </Directory>
+            </Directory>
+            
+            <!-- Desktop shortcut -->
+            <Directory Id="DesktopFolder">
+                <Component Id="DesktopShortcut" Guid="*">
+                    <Shortcut Id="ApplicationDesktopShortcut"
+                              Name="OpenPOS 2026"
+                              Description="OpenPOS Point of Sale System"
+                              Target="[INSTALLFOLDER]openPOS.exe"
+                              WorkingDirectory="INSTALLFOLDER" />
+                    <RemoveFolder Id="CleanUpDesktopShortcut"
+                                  Directory="DesktopFolder"
+                                  OnExperience="uninstall" />
+                    <FormatId Type="integer" Id="WindowsFormat">1</FormatId>
+                </Component>
+            </Directory>
+            
         </Directory>
         
+        <!-- Feature definition -->
         <Feature Id="Complete" Level="1">
             <ComponentRef Id="MainApplication" />
             <ComponentRef Id="AppConfig" />
             <ComponentRef Id="License" />
+            <ComponentRef Id="Readme" />
+            <ComponentRef Id="AppIcon" />
+            <ComponentRef Id="DataDirectory" />
+            <ComponentRef Id="ProgramMenuShortcut" />
+            <ComponentRef Id="DesktopShortcut" />
         </Feature>
         
+        <!-- InstallExecute sequence -->
+        <InstallExecuteSequence>
+            <RemoveExistingProducts After="InstallInitialize" />
+        </InstallExecuteSequence>
+        
+        <!-- UI settings -->
         <UIRef Id="WixUI_InstallDir" />
         <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+        
+        <!-- Version information property -->
+        <Property Id="Version" Value="2026.1.0" />
+        
     </Product>
 </Wix>
