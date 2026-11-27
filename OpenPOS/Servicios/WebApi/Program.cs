@@ -1,12 +1,17 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using OpenPOS.Servicios.WebApi.Controllers;
+using OpenPOS.Servicios.WebApi.Hubs;
 using OpenPOS.Servicios.HealthChecks;
+using System;
+using System.Threading.Tasks;
 using System.Text.Json;
+using System.Collections.Generic;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +21,19 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new() { Title = "OpenPOS API", Version = "v1" });
+    c.SwaggerDoc("v2", new() { Title = "OpenPOS API v2", Version = "v2" });
+});
+
+// CORS for PWA
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("OpenPOSAPI", policy =>
+    {
+        policy.AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials()
+              .SetIsOriginAllowed(origin => true); // Allow all origins for development
+    });
 });
 
 // Health Checks
@@ -24,6 +42,19 @@ builder.Services.AddHealthChecks()
     .AddCheck<DiskSpaceHealthCheck>("disk-space")
     .AddCheck<NetworkHealthCheck>("network")
     .AddCheck<CpuHealthCheck>("cpu");
+
+// Rate Limiting
+builder.Services.AddRateLimiter(options =>
+{
+    options.AddFixedWindowLimiter("api", limiterOptions =>
+    {
+        limiterOptions.Window = TimeSpan.FromMinutes(1);
+        limiterOptions.PermitLimit = 100;
+    });
+});
+
+// SignalR for real-time dashboard
+builder.Services.AddSignalR();
 
 // Configure HTTPS
 builder.Urls.Add("https://localhost:5001");
@@ -34,14 +65,35 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "OpenPOS API v1"));
 }
+
+// CORS
+app.UseCors("OpenPOSAPI");
+
+// Rate Limiting
+app.UseRateLimiter();
+
+// Security Headers
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
+    context.Response.Headers.Add("X-Frame-Options", "DENY");
+    context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
+    context.Response.Headers.Add("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;");
+    context.Response.Headers.Add("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    
+    await next();
+});
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
-app.MapControllers();
 
-// Health check endpoint
+// Map Controllers
+app.MapControllers();
+app.MapHub<DashboardHub>("/hubs/dashboard");
+
+// Health check endpoint (enhanced)
 app.MapHealthChecks("/api/health", new HealthCheckOptions
 {
     ResponseWriter = async (context, report) =>
@@ -59,7 +111,8 @@ app.MapHealthChecks("/api/health", new HealthCheckOptions
                 duration = e.Value.Duration.ToString(),
                 data = e.Value.Data
             }),
-            timestamp = DateTime.UtcNow
+            timestamp = DateTime.UtcNow,
+            version = "2026.1.0"
         };
         await context.Response.WriteAsync(JsonSerializer.Serialize(result, new JsonSerializerOptions 
         { 
@@ -68,7 +121,13 @@ app.MapHealthChecks("/api/health", new HealthCheckOptions
     }
 });
 
-app.Run();
+// PWA Manifest
+app.UseStaticFiles();
+
+// API Documentation endpoint
+app.MapGet("/api/docs", () => Results.Redirect("/swagger/index.html"));
+
+await app.RunAsync();
 
 // Health Check implementations
 public class DatabaseHealthCheck : IHealthCheck
