@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Threading.Tasks;
 using Sunat.Logica;
 
 namespace OpenPOS.Repositorios
@@ -22,5 +24,19 @@ namespace OpenPOS.Repositorios
         void ContarFBPendientes(ref int contador, string codigoComp);
         bool EditarVentaAnulada(Lventas parametros);
         void BuscarVentasPorFechas(ref DataTable dt, DateTime fi, DateTime ff);
+
+        // Async methods for REST API
+        Task<List<VentaResumen>> ObtenerVentasAsync(DateTime? fechaDesde, DateTime? fechaHasta);
+        Task<VentaResumen?> ObtenerPorIdAsync(int idVenta);
+        Task<List<VentaResumen>> BuscarPorProductoAsync(string producto, DateTime? fechaDesde, DateTime? fechaHasta);
+    }
+
+    public class VentaResumen
+    {
+        public int Id { get; set; }
+        public DateTime Fecha { get; set; }
+        public string Usuario { get; set; } = "";
+        public decimal Total { get; set; }
+        public int ItemCount { get; set; }
     }
 }

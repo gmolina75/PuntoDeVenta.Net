@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using OpenPOS.CONEXION;
 using OpenPOS.Datos;
@@ -449,6 +452,76 @@ namespace OpenPOS.Repositorios
             {
                 CONEXIONMAESTRA.cerrar();
             }
+        }
+
+        // ===== MÉTODOS ASYNC PARA API REST =====
+        
+        /// <summary>
+        /// Obtiene ventas en formato async para API REST
+        /// </summary>
+        public async Task<List<VentaResumen>> ObtenerVentasAsync(DateTime? fechaDesde, DateTime? fechaHasta)
+        {
+            return await Task.Run(() =>
+            {
+                var dt = new DataTable();
+                BuscarVentasPorFechas(ref dt, 
+                    fechaDesde ?? DateTime.Today.AddDays(-30), 
+                    fechaHasta ?? DateTime.Today);
+                
+                return dt.AsEnumerable().Select(row => new VentaResumen
+                {
+                    Id = row.Field<int>("idventa"),
+                    Fecha = row.Field<DateTime>("fecha_venta"),
+                    Usuario = row.Field<string>("usuario"),
+                    Total = row.Field<decimal>("total"),
+                    ItemCount = row.Field<int>("cantidad_items")
+                }).ToList();
+            });
+        }
+
+        /// <summary>
+        /// Obtiene una venta por ID en formato async
+        /// </summary>
+        public async Task<VentaResumen?> ObtenerPorIdAsync(int idVenta)
+        {
+            return await Task.Run(() =>
+            {
+                var dt = new DataTable();
+                MostrarVentasXidventa(ref dt, idVenta);
+                
+                if (dt.Rows.Count == 0) return null;
+                
+                var row = dt.Rows[0];
+                return new VentaResumen
+                {
+                    Id = row.Field<int>("idventa"),
+                    Fecha = row.Field<DateTime>("fecha_venta"),
+                    Usuario = row.Field<string>("usuario"),
+                    Total = row.Field<decimal>("total"),
+                    ItemCount = row.Field<int>("cantidad_items")
+                };
+            });
+        }
+
+        /// <summary>
+        /// Busca ventas por producto en formato async
+        /// </summary>
+        public async Task<List<VentaResumen>> BuscarPorProductoAsync(string producto, DateTime? fechaDesde, DateTime? fechaHasta)
+        {
+            return await Task.Run(() =>
+            {
+                var dt = new DataTable();
+                BuscarVentas(ref dt, producto);
+                
+                return dt.AsEnumerable().Select(row => new VentaResumen
+                {
+                    Id = row.Field<int>("idventa"),
+                    Fecha = row.Field<DateTime>("fecha_venta"),
+                    Usuario = row.Field<string>("usuario"),
+                    Total = row.Field<decimal>("total"),
+                    ItemCount = row.Field<int>("cantidad_items")
+                }).ToList();
+            });
         }
     }
 }
