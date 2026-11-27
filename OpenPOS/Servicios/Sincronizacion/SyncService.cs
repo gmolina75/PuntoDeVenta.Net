@@ -14,8 +14,8 @@ namespace OpenPOS.Servicios.Sincronizacion
         private Timer _syncTimer;
         private bool _isSyncInProgress = false;
 
-        public event EventHandler<SyncEventArgs>? SyncStarted;
-        public event EventHandler<SyncCompletedEventArgs>? SyncCompleted;
+        public event EventHandler<SyncEventArgs> SyncStarted;
+        public event EventHandler<SyncCompletedEventArgs> SyncCompleted;
 
         public SyncService(string localDbPath, string cloudPath = "")
         {
@@ -108,7 +108,7 @@ namespace OpenPOS.Servicios.Sincronizacion
             foreach (var change in changes)
             {
                 var filePath = Path.Combine(_cloudSyncPath, $"{change.Id}.json");
-                await File.WriteAllTextAsync(filePath, JsonSerializerHelper.Serialize(change));
+                File.WriteAllText(filePath, JsonSerializerHelper.Serialize(change));
             }
         }
 
@@ -121,7 +121,7 @@ namespace OpenPOS.Servicios.Sincronizacion
                 var remoteFiles = Directory.GetFiles(_cloudSyncPath, "*.json");
                 foreach (var file in remoteFiles)
                 {
-                    var content = await File.ReadAllTextAsync(file);
+                    var content = File.ReadAllText(file);
                     if (JsonSerializerHelper.TryDeserialize<ChangeRecord>(content, out var change))
                     {
                         await ApplyRemoteChangeAsync(change);
@@ -181,7 +181,7 @@ namespace OpenPOS.Servicios.Sincronizacion
         public string Mensaje { get; set; } = "";
         public int ChangesUpload { get; set; }
         public int ChangesDownload { get; set; }
-        public Exception? Exception { get; set; }
+        public Exception Exception { get; set; }
     }
 
     public class SyncEventArgs : EventArgs
@@ -199,7 +199,7 @@ namespace OpenPOS.Servicios.Sincronizacion
     public static class JsonSerializerHelper
     {
         public static string Serialize<T>(T obj) => System.Text.Json.JsonSerializer.Serialize(obj);
-        public static bool TryDeserialize<T>(string json, out T? result)
+        public static bool TryDeserialize<T>(string json, out T result)
         {
             try
             {
@@ -208,7 +208,7 @@ namespace OpenPOS.Servicios.Sincronizacion
             }
             catch
             {
-                result = null;
+                result = default(T);
                 return false;
             }
         }

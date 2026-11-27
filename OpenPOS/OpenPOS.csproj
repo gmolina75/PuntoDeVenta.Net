@@ -11,6 +11,8 @@
     <AssemblyName>openPOS</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <TargetFrameworkProfile />
     <Install>true</Install>
@@ -73,6 +75,19 @@
   <PropertyGroup>
     <ApplicationManifest>openPOS.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Serilog" Version="4.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1" />
+    <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Polly" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.0" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -469,8 +484,13 @@
     <Compile Include="Reportes\ReportPainter.cs" />
     <Compile Include="Reportes\ReportesModelos.cs" />
     <Compile Include="Logging\Logger.cs" />
+    <Compile Include="Logging\SerilogHelper.cs" />
     <Compile Include="CONEXION\KeyProvider.cs" />
     <Compile Include="CONEXION\SqlScriptRunner.cs" />
+    <Compile Include="Servicios\ServiciosCore\IServiceBase.cs" />
+    <Compile Include="Servicios\ServiciosCore\ServiceResult.cs" />
+    <Compile Include="Servicios\Sincronizacion\SyncService.cs" />
+    <Compile Include="Servicios\HealthChecks\HealthCheckService.cs" />
     <Compile Include="Presentacion\Reportes\ReportesKardex\REPORTES_DE_INVENTARIOS_todos\FormMovimientosBuscar.cs">
       <SubType>Form</SubType>
     </Compile>

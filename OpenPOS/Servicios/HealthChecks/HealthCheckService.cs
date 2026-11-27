@@ -18,7 +18,7 @@ namespace OpenPOS.Servicios.HealthChecks
             _logger = LoggerFactory.CreateLogger<HealthCheckService>();
         }
 
-        public async Task<HealthCheckResult> CheckAllAsync()
+        public async Task<HealthCheckSummary> CheckAllAsync()
         {
             var results = new List<HealthCheckResult>();
 
@@ -29,7 +29,7 @@ namespace OpenPOS.Servicios.HealthChecks
 
             var allHealthy = results.TrueForAll(r => r.Status == HealthStatus.Healthy);
 
-            return new HealthCheckResult
+            return new HealthCheckSummary
             {
                 Status = allHealthy ? HealthStatus.Healthy : HealthStatus.Degraded,
                 Checks = results,
@@ -182,7 +182,7 @@ namespace OpenPOS.Servicios.HealthChecks
         public Dictionary<string, object>? Data { get; set; }
     }
 
-    public class HealthCheckResult
+    public class HealthCheckSummary
     {
         public HealthStatus Status { get; set; }
         public List<HealthCheckResult> Checks { get; set; } = new List<HealthCheckResult>();

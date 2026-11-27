@@ -49,16 +49,15 @@ namespace OpenPOS.Logging
                     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
                     .MinimumLevel.Override("System", LogEventLevel.Warning)
                     .Enrich.FromLogContext()
-                    .Enrich.WithMachineName()
-                    .Enrich.WithThreadId()
+                    .Enrich.WithProperty("MachineName", Environment.MachineName)
+                    .Enrich.WithProperty("ThreadId", System.Threading.Thread.CurrentThread.ManagedThreadId)
                     .Enrich.WithProperty("Application", "OpenPOS")
                     .Enrich.WithProperty("Version", "2026.1")
                     .WriteTo.File(
                         logsPath,
                         rollingInterval: RollingInterval.Day,
                         retainedFileCountLimit: 30,
-                        outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}")
-                    .WriteTo.Debug();
+                        outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}");
 
                 if (enableConsole)
                 {
@@ -78,7 +77,10 @@ namespace OpenPOS.Logging
         {
             lock (_lock)
             {
-                _logger?.Dispose();
+                if (_logger != null)
+                {
+                    Log.CloseAndFlush();
+                }
                 _configured = false;
                 _logger = null;
                 Configure(logPath, minLevel, enableConsole);
