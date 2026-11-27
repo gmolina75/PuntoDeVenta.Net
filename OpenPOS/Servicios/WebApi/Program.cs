@@ -41,7 +41,10 @@ builder.Services.AddHealthChecks()
     .AddCheck<DatabaseHealthCheck>("database")
     .AddCheck<DiskSpaceHealthCheck>("disk-space")
     .AddCheck<NetworkHealthCheck>("network")
-    .AddCheck<CpuHealthCheck>("cpu");
+    .AddCheck<CpuHealthCheck>("cpu")
+    .AddCheck<SqlServerHealthCheck>("sqlserver", tags: new[] { "database", "ready" })
+    .AddCheck<ApiHealthCheck>("api", tags: new[] { "ready" })
+    .AddCheck<ExternalServicesHealthCheck>("external", tags: new[] { "data" });
 
 // Rate Limiting
 builder.Services.AddRateLimiter(options =>
