@@ -1,5 +1,6 @@
 ﻿using OpenPOS.Datos;
 using OpenPOS.UI;
+using OpenPOS.Logging;
 using OpenPOS.Presentacion.CAJA;
 using OpenPOS.Presentacion.Configuraciones;
 using OpenPOS.Presentacion.Dashboard;
@@ -75,7 +76,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control", "Tema" };
 
             foreach (string boton in botones)
             {
@@ -168,7 +169,27 @@ namespace OpenPOS.Presentacion.Menu
             {
                 Inventarios();
             }
+            else if (texto == "Tema")
+            {
+                ToggleTheme();
+            }
         }
+
+        private void ToggleTheme()
+        {
+            try
+            {
+                ThemeService.ToggleTheme();
+                SerilogHelper.Logger?.Information("Tema alternado por usuario");
+                MessageBox.Show($"Tema cambiado a: {ThemeService.CurrentMode}", "Tema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                SerilogHelper.Logger?.Error(ex, "Error al cambiar tema");
+                MessageBox.Show("Error al cambiar tema: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void Inventarios()
         {
             panelVisor.Controls.Clear();

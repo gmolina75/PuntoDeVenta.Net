@@ -121,6 +121,7 @@
     <Compile Include="CONEXION\total_en_letras.cs" />
     <Compile Include="CONEXION\WinAutoComplete.cs" />
     <Compile Include="UI\Theme.cs" />
+    <Compile Include="UI\ThemeService.cs" />
     <Compile Include="UI\DialogService.cs" />
     <Compile Include="UI\InstallConsole.cs">
       <SubType>UserControl</SubType>

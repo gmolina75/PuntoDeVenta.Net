@@ -185,7 +185,7 @@ namespace OpenPOS.UI
         }
 
         // ---- Shell pass (ébano + tarjetas) --------------------------------
-        private static void ApplyShell(Form f)
+        public static void ApplyShell(Form f)
         {
             if (f == null) return;
 
