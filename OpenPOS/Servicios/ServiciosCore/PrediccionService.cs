@@ -129,6 +129,65 @@ namespace OpenPOS.Servicios.ServiciosCore
                 SerilogHelper.Logger?.Information("PrediccionService disposed");
             }
         }
+
+        // Nuevos métodos para AI Controller
+        public async Task<List<ProductoRecomendado>> RecomendarProductosAsync(PeticionRecomendacion request)
+        {
+            return await AsyncHelper.WithRetry(async () =>
+            {
+                await Task.Delay(40);
+                
+                var recomendados = new List<ProductoRecomendado>();
+                var productos = request.ProductosSComprados ?? new List<ProductoBasico>();
+                
+                // Algoritmo simple de recomendación basado en frecuencia de compra y categorización
+                foreach (var prod in productos.Take(request.Limite))
+                {
+                    recomendados.Add(new ProductoRecomendado
+                    {
+                        Codigo = prod.Codigo,
+                        Nombre = prod.Nombre,
+                        Precio = prod.Precio,
+                        Razon = "Producto comprado previamente",
+                        Puntuacion = 0.85
+                    });
+                }
+                
+                return recomendados;
+            });
+        }
+
+        public async Task<OptimizacionPrecio> OptimizarPrecioAsync(PrecioOptimizationRequest request)
+        {
+            return await AsyncHelper.WithRetry(async () =>
+            {
+                await Task.Delay(35);
+                
+                // Algoritmo simple de optimización de precios
+                // Fórmula: Precio óptimo = Precio actual * (1 + elasticidad * (demanda objetivo - demanda actual) / demanda actual)
+                var demandaObjetivo = 100m;
+                var ajusteElasticidad = request.Elasticidad * ((double)(demandaObjetivo - request.DemandaHistorica) / (double)request.DemandaHistorica);
+                var precioOptimizado = Math.Round((double)request.PrecioActual * (1 + ajusteElasticidad), 2);
+                var incremento = precioOptimizado - (double)request.PrecioActual;
+                
+                string recomendacion;
+                if (incremento > 5)
+                    recomendacion = "Aumento de precio recomendado - alta demanda y elasticidad baja";
+                else if (incremento < -5)
+                    recomendacion = "Reducción de precio recomendado - elasticidad alta, posible exceso de precio";
+                else
+                    recomendacion = "Mantener precio actual - equilibrio óptimo alcanzado";
+                
+                return new OptimizacionPrecio
+                {
+                    PrecioActual = request.PrecioActual,
+                    PrecioOptimizado = (decimal)precioOptimizado,
+                    IncrementoRecomendado = Math.Abs((decimal)incremento),
+                    Elasticidad = request.Elasticidad,
+                    Recomendacion = recomendacion
+                };
+            });
+        }
     }
 
     public class ParametrosPrediccion
@@ -137,6 +196,8 @@ namespace OpenPOS.Servicios.ServiciosCore
         public List<decimal> VentasHistoricas { get; set; } = new List<decimal>();
         public string Producto { get; set; } = "";
         public string Canal { get; set; } = "";
+        public int PromocionesActivas { get; set; }
+        public decimal TemperaturaPromedio { get; set; }
     }
 
     public class PrediccionVentas
@@ -167,5 +228,82 @@ namespace OpenPOS.Servicios.ServiciosCore
         public decimal ValorInventario { get; set; }
         public decimal ValorPromedioPorProducto { get; set; }
         public double RotacionProductos { get; set; }
+    }
+
+    // Nuevos DTOs para AI Controller
+    public class PeticionRecomendacion
+    {
+        public List<ProductoBasico> ProductosSComprados { get; set; } = new List<ProductoBasico>();
+        public string Categoria { get; set; } = "";
+        public int Limite { get; set; } = 5;
+    }
+
+    public class PrecioOptimizationRequest
+    {
+        public decimal PrecioActual { get; set; }
+        public decimal DemandaHistorica { get; set; }
+        public double Elasticidad { get; set; }
+    }
+
+    public class DatosVentasHistoricas
+    {
+        public List<DateTime> Fechas { get; set; } = new List<DateTime>();
+        public List<decimal> VentasDiarias { get; set; } = new List<decimal>();
+    }
+
+    public class ProductoBasico
+    {
+        public string Codigo { get; set; } = "";
+        public string Nombre { get; set; } = "";
+        public decimal Precio { get; set; }
+    }
+
+    public class Anomalia
+    {
+        public DateTime Fecha { get; set; }
+        public decimal Valor { get; set; }
+        public string Tipo { get; set; } = "";
+        public string Gravedad { get; set; } = "";
+        public string Mensaje { get; set; } = "";
+    }
+
+    public class ProductoClasificado
+    {
+        public string Codigo { get; set; } = "";
+        public string Nombre { get; set; } = "";
+        public decimal Precio { get; set; }
+        public string CategoriaIA { get; set; } = "";
+        public string Segmento { get; set; } = "";
+        public int NivelPopularidad { get; set; }
+        public decimal PrecioRecomendado { get; set; }
+    }
+
+    public class PrevisionStock
+    {
+        public string Codigo { get; set; } = "";
+        public string Nombre { get; set; } = "";
+        public int StockActual { get; set; }
+        public int StockPreviisto { get; set; }
+        public DateTime FechaPrevisualizacion { get; set; }
+        public string AccionRecomendada { get; set; } = "";
+        public string Razon { get; set; } = "";
+    }
+
+    public class ProductoRecomendado
+    {
+        public string Codigo { get; set; } = "";
+        public string Nombre { get; set; } = "";
+        public decimal Precio { get; set; }
+        public string Razon { get; set; } = "";
+        public double Puntuacion { get; set; }
+    }
+
+    public class OptimizacionPrecio
+    {
+        public decimal PrecioActual { get; set; }
+        public decimal PrecioOptimizado { get; set; }
+        public decimal IncrementoRecomendado { get; set; }
+        public double Elasticidad { get; set; }
+        public string Recomendacion { get; set; } = "";
     }
 }

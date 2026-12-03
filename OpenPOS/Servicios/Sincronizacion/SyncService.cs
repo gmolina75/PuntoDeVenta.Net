@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace OpenPOS.Servicios.Sincronizacion
 {
@@ -198,12 +199,12 @@ namespace OpenPOS.Servicios.Sincronizacion
 
     public static class JsonSerializerHelper
     {
-        public static string Serialize<T>(T obj) => System.Text.Json.JsonSerializer.Serialize(obj);
+        public static string Serialize<T>(T obj) => JsonConvert.SerializeObject(obj);
         public static bool TryDeserialize<T>(string json, out T result)
         {
             try
             {
-                result = System.Text.Json.JsonSerializer.Deserialize<T>(json);
+                result = JsonConvert.DeserializeObject<T>(json);
                 return result != null;
             }
             catch

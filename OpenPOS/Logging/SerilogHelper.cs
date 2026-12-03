@@ -7,11 +7,11 @@ namespace OpenPOS.Logging
 {
     public static class SerilogHelper
     {
-        private static ILogger? _logger;
+        private static Serilog.Core.Logger _logger;
         private static bool _configured = false;
         private static readonly object _lock = new object();
 
-        public static ILogger Logger
+        public static Serilog.Core.Logger Logger
         {
             get
             {
@@ -30,7 +30,7 @@ namespace OpenPOS.Logging
         }
 
         public static void Configure(
-            string? logPath = null,
+            string logPath = null,
             LogEventLevel minLevel = LogEventLevel.Information,
             bool enableConsole = true)
         {
@@ -71,7 +71,7 @@ namespace OpenPOS.Logging
         }
 
         public static void ReConfigure(
-            string? logPath = null,
+            string logPath = null,
             LogEventLevel minLevel = LogEventLevel.Information,
             bool enableConsole = true)
         {
