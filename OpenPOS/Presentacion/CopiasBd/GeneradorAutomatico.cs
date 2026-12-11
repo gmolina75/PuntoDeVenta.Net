@@ -9,6 +9,7 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -50,36 +51,82 @@ namespace OpenPOS.Presentacion.CopiasBd
 
             }
         }
+
+        /// <summary>
+        /// Valida que el nombre de base de datos contenga solo caracteres seguros (letras, números, guiones y guiones bajos).
+        /// </summary>
+        private static bool EsNombreBaseDeDatosValido(string nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+                return false;
+            // Solo letras, números, guiones bajos y guiones normales
+            return Regex.IsMatch(nombre, @"^[a-zA-Z0-9_-]+$");
+        }
+
+        /// <summary>
+        /// Sanitiza la ruta para prevenir path traversal attacks
+        /// </summary>
+        private static string SanitizarRuta(string ruta)
+        {
+            if (string.IsNullOrWhiteSpace(ruta))
+                return string.Empty;
+            // Normalizar la ruta y asegurar que no contenga caracteres peligrosos
+            return System.IO.Path.GetFullPath(ruta);
+        }
+
         private void ejecucion()
         {
+            // Validar base de datos
+            if (!EsNombreBaseDeDatosValido(Base_De_datos))
+            {
+                this.Invoke((MethodInvoker)delegate {
+                    MessageBox.Show($"Nombre de base de datos inválido: {Base_De_datos}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    acaba = false;
+                    Pcargando.Visible = false;
+                });
+                return;
+            }
+
+            // Sanitizar ruta
+            string rutaSegura = SanitizarRuta(txtRuta.Text);
+            if (string.IsNullOrEmpty(rutaSegura))
+            {
+                this.Invoke((MethodInvoker)delegate {
+                    MessageBox.Show("Ruta de respaldo inválida", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    acaba = false;
+                    Pcargando.Visible = false;
+                });
+                return;
+            }
+
             string miCarpeta = "Copias_de_Seguridad_de_" + txtsoftware;
-            if (System.IO.Directory.Exists(txtRuta.Text + miCarpeta))
+            if (System.IO.Directory.Exists(rutaSegura + miCarpeta))
             {
 
             }
             else
             {
-                System.IO.Directory.CreateDirectory(txtRuta.Text + miCarpeta);
+                System.IO.Directory.CreateDirectory(rutaSegura + miCarpeta);
             }
-            string ruta_completa = txtRuta.Text + miCarpeta;
+            string ruta_completa = rutaSegura + miCarpeta;
             string SubCarpeta = ruta_completa + @"\Respaldo_al_" + DateTime.Now.Day + "_" + (DateTime.Now.Month) + "_" + DateTime.Now.Year + "_" + DateTime.Now.Hour + "_" + DateTime.Now.Minute;
+
             try
             {
                 System.IO.Directory.CreateDirectory(System.IO.Path.Combine(ruta_completa, SubCarpeta));
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-
+                OpenPOS.Logging.Logger.Error(ex, $"Error al crear directorio de respaldo: {SubCarpeta}");
             }
             try
             {
                 string v_nombre_respaldo = Base_De_datos + ".bak";
-                string nombreDb = CONEXION.SqlScriptRunner.IdentificadorSeguro(Base_De_datos);
+                string nombreDbSeguro = SqlScriptRunner.IdentificadorSeguro(Base_De_datos);
                 string rutaRespaldo = System.IO.Path.Combine(SubCarpeta, v_nombre_respaldo);
                 CONEXIONMAESTRA.abrir();
-                SqlCommand cmd = new SqlCommand("BACKUP DATABASE " + nombreDb + " TO DISK = @ruta", CONEXIONMAESTRA.conectar);
+                SqlCommand cmd = new SqlCommand($"BACKUP DATABASE [{nombreDbSeguro}] TO DISK = @ruta", CONEXIONMAESTRA.conectar);
                 cmd.Parameters.AddWithValue("@ruta", rutaRespaldo);
                 cmd.ExecuteNonQuery();
                 acaba = true;

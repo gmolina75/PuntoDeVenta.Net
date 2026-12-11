@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using OpenPOS.Servicios.ServiciosCore;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -26,6 +27,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("prediccion/ventas")]
         public async Task<ActionResult<PrediccionVentas>> PredecirVentas([FromBody] PeticionPrediccion request)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             _logger.LogInformation("[AI] Solicitud de predicción de ventas recibida");
             
             var parametros = new ParametrosPrediccion
@@ -45,6 +49,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("recomendaciones")]
         public async Task<ActionResult<List<ProductoRecomendado>>> ObtenerRecomendaciones([FromBody] PeticionRecomendacion request)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             _logger.LogInformation("[AI] Solicitud de recomendaciones recibida");
             var recomendados = await _prediccionService.RecomendarProductosAsync(request);
             return Ok(recomendados);
@@ -53,6 +60,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("optimizacion/precio")]
         public async Task<ActionResult<OptimizacionPrecio>> OptimizarPrecio([FromBody] PrecioOptimizationRequest request)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             _logger.LogInformation("[AI] Solicitud de optimización de precio recibida");
             var resultado = await _prediccionService.OptimizarPrecioAsync(request);
             return Ok(resultado);
@@ -61,6 +71,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("analisis/inventario")]
         public async Task<ActionResult<AnalisisInventario>> AnalizarInventario([FromBody] List<ProductoInventario> productos)
         {
+            if (productos == null || productos.Count == 0)
+                return BadRequest("Se requiere al menos un producto");
+
             _logger.LogInformation("[AI] Análisis de inventario recibido");
             var analisis = await _prediccionService.AnalizarInventarioAsync(productos);
             return Ok(analisis);
@@ -69,6 +82,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("detectar/anomalias")]
         public async Task<ActionResult<List<Anomalia>>> DetectarAnomalias([FromBody] DatosVentasHistoricas datos)
         {
+            if (datos == null || datos.VentasDiarias == null || datos.VentasDiarias.Count == 0)
+                return BadRequest("Se requieren datos de ventas válidos");
+
             var anomalias = await DeteccionAnomaliasAI(datos);
             return Ok(anomalias);
         }
@@ -76,6 +92,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("clasificacion/productos")]
         public async Task<ActionResult<List<ProductoClasificado>>> ClasificarProductos([FromBody] List<ProductoBasico> productos)
         {
+            if (productos == null || productos.Count == 0)
+                return BadRequest("Se requiere al menos un producto");
+
             var clasificados = await ClasificacionProductosAI(productos);
             return Ok(clasificados);
         }
@@ -83,6 +102,9 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         [HttpPost("prevision/stock")]
         public async Task<ActionResult<List<PrevisionStock>>> PreverStock([FromBody] List<ProductoInventario> productos)
         {
+            if (productos == null || productos.Count == 0)
+                return BadRequest("Se requiere al menos un producto");
+
             var previsiones = await PrevisionStockAI(productos);
             return Ok(previsiones);
         }
@@ -140,7 +162,7 @@ namespace OpenPOS.Servicios.WebApi.Controllers
                 Codigo = p.Codigo,
                 Nombre = p.Nombre,
                 StockActual = p.Stock,
-                StockPreviisto = CalcularPrevisionStockAI(p),
+                StockPrevisto = CalcularPrevisionStockAI(p),
                 FechaPrevisualizacion = DateTime.Today.AddDays(7),
                 AccionRecomendada = DeterminarAccionStockAI(p),
                 Razon = DeterminarRazonStockAI(p)
@@ -158,38 +180,69 @@ namespace OpenPOS.Servicios.WebApi.Controllers
         // DTOs
         public class PeticionPrediccion
         {
+            [Required]
             public DateTime FechaBase { get; set; }
+            
+            [Required]
             public List<decimal> VentasHistoricas { get; set; } = new List<decimal>();
+            
+            [StringLength(100)]
             public string Producto { get; set; } = "";
+            
+            [StringLength(50)]
             public string Canal { get; set; } = "";
+            
+            [Range(0, 100)]
             public int PromocionesActivas { get; set; }
+            
+            [Range(-50, 50)]
             public decimal TemperaturaPromedio { get; set; }
         }
 
         public class PeticionRecomendacion
         {
+            [Required]
             public List<ProductoBasico> ProductosSComprados { get; set; } = new List<ProductoBasico>();
+            
+            [StringLength(50)]
             public string Categoria { get; set; } = "";
+            
+            [Range(1, 20)]
             public int Limite { get; set; } = 5;
         }
 
         public class PrecioOptimizationRequest
         {
+            [Required]
             public decimal PrecioActual { get; set; }
+            
+            [Required]
             public decimal DemandaHistorica { get; set; }
+            
+            [Range(-5, 5)]
             public double Elasticidad { get; set; }
         }
 
         public class DatosVentasHistoricas
         {
+            [Required]
             public List<DateTime> Fechas { get; set; } = new List<DateTime>();
+            
+            [Required]
             public List<decimal> VentasDiarias { get; set; } = new List<decimal>();
         }
 
         public class ProductoBasico
         {
+            [Required]
+            [StringLength(50)]
             public string Codigo { get; set; } = "";
+            
+            [Required]
+            [StringLength(200)]
             public string Nombre { get; set; } = "";
+            
+            [Required]
             public decimal Precio { get; set; }
         }
 
@@ -218,7 +271,7 @@ namespace OpenPOS.Servicios.WebApi.Controllers
             public string Codigo { get; set; } = "";
             public string Nombre { get; set; } = "";
             public int StockActual { get; set; }
-            public int StockPreviisto { get; set; }
+            public int StockPrevisto { get; set; }
             public DateTime FechaPrevisualizacion { get; set; }
             public string AccionRecomendada { get; set; } = "";
             public string Razon { get; set; } = "";

@@ -10,6 +10,7 @@ using OpenPOS.Presentacion.Menu;
 using OpenPOS.Presentacion.REPORTES.Impresion_de_comprobantes;
 using OpenPOS.Sunat;
 using OpenPOS.Sunat.Ecuador;
+using OpenPOS.Servicios.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -200,7 +201,7 @@ namespace OpenPOS.Presentacion.Ventas
             return new SRIConfiguracion
             {
                 CertificadoPath = Properties.Settings.Default.SriCertificadoPath,
-                Contrasena = Properties.Settings.Default.SriContrasena
+                Contrasena = CredentialHelper.Decrypt(Properties.Settings.Default.SriContrasena)
             };
         }
 

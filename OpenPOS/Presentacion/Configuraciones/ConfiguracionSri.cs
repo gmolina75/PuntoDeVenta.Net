@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using OpenPOS.UI;
+using OpenPOS.Servicios.Helpers;
 
 namespace OpenPOS.Presentacion.Configuraciones
 {
@@ -9,6 +10,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         public ConfiguracionSri()
         {
             InitializeComponent();
+            cargarDatosGuardados();
         }
 
         private void btnCargarCertificado_Click(object sender, EventArgs e)
@@ -25,6 +27,12 @@ namespace OpenPOS.Presentacion.Configuraciones
             }
         }
 
+        private void cargarDatosGuardados()
+        {
+            txtCertificado.Text = Properties.Settings.Default.SriCertificadoPath;
+            txtContrasena.Text = CredentialHelper.Decrypt(Properties.Settings.Default.SriContrasena);
+        }
+
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!System.IO.File.Exists(txtCertificado.Text))
@@ -33,9 +41,18 @@ namespace OpenPOS.Presentacion.Configuraciones
                 return;
             }
             Properties.Settings.Default.SriCertificadoPath = txtCertificado.Text;
-            Properties.Settings.Default.SriContrasena = txtContrasena.Text;
+            // Encriptar contraseña usando DPAPI antes de guardar
+            Properties.Settings.Default.SriContrasena = CredentialHelper.Encrypt(txtContrasena.Text);
             Properties.Settings.Default.Save();
             DialogService.Show("Configuración SRI guardada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        /// <summary>
+        /// Obtiene la contraseña SRI desencriptada.
+        /// </summary>
+        public string ObtenerContrasenaSri()
+        {
+            return CredentialHelper.Decrypt(Properties.Settings.Default.SriContrasena);
         }
     }
 }
