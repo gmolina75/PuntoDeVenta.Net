@@ -107,6 +107,7 @@
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Caching" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.ServiceModel" />
@@ -506,6 +507,7 @@
     <Compile Include="Servicios\ServiciosCore\ServiceResult.cs" />
     <Compile Include="Servicios\ServiciosCore\AsyncHelper.cs" />
     <Compile Include="Servicios\Helpers\CredentialHelper.cs" />
+    <Compile Include="Servicios\Helpers\CacheService.cs" />
     <Compile Include="Servicios\Sincronizacion\SyncService.cs" />
     <Compile Include="Servicios\HealthChecks\HealthCheckService.cs" />
     <Compile Include="Presentacion\Reportes\ReportesKardex\REPORTES_DE_INVENTARIOS_todos\FormMovimientosBuscar.cs">

@@ -71,6 +71,53 @@ namespace OpenPOS.CONEXION
             }
         }
 
+        /// <summary>
+        /// Versión asincrónica de Ejecutar para no bloquear hilos de UI.
+        /// </summary>
+        public static async System.Threading.Tasks.Task EjecutarAsync(string cadenaConexion, string script, Action<int, int, string> progreso = null)
+        {
+            if (string.IsNullOrWhiteSpace(script))
+            {
+                return;
+            }
+
+            List<string> lotes = Dividir(script);
+
+            int total = 0;
+            foreach (string lote in lotes)
+            {
+                if (!string.IsNullOrWhiteSpace(lote))
+                {
+                    total++;
+                }
+            }
+
+            using (var conexion = new SqlConnection(cadenaConexion))
+            {
+                await conexion.OpenAsync().ConfigureAwait(false);
+                int indice = 0;
+                foreach (string lote in lotes)
+                {
+                    if (string.IsNullOrWhiteSpace(lote))
+                    {
+                        continue;
+                    }
+
+                    using (var comando = new SqlCommand(lote, conexion))
+                    {
+                        comando.CommandTimeout = 0;
+                        await comando.ExecuteNonQueryAsync().ConfigureAwait(false);
+                    }
+
+                    indice++;
+                    if (progreso != null)
+                    {
+                        progreso(indice, total, PrimeraLinea(lote));
+                    }
+                }
+            }
+        }
+
         private static string PrimeraLinea(string lote)
         {
             if (string.IsNullOrEmpty(lote))
