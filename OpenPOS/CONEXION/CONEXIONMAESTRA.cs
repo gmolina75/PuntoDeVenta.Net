@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using OpenPOS.Logging;
 
 namespace OpenPOS.CONEXION
 {
@@ -34,6 +35,7 @@ namespace OpenPOS.CONEXION
             }
             catch (Exception ex)
             {
+                Logger.Error(ex, "Error al obtener la cadena de conexión");
                 throw new InvalidOperationException(
                     "No se pudo obtener la cadena de conexión. Verifique ConnectionString.xml y la clave de cifrado " +
                     "(OPENPOS_CRYPTO_KEY / appSetting 'OpenPOS:CryptoKey' / openpos.key).", ex);
