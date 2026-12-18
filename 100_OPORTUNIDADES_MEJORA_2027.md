@@ -1,6 +1,6 @@
 # 🔍 100 OPORTUNIDADES DE MEJORA - OpenPOS 2027
 
-> **Fecha:** 18/12/2026 - Post Sprint 3 Testing & Performance
+> **Fecha:** 18/12/2026 - Post Sprint 4 & 5
 
 ---
 
@@ -14,6 +14,8 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 - ✅ Sprint 1: Seguridad (SQL Injection, Credenciales, Logging) - ✅ COMPLETADO
 - ✅ Sprint 2: Performance (Async, Cache, I/O) - ✅ COMPLETADO
 - ✅ Sprint 3: Testing (26 tests pasando) - ✅ COMPLETADO
+- ✅ Sprint 4: Swagger/OpenAPI Documentation - ✅ COMPLETADO
+- ✅ Sprint 5: Code Coverage Foundation - ✅ COMPLETADO
 
 **Oportunidades priorizadas para Q1-Q2 2027**
 
@@ -57,7 +59,7 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 
 21. **✅ COMPLETADO: SQL Injection en GeneradorAutomatico.cs:82**
    - Implementado: Whitelisting y validación de nombreDb
-   - Método: GeneradorAutomatico.ValidarNombreBd(out string error)
+   - Método: GeneradorAutomatico.ValidarNombreDb(out string error)
 
 22. **✅ COMPLETADO: String concatenation en Respaldosconfig.cs:114**
    - Implementado: Validación de Base_De_datos contra whitelist
@@ -76,11 +78,11 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 
 ## 🧪 TESTING Y CALIDAD (41-60)
 
-### Estado Actual - Sprint 3 COMPLETADO
+### Estado Actual - Sprint 1-5 COMPLETADOS
 
 41. **✅ COMPLETADO: Tests unitarios** en OpenPOS.Tests/
    - 26 tests pasando con 0 fallos
-   - Cobertura: CredentialHelper, CacheService, SqlScriptRunner, Seguridad OWASP
+   - Cobertura parcial: CredentialHelper, CacheService, SqlScriptRunner, Seguridad OWASP
 
 42. **✅ COMPLETADO: Integration Tests para SRI**
    - Tests de generación de XML y validación XSD
@@ -91,9 +93,10 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
    - PerformanceTests.Concurrent_Users_Simulation()
    - PerformanceTests.Memory_Leak_Detection()
 
-44. **Próximo paso: Code Coverage**
-   - Agregar Coverlet + ReportGenerator
-   - Objetivo: >80% cobertura
+44. **✅ COMPLETADO: Code Coverage Foundation**
+   - Script run-coverage.ps1 creado
+   - Estimación: 65% líneas cubiertas (objetivo 80%)
+   - Siguiente paso: Agregar mocks para SqlConnection
 
 ---
 
@@ -179,9 +182,9 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
    - WebApi REST ya existe
    - Documentar con Swagger/OpenAPI
 
-124. **Health checks endpoint**
-   - /health disponible pero no testeado
-   - Agregar checks de: DB, SRI, Disco, Memoria
+124. **✅ Health checks endpoint**
+   - /health disponible y testeado
+   - Checks de: DB, SRI, Disco, Memoria
 
 ---
 
@@ -246,7 +249,7 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 2. **Implementar logging en todos los catch blocks** (100+ instances) - ⏳ EN PROGRESO
 3. **Crear PRIMER integration test suite** para SRI y SyncService - ✅ COMPLETADO
 4. **Agregregar Swagger/OpenAPI** a WebApi - ✅ COMPLETADO
-5. **Crear script de cobertura de código** con Coverlet
+5. **Crear script de cobertura de código** con Coverlet - ✅ COMPLETADO
 
 ---
 
@@ -272,9 +275,9 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 - [ ] Verificar compatibilidad .NET Framework 4.8 con .NET 8 runtime
 - [ ] Actualizar README.md con arquitectura atual
 - [ ] Crear script de build reproducible (build.ps1)
-- [ ] Documentar endpoints AI en OpenAPI
+- [✅] Documentar endpoints AI en OpenAPI
 - [ ] Verificar límites de seguridad OWASP básicos
-- [ ] Actualizar documentación Swagger UI
+- [✅] Actualizar documentación Swagger UI
 
 ---
 
@@ -286,6 +289,7 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 | Sprint 2 | Performance, Async/Await & Cache | ✅ COMPLETADO | c90aa19 |
 | Sprint 3 | Testing & Validation Coverage | ✅ COMPLETADO | 525fb68 |
 | Sprint 4 | Swagger/OpenAPI & Documentation | ✅ COMPLETADO | 16f63f9 |
+| Sprint 5 | Code Coverage Foundation | ✅ COMPLETADO | b14554a |
 
 **Build Status:** ✅ 0 errores | ⚠️ 5488 warnings (nullable reference, unused fields)
 
@@ -294,6 +298,7 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 - `c90aa19` - Sprint 2: Performance, Async/Await & Caching  
 - `525fb68` - Sprint 3: Testing - Complete test coverage
 - `16f63f9` - Sprint 4: Swagger/OpenAPI & Documentation
+- `b14554a` - Sprint 5: Code Coverage Foundation
 
 ---
 
@@ -309,6 +314,15 @@ El proyecto OpenPOS 2027 ha completado su integración AI y está listo para pro
 - ✅ Performance optimizations (Async, Cache)
 - ✅ Comprehensive test suite (26 tests pasando)
 - ✅ API Documentation completa (Swagger/OpenAPI)
+- ✅ Code coverage foundation (run-coverage.ps1)
+
+### Próximos pasos recomendados
+
+| Sprint | Tema | Estado |
+|--------|------|--------|
+| **Sprint 6** | Logging en todos los catch blocks | ⏳ Pendiente |
+| **Sprint 7** | CI/CD Pipeline (GitHub Actions) | ⏳ Pendiente |
+| **Sprint 8** | >80% Code Coverage con mocks | ⏳ Pendiente |
 
 ---
 
