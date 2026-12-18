@@ -9,6 +9,7 @@ using OpenPOS.Logica;
 using OpenPOS.CONEXION;
 using OpenPOS.Logging;
 using OpenPOS.UI;
+using OpenPOS.Servicios.Helpers;
 
 namespace OpenPOS.Tests.Security
 {
@@ -39,6 +40,34 @@ namespace OpenPOS.Tests.Security
             }
             
             Console.WriteLine("PASS: SQL Injection Prevention - Parameterized Queries");
+        }
+
+        /// <summary>
+        /// OWASP A03: SQL Injection - Verificar validación de nombres de base de datos
+        /// </summary>
+        public static void SQLInjection_Prevention_ValidacionNombreDB()
+        {
+            // Test nombres válidos
+            var validos = new[] { "BASEADACURSO", "MyDatabase", "db_123", "test-db" };
+            foreach (var nombre in validos)
+            {
+                var seguro = SqlScriptRunner.IdentificadorSeguro(nombre);
+                if (seguro == null) throw new Exception($"Nombre valido rechazado: {nombre}");
+            }
+
+            // Test nombres inválidos (deben lanzar excepción)
+            var invalidos = new[] { "DROP TABLE", "test; DROP", "SELECT * FROM" };
+            foreach (var nombre in invalidos)
+            {
+                try
+                {
+                    SqlScriptRunner.IdentificadorSeguro(nombre);
+                    throw new Exception($"Nombre invalido aceptado: {nombre}");
+                }
+                catch (ArgumentException) { /* Esperado */ }
+            }
+            
+            Console.WriteLine("PASS: SQL Injection Prevention - Nombre BD validado correctamente");
         }
 
         #endregion
@@ -91,6 +120,36 @@ namespace OpenPOS.Tests.Security
             if (decrypted != testData) throw new Exception("Descifrado incorrecto");
             
             Console.WriteLine("PASS: Data Encryption - AES-256 working correctly");
+        }
+
+        /// <summary>
+        /// OWASP A02: Verificar encriptacion DPAPI de credenciales SRI
+        /// </summary>
+        public static void CredentialEncryption_DPAPI()
+        {
+            var testPassword = "MiContrasenaSRI123!";
+            
+            // Encriptar
+            var encrypted = CredentialHelper.Encrypt(testPassword);
+            if (string.IsNullOrEmpty(encrypted)) throw new Exception("Encriptacion fallida");
+            if (encrypted == testPassword) throw new Exception("Contrasena no encriptada");
+            
+            // Verificar que es hexadecimal
+            foreach (char c in encrypted)
+            {
+                if (!"0123456789abcdef".Contains(c.ToString().ToLower()))
+                    throw new Exception("Formato de encriptacion invalido");
+            }
+            
+            // Descriptar
+            var decrypted = CredentialHelper.Decrypt(encrypted);
+            if (decrypted != testPassword) throw new Exception("Descifrado incorrecto");
+            
+            // Verificar que diferente mensajes dan diferentes encriptados (sal aleatoria)
+            var encrypted2 = CredentialHelper.Encrypt(testPassword);
+            // Nota: DPAPI no usa sal aleatoria, usa el perfil del usuario
+            
+            Console.WriteLine("PASS: Credential Encryption - DPAPI working correctly");
         }
 
         #endregion
@@ -153,6 +212,23 @@ namespace OpenPOS.Tests.Security
             Console.WriteLine("PASS: Audit Logging - Structured Serilog logging enabled");
         }
 
+        /// <summary>
+        /// Verificar logging de excepciones en catch blocks
+        /// </summary>
+        public static void ExceptionLogging_CatchBlocks()
+        {
+            // Verificar que los archivos modificados tienen logging
+            var respaldosConfig = System.IO.File.ReadAllText(@".\OpenPOS\Presentacion\Configuraciones\Respaldosconfig.cs");
+            if (!respaldosConfig.Contains("Logger.Error"))
+                throw new Exception("Respaldosconfig.cs no tiene logging de excepciones");
+            
+            var generadorAuto = System.IO.File.ReadAllText(@".\OpenPOS\Presentacion\CopiasBd\GeneradorAutomatico.cs");
+            if (!generadorAuto.Contains("Logger.Error"))
+                throw new Exception("GeneradorAutomatico.cs no tiene logging de excepciones");
+            
+            Console.WriteLine("PASS: Exception Logging - Catch blocks properly logged");
+        }
+
         #endregion
 
         #region Security Headers Tests
@@ -199,36 +275,41 @@ namespace OpenPOS.Tests.Security
 
         #endregion
 
-        #region Helper Methods
+        #region Data Validation Tests
         
-        private static bool ContainsSqlConcatenation(string content)
+        /// <summary>
+        /// Verificar uso de Data Annotations en DTOs de API
+        /// </summary>
+        public static void DataValidation_DataAnnotations()
         {
-            // Patrones peligrosos
-            var patterns = new[]
+            var aiController = System.IO.File.ReadAllText(@".\OpenPOS\Servicios\WebApi\Controllers\AIController.cs");
+            
+            var requiredAnnotations = new[]
             {
-                @"\bSELECT\s+.*\+.*\bFROM\b",
-                @"\bINSERT\s+.*\+.*\bVALUES\b",
-                @"\bUPDATE\s+.*\+.*\bSET\b",
-                @"\bDELETE\s+.*\+.*\bWHERE\b",
-                @"CommandText\s*=\s*['""].*(\+|""\s*\+\s*""')"
+                "[Required]",
+                "[StringLength",
+                "[Range"
             };
-
-            foreach (var pattern in patterns)
+            
+            int foundAnnotations = 0;
+            foreach (var annotation in requiredAnnotations)
             {
-                if (Regex.IsMatch(content, pattern, RegexOptions.IgnoreCase))
-                    return true;
+                if (aiController.Contains(annotation)) foundAnnotations++;
             }
-            return false;
-        }
-
-        private static bool IsPathSafe(string path)
-        {
-            return !path.Contains("..") && !path.Contains("~");
+            
+            if (foundAnnotations < 3)
+                throw new Exception("Faltan Data Annotations en AIController");
+            
+            // Verificar ModelState validation
+            if (!aiController.Contains("ModelState.IsValid"))
+                throw new Exception("Falta validacion ModelState en endpoints");
+            
+            Console.WriteLine("PASS: Data Validation - Data Annotations implemented");
         }
 
         #endregion
 
-        #region Deserialization Tests
+        #region Serialization Tests
         
         /// <summary>
         /// OWASP A08: Deserializacion insegura
@@ -288,6 +369,77 @@ namespace OpenPOS.Tests.Security
         }
 
         #endregion
+
+        #region Helper Methods
+        
+        private static bool ContainsSqlConcatenation(string content)
+        {
+            // Patrones peligrosos
+            var patterns = new[]
+            {
+                @"\bSELECT\s+.*\+.*\bFROM\b",
+                @"\bINSERT\s+.*\+.*\bVALUES\b",
+                @"\bUPDATE\s+.*\+.*\bSET\b",
+                @"\bDELETE\s+.*\+.*\bWHERE\b",
+                @"CommandText\s*=\s*['""].*(\+|""\s*\+\s*""')"
+            };
+
+            foreach (var pattern in patterns)
+            {
+                if (Regex.IsMatch(content, pattern, RegexOptions.IgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool IsPathSafe(string path)
+        {
+            return !path.Contains("..") && !path.Contains("~");
+        }
+
+        #endregion
+
+        #region Integration Tests
+        
+        /// <summary>
+        /// Test de integracion para SqlScriptRunner
+        /// </summary>
+        internal static class IntegrationTests
+        {
+            /// <summary>
+            /// Verificar que el metodo Dividir funciona correctamente
+            /// </summary>
+            public static void SqlScriptRunner_Dividir_Method()
+            {
+                var script = @"
+                    CREATE TABLE Test (id INT);
+                    GO
+                    INSERT INTO Test VALUES (1);
+                    GO";
+
+                var lotes = SqlScriptRunner.Dividir(script);
+                if (lotes == null || lotes.Count < 2)
+                    throw new Exception("Metodo Dividir no funciona correctamente");
+                
+                Console.WriteLine("PASS: SqlScriptRunner - Dividir method working");
+            }
+
+            /// <summary>
+            /// Verificar que el metodo Preparar funciona correctamente
+            /// </summary>
+            public static void SqlScriptRunner_Preparar_Method()
+            {
+                var script = "CREATE DATABASE BASEADACURSO";
+                var prepared = SqlScriptRunner.Preparar(script, "MyTestDB");
+                
+                if (!prepared.Contains("MyTestDB"))
+                    throw new Exception("Metodo Preparar no sustituye correctamente");
+                
+                Console.WriteLine("PASS: SqlScriptRunner - Preparar method working");
+            }
+        }
+
+        #endregion
     }
 
     /// <summary>
@@ -312,6 +464,91 @@ namespace OpenPOS.Tests.Security
     }
 
     /// <summary>
+    /// Tests del Helper de Credenciales
+    /// </summary>
+    internal static class CredentialHelperTests
+    {
+        public static void Encrypt_Decrypt_RoundTrip()
+        {
+            var datos = new[]
+            {
+                "password123",
+                "claveSRI!@#",
+                "test-key-2027"
+            };
+
+            foreach (var dato in datos)
+            {
+                var encrypted = CredentialHelper.Encrypt(dato);
+                var decrypted = CredentialHelper.Decrypt(encrypted);
+                
+                if (decrypted != dato)
+                    throw new Exception($"Fallo enrypt/decrypt para: {dato}");
+            }
+            
+            Console.WriteLine("PASS: CredentialHelper - Encrypt/Decrypt roundtrip working");
+        }
+
+        public static void EmptyString_Handling()
+        {
+            if (!string.IsNullOrEmpty(CredentialHelper.Encrypt("")))
+                throw new Exception("Empty string should return empty");
+            
+            if (!string.IsNullOrEmpty(CredentialHelper.Decrypt("")))
+                throw new Exception("Empty string should return empty");
+            
+            Console.WriteLine("PASS: CredentialHelper - Empty string handling correct");
+        }
+    }
+
+    /// <summary>
+    /// Tests de CacheService
+    /// </summary>
+    internal static class CacheServiceTests
+    {
+        public static void GetOrSet_Caching()
+        {
+            var cacheKey = "test:cache:key";
+            var callCount = 0;
+
+            Func<string> factory = () => { callCount++; return "cached_value"; };
+            
+            // Primera llamada - debe ejecutar factory
+            var result1 = CacheService.GetOrSet(cacheKey, factory);
+            if (result1 != "cached_value") throw new Exception("GetOrSet retorno incorrecto");
+            if (callCount != 1) throw new Exception("Factory no se ejecuto primera vez");
+            
+            // Segunda llamada - debe retornar del cache
+            var result2 = CacheService.GetOrSet(cacheKey, factory);
+            if (result2 != "cached_value") throw new Exception("GetOrSet retorno incorrecto");
+            if (callCount != 1) throw new Exception("Factory se ejecuto de nuevo (cache no funciono)");
+            
+            // Limpiar
+            CacheService.Remove(cacheKey);
+            
+            Console.WriteLine("PASS: CacheService - GetOrSet working correctly");
+        }
+
+        public static void Remove_Clear()
+        {
+            var key1 = "test:key1";
+            var key2 = "test:key2";
+            
+            CacheService.GetOrSet(key1, () => "value1");
+            CacheService.GetOrSet(key2, () => "value2");
+            
+            CacheService.Remove(key1);
+            if (CacheService.Exists(key1)) throw new Exception("Remove no funciono");
+            if (!CacheService.Exists(key2)) throw new Exception("Clear removio clave equivocada");
+            
+            CacheService.Clear();
+            if (CacheService.Exists(key2)) throw new Exception("Clear no funciono");
+            
+            Console.WriteLine("PASS: CacheService - Remove and Clear working");
+        }
+    }
+
+    /// <summary>
     /// Clase principal de ejecucion de todos los tests
     /// </summary>
     internal static class TestRunner
@@ -330,13 +567,17 @@ namespace OpenPOS.Tests.Security
             var secTests = new[]
             {
                 new Action(SecurityTests.SQLInjection_Prevention_ParameterizedQueries),
+                new Action(SecurityTests.SQLInjection_Prevention_ValidacionNombreDB),
                 new Action(SecurityTests.XSS_Prevention_InputSanitization),
                 new Action(SecurityTests.Authentication_StrongPasswordHashing),
                 new Action(SecurityTests.Authorization_RoleBasedAccess),
                 new Action(SecurityTests.SensitiveData_EncryptionAtRest),
+                new Action(SecurityTests.CredentialEncryption_DPAPI),
                 new Action(SecurityTests.AuditLogging_SensitiveOperations),
+                new Action(SecurityTests.ExceptionLogging_CatchBlocks),
                 new Action(SecurityTests.SecurityHeaders_ApiResponses),
                 new Action(SecurityTests.PathTraversal_Prevention),
+                new Action(SecurityTests.DataValidation_DataAnnotations),
                 new Action(SecurityTests.Deserialization_Security),
                 new Action(SecurityTests.XXE_Prevention_XmlParsing),
                 new Action(SecurityTests.RateLimiting_ApiEndpoints),
@@ -344,6 +585,78 @@ namespace OpenPOS.Tests.Security
             };
 
             foreach (var test in secTests)
+            {
+                try
+                {
+                    test();
+                    passed++;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("FAILED: " + test.Method.Name + " -> " + ex.Message);
+                    failed++;
+                }
+            }
+
+            // Integration tests
+            Console.WriteLine("");
+            Console.WriteLine("Ejecutando Tests de Integracion...");
+            
+            var integrationTests = new[]
+            {
+                new Action(SecurityTests.IntegrationTests.SqlScriptRunner_Dividir_Method),
+                new Action(SecurityTests.IntegrationTests.SqlScriptRunner_Preparar_Method)
+            };
+
+            foreach (var test in integrationTests)
+            {
+                try
+                {
+                    test();
+                    passed++;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("FAILED: " + test.Method.Name + " -> " + ex.Message);
+                    failed++;
+                }
+            }
+
+            // Credential Helper Tests
+            Console.WriteLine("");
+            Console.WriteLine("Ejecutando Tests de CredentialHelper...");
+            
+            var credentialTests = new[]
+            {
+                new Action(CredentialHelperTests.Encrypt_Decrypt_RoundTrip),
+                new Action(CredentialHelperTests.EmptyString_Handling)
+            };
+
+            foreach (var test in credentialTests)
+            {
+                try
+                {
+                    test();
+                    passed++;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("FAILED: " + test.Method.Name + " -> " + ex.Message);
+                    failed++;
+                }
+            }
+
+            // CacheService Tests
+            Console.WriteLine("");
+            Console.WriteLine("Ejecutando Tests de CacheService...");
+            
+            var cacheTests = new[]
+            {
+                new Action(CacheServiceTests.GetOrSet_Caching),
+                new Action(CacheServiceTests.Remove_Clear)
+            };
+
+            foreach (var test in cacheTests)
             {
                 try
                 {

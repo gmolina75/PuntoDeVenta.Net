@@ -6,6 +6,7 @@ using OpenPOS.CONEXION;
 using OpenPOS.Presentacion.Asistenteinstalacion;
 using OpenPOS.UI;
 using OpenPOS.Sunat.Ecuador;
+using OpenPOS.Servicios.Helpers;
 
 namespace OpenPOS.Tests
 {
@@ -97,6 +98,52 @@ namespace OpenPOS.Tests
             {
                 Assert(Desencryptacion.appPwdUnique == KeyProvider.MasterKey,
                     "La clave de Desencryptacion no coincide con KeyProvider");
+            });
+            
+            // Nuevos tests Sprint 3 - CredentialHelper y CacheService
+            Console.WriteLine("");
+            Console.WriteLine("=== Tests nuevos Sprint 3: CredentialHelper & CacheService ===");
+            
+            Check("CredentialHelper.Encrypt genera cadena hexadecimal", () =>
+            {
+                string encrypted = CredentialHelper.Encrypt("test_password");
+                Assert(!string.IsNullOrEmpty(encrypted), "Encrypt retorno vacio");
+                
+                // Verificar que es hexadecimal
+                foreach (char c in encrypted.ToLower())
+                {
+                    if ("0123456789abcdef".IndexOf(c) < 0)
+                        throw new Exception("Encrypt no retorno hexadecimal: " + encrypted);
+                }
+            });
+            
+            Check("CredentialHelper.Decrypt recupera valor original", () =>
+            {
+                string original = "mi_contrasena_senhubre_2027";
+                string encrypted = CredentialHelper.Encrypt(original);
+                string decrypted = CredentialHelper.Decrypt(encrypted);
+                Assert(decrypted == original, "Decrypt no recupero el valor original");
+            });
+            
+            Check("CacheService.GetOrSet funciona correctamente", () =>
+            {
+                int callCount = 0;
+                string result = CacheService.GetOrSet("test:cache", () => { callCount++; return "cached_value"; });
+                Assert(result == "cached_value", "GetOrSet retorno incorrecto");
+                Assert(callCount == 1, "Factory no se ejecuto primera vez");
+                
+                // Segunda llamada debe usar cache
+                result = CacheService.GetOrSet("test:cache", () => { callCount++; return "wrong_value"; });
+                Assert(callCount == 1, "Factory se ejecuto de nuevo (cache no funciono)");
+                
+                CacheService.Remove("test:cache");
+            });
+            
+            Check("CacheService.Remove elimina la clave", () =>
+            {
+                CacheService.GetOrSet("test:remove", () => "value");
+                CacheService.Remove("test:remove");
+                Assert(!CacheService.Exists("test:remove"), "Remove no elimino la clave");
             });
 
             Check("AES cifra y descifra correctamente (ida y vuelta)", () =>
