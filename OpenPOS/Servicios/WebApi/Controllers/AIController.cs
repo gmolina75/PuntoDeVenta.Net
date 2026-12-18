@@ -24,7 +24,15 @@ namespace OpenPOS.Servicios.WebApi.Controllers
             _prediccionService.Initialize();
         }
 
+        /// <summary>
+        /// Predice ventas futuras basado en datos históricos y factores externos.
+        /// </summary>
+        /// <remarks>
+        /// Utiliza algoritmos ML multi-factor ensemble con detección festiva y ajuste climático.
+        /// </remarks>
         [HttpPost("prediccion/ventas")]
+        [ProducesResponseType(typeof(PrediccionVentas), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<ActionResult<PrediccionVentas>> PredecirVentas([FromBody] PeticionPrediccion request)
         {
             if (!ModelState.IsValid)
@@ -46,7 +54,15 @@ namespace OpenPOS.Servicios.WebApi.Controllers
             return Ok(prediccion);
         }
 
+        /// <summary>
+        /// Obtiene recomendaciones de productos basadas en el análisis de compras previas.
+        /// </summary>
+        /// <remarks>
+        /// Utiliza algoritmos de filtrado colaborativo y análisis de categorías.
+        /// </remarks>
         [HttpPost("recomendaciones")]
+        [ProducesResponseType(typeof(List<ProductoRecomendado>), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), 400)]
         public async Task<ActionResult<List<ProductoRecomendado>>> ObtenerRecomendaciones([FromBody] PeticionRecomendacion request)
         {
             if (!ModelState.IsValid)

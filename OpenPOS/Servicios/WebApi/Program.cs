@@ -65,11 +65,20 @@ builder.Urls.Add("https://localhost:5001");
 var app = builder.Build();
 
 // Configure pipeline
-if (app.Environment.IsDevelopment())
-{
+    // Swagger is available in all environments for API documentation
     app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "OpenPOS API v1"));
-}
+    app.UseSwaggerUI(c => 
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "OpenPOS API v1");
+        c.SwaggerEndpoint("/swagger/v2/swagger.json", "OpenPOS API v2");
+        c.RoutePrefix = "swagger";
+    });
+
+    if (app.Environment.IsDevelopment())
+    {
+        // Development-only: Additional debugging middleware
+        app.UseDeveloperExceptionPage();
+    }
 
 // CORS
 app.UseCors("OpenPOSAPI");
