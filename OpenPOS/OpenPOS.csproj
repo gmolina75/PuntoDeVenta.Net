@@ -123,6 +123,9 @@
     <Reference Include="UIDC">
       <HintPath>..\UIDC.dll</HintPath>
     </Reference>
+    <Reference Include="DAL">
+      <HintPath>..\DAL_Integration\dal\bin\Release\net481\DAL.dll</HintPath>
+    </Reference>
     <Reference Include="System.Resources.Extensions">
       <HintPath>$(UserProfile)\.nuget\packages\system.resources.extensions\8.0.0\lib\netstandard2.0\System.Resources.Extensions.dll</HintPath>
     </Reference>

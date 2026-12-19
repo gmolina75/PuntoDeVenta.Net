@@ -1,0 +1,29 @@
+# NuGet
+packages/
+*.nuget
+.nuget/
+
+# Build
+bin/
+obj/
+!bin/.gitkeep
+
+# Files generated
+*.cache
+*.props
+*.targets
+*.resources
+*.user
+*.suo
+*.sln.docstates
+
+# Resharper
+*.DotSettings
+
+# IDE
+.vs/
+.idea/
+*.csproj.user
+
+# NuGet packages cache
+~/.nuget/packages/

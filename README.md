@@ -251,6 +251,40 @@ usuarios/permisos y comprobantes electrónicos.
 
 ---
 
+## 🔌 Integración DAL (gmolina75)
+
+El proyecto incluye integración con la capa de acceso a datos **[gmolina75/dal](https://github.com/gmolina75/dal)** para soporte avanzado de múltiples proveedores de bases de datos.
+
+### Características
+
+- ✅ Soporte múltiple de proveedores (SQL Server, MySQL, Oracle, PostgreSQL, SQLite)
+- ✅ Conexiones seguras con parámetros preparados
+- ✅ Operaciones asíncronas optimizadas
+- ✅ Manejo robusto de transacciones
+
+### Uso rápido
+
+```csharp
+// Configurar conexión
+bool ok = OpenPOS.DataLayer.OpenPOSDataLayer.ConfigurarConexion(
+    "Data Source=.;Initial Catalog=DB;User ID=user;Password=pass;"
+);
+
+// Ejecutar consulta
+DataSet result = OpenPOS.DataLayer.OpenPOSDataLayer.EjecutarConsulta(
+    "SELECT * FROM tabla WHERE id = @id",
+    OpenPOS.DataLayer.OpenPOSDataLayer.CrearParametro("@id", DbType.Int32, 1)
+);
+```
+
+### Archivos de integración
+
+- `OpenPOS/DataLayer/OpenPOSDataLayer.cs` - Wrapper de integración DAL
+- `DAL_Integration/README_INTEGRACION.md` - Documentación completa
+- `DAL_Integration/dal/` - Proyecto DAL clonado
+
+---
+
 ## ✅ Estado Sprint 1 2027 (COMPLETADO)
 
 ### Funcionalidades entregadas:
