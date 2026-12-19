@@ -72,8 +72,9 @@ namespace OpenPOS.CONEXION
                 plano = (string)aes.Decrypt(cifrado, clave, 256);
                 return true;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.Error(ex, "Error al intentar descifrar ConnectionString en TryDecrypt");
                 plano = null;
                 return false;
             }
