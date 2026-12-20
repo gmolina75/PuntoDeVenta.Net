@@ -40,6 +40,9 @@
     <Reference Include="System.Security" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="DAL">
+      <HintPath>..\DAL_Integration\dal\bin\Release\net48\DAL.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Serilog">
