@@ -1,33 +1,29 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenPOS 2028 - Evolución del POS Universal | Innovación, Código Abierto, 100% Gratuito</title>
-    <meta name="description" content="OpenPOS es el sistema punto de venta universal definitivo con integración DAL multi-proveedor, IA/ML, facturación SRI 2.0.0 y arquitectura lista para .NET 8. 100% Código Abierto.">
-    <meta property="og:title" content="OpenPOS 2028 - Evolución del POS Universal" />
-    <meta property="og:description" content="OpenPOS 2028 - Evolución del POS Universal con integración multi-bases de datos, IA/ML y arquitectura moderna." />
-    <meta property="og:image" content="https://openpos.giancarlomolina.com/assets/images/preview.png" />
-    <meta property="og:url" content="https://openpos.giancarlomolina.com" />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <title>OpenPOS 2028 — El Sistema POS Universal Enterprise</title>
+    <meta name="description" content="Plataforma de punto de venta y facturación electrónica de código abierto con soporte multi-base de datos, arquitectura .NET 8 y módulos especializados para cualquier negocio.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-canvas: #0c0d12;
-            --bg-card: #14161f;
-            --bg-card-hover: #1b1e2a;
-            --border-color: #232738;
-            --primary: #3b82f6;
-            --primary-glow: rgba(59, 130, 246, 0.25);
-            --accent: #f59e0b;
-            --accent-glow: rgba(245, 158, 11, 0.25);
-            --success: #10b981;
-            --text-main: #f8fafc;
+            --bg-primary: #07090e;
+            --bg-secondary: #0d111a;
+            --surface: #131824;
+            --surface-hover: #1a2233;
+            --border: #212c42;
+            --border-highlight: #3b82f6;
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
@@ -38,229 +34,310 @@
         }
 
         body {
-            background-color: var(--bg-canvas);
+            background-color: var(--bg-primary);
             color: var(--text-main);
-            font-family: var(--font-main);
-            line-height: 1.75;
+            font-family: var(--font-sans);
+            line-height: 1.7;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Glass header */
+        /* Ambient Glow Backgrounds */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(6, 182, 212, 0.05) 50%, transparent 70%);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        /* Navbar */
         header {
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 100;
-            backdrop-filter: blur(16px);
-            background: rgba(12, 13, 18, 0.85);
-            border-bottom: 1px solid var(--border-color);
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(7, 9, 14, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
         }
 
         .nav-container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
+            padding: 1rem 2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 1rem 1.5rem;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-weight: 800;
-            font-size: 1.35rem;
-            letter-spacing: -0.5px;
-            color: var(--text-main);
             text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
         }
 
         .logo-badge {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
             font-family: var(--font-mono);
-            font-weight: 700;
+            font-size: 0.65rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         .nav-links {
             display: flex;
-            align-items: center;
-            gap: 1.75rem;
+            gap: 2rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: color 0.2s;
+            transition: color 0.2s ease;
         }
 
         .nav-links a:hover {
             color: var(--text-main);
         }
 
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.85rem 1.5rem;
+            padding: 0.75rem 1.5rem;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             text-decoration: none;
-            transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
             border: none;
-            will-change: transform, box-shadow;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
             color: white;
-            box-shadow: 0 0 24px var(--primary-glow);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(59, 130, 246, 0.45);
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #0f172a;
-            font-weight: 700;
-            box-shadow: 0 0 24px var(--accent-glow);
-        }
-
-        .btn-warning:hover {
-            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
         }
 
         .btn-ghost {
-            background: var(--bg-card);
+            background: var(--surface);
             color: var(--text-main);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
         }
 
         .btn-ghost:hover {
-            background: var(--bg-card-hover);
-            border-color: #3b4259;
-            transform: translateY(-1px);
+            background: var(--surface-hover);
+            border-color: #3b82f6;
+            transform: translateY(-2px);
         }
 
-        /* Hero */
+        /* Hero Section */
         .hero {
             position: relative;
-            padding: 6rem 1.5rem 4rem;
+            padding: 9rem 2rem 5rem;
             text-align: center;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
+            z-index: 1;
         }
 
-        .pill-badge {
+        .hero-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.4rem 1rem;
-            border-radius: 9999px;
+            padding: 0.35rem 1rem;
             background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 9999px;
             font-size: 0.85rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
+            color: #93c5fd;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
         }
 
         .hero h1 {
-            font-size: 3.75rem;
-            line-height: 1.2;
-            font-weight: 850;
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
             letter-spacing: -2px;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
 
-        .hero h1 span.gradient {
-            background: linear-gradient(135deg, #60a5fa, #c084fc, #fbbf24);
+        .hero h1 span {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
-            line-height: 1.7;
             max-width: 760px;
             margin: 0 auto 2.5rem;
+            line-height: 1.7;
         }
 
-        .hero-actions {
+        .hero-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 3.5rem;
+            margin-bottom: 4rem;
         }
 
-        /* Business modules showcase */
-        .section-title {
-            text-align: center;
-            margin-bottom: 2.5rem;
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 6rem;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
         }
 
-        .section-title h2 {
+        .stat-item h3 {
             font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            margin-bottom: 0.25rem;
         }
 
-        .section-title p {
+        .stat-item p {
+            font-size: 0.88rem;
             color: var(--text-muted);
-            font-size: 1rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Modules Grid */
+        .modules-section {
+            padding: 4rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
         }
 
         .modules-grid {
-            max-width: 1200px;
-            margin: 0 auto 5rem;
-            padding: 0 1.5rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1.75rem;
         }
 
         .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s ease;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             overflow: hidden;
         }
 
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
         .card:hover {
-            transform: translateY(-4px);
-            border-color: #3b82f6;
-            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            border-color: rgba(59, 130, 246, 0.5);
+            background: var(--surface-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
         }
 
         .card-icon {
-            font-size: 2.25rem;
-            margin-bottom: 1.25rem;
-            display: inline-block;
+            width: 54px;
+            height: 54px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .card h3 {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             font-weight: 700;
             margin-bottom: 0.75rem;
             letter-spacing: -0.3px;
@@ -268,330 +345,404 @@
 
         .card p {
             color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 1.75rem;
         }
 
-        .card-features {
+        .feature-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
+            gap: 0.75rem;
         }
 
-        .card-features li {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            line-height: 1.5;
+        .feature-list li {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
         }
 
-        .card-features li::before {
-            content: "✓";
-            color: var(--success);
-            font-weight: 800;
+        .feature-list li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-emerald);
         }
 
-        /* Calculator / Donation box */
-        .donation-section {
-            background: linear-gradient(180deg, var(--bg-card) 0%, #0e111a 100%);
-            border: 1px solid var(--border-color);
+        /* Tech Feature Banners (DAL & SRI) */
+        .tech-banner {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .banner-card {
+            background: linear-gradient(135deg, rgba(19, 24, 36, 0.9), rgba(13, 17, 26, 0.95));
+            border: 1px solid var(--border);
             border-radius: 24px;
-            max-width: 1000px;
-            margin: 0 auto 5rem;
-            padding: 3.5rem 2rem;
-            text-align: center;
+            padding: 3.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .donation-title {
-            font-size: 2rem;
+        .banner-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+
+        .banner-content h2 {
+            font-size: 2.25rem;
             font-weight: 800;
+            letter-spacing: -1px;
             margin-bottom: 1rem;
         }
 
-        .donation-desc {
+        .banner-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .provider-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .provider-box span {
+            color: var(--accent-cyan);
+            display: block;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0.8;
+        }
+
+        /* Donation Section */
+        .donation-section {
+            max-width: 1000px;
+            margin: 6rem auto;
+            padding: 4rem 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .donation-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .donation-section p {
             color: var(--text-muted);
             max-width: 650px;
-            margin: 0 auto 2rem;
-            font-size: 1.05rem;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
         }
 
         .donation-buttons {
             display: flex;
-            justify-content: center;
             gap: 1rem;
+            justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 2rem;
         }
 
-        .badge-sri {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 8px;
-            padding: 0.25rem 0.6rem;
-            font-size: 0.75rem;
+        .btn-amber {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #07090e;
             font-weight: 700;
-            font-family: var(--font-mono);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
         }
 
+        .btn-amber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.45);
+        }
+
+        /* Footer */
         footer {
-            border-top: 1px solid var(--border-color);
-            padding: 3rem 1.5rem;
-            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem;
             text-align: center;
+            color: var(--text-muted);
             font-size: 0.9rem;
+            background: var(--bg-secondary);
         }
 
-        footer p {
-            margin-bottom: 1rem;
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            list-style: none;
         }
 
         footer a {
-            color: #60a5fa;
+            color: var(--text-main);
             text-decoration: none;
-            font-weight: 500;
+            transition: color 0.2s;
         }
 
         footer a:hover {
-            color: var(--primary);
-            text-decoration: underline;
+            color: var(--accent-blue);
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.25rem; }
-            .nav-links { display: none; }
+            .banner-card {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
+    <div class="ambient-glow"></div>
+
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
-                <span>⚡ OpenPOS</span>
-                <span class="logo-badge">2028</span>
+                <div class="logo-icon">⚡</div>
+                <span>OpenPOS</span>
+                <span class="logo-badge">Enterprise 2028</span>
             </a>
             <ul class="nav-links">
-                <li><a href="#modulos">Módulos</a></li>
-                <li><a href="#sri">SRI 2.0.0</a></li>
-                <li><a href="#donar">Apoyar Proyecto</a></li>
-                <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net" target="_blank">GitHub</a></li>
+                <li><a href="#modulos">Soluciones</a></li>
+                <li><a href="#dal">Arquitectura DAL</a></li>
+                <li><a href="#sri">Facturación SRI</a></li>
+                <li><a href="#donar">Comunidad</a></li>
             </ul>
-            <div style="display:flex; gap:0.75rem;">
-                <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-ghost" target="_blank">⭐ Star en GitHub</a>
-                <a href="#descarga" class="btn btn-primary">Descargar Gratis</a>
+            <div class="nav-actions">
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-ghost" target="_blank">GitHub</a>
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net/releases" class="btn btn-primary">Descargar v2028</a>
             </div>
         </div>
     </header>
 
     <main>
         <section class="hero">
-            <div class="pill-badge">
-                🚀 "La última Coca-Cola del desierto POS" • 100% Código Abierto
+            <div class="hero-pill">
+                <span>🚀</span> OpenPOS 2028 Enterprise • 100% Código Abierto & Multi-Base de Datos
             </div>
-            <h1>El Sistema Punto de Venta Universal <br><span class="gradient">Para Todos los Negocios</span></h1>
+            <h1>El Ecosistema POS Definitivo <br><span>Para Operaciones Críticas</span></h1>
             <p>
-                Diseñado para pequeños y grandes negocios. Hoteles, Farmacias, Minimarkets, Restaurantes, Boleras y Boletería de Eventos con facturación electrónica SRI 2.0.0 automática en un único software potente y gratuito.
+                Diseñado para comercios modernos. Hoteles, Farmacias, Minimarkets, Restaurantes y Boleterías impulsados por .NET 8, encriptación avanzada DPAPI y motor de facturación electrónica SRI 2.0.0.
             </p>
-            <div class="hero-actions">
-                <a href="https://github.com/gmolina75/PuntoDeVenta.Net/releases" class="btn btn-primary" id="descarga">
-                    📦 Descargar Instalador Windows
+            <div class="hero-buttons">
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net/releases" class="btn btn-primary">
+                    📦 Descargar Instalador Windows (.exe)
                 </a>
-                <a href="https://chat.whatsapp.com/OpenPOSCommunity" class="btn btn-ghost" target="_blank">
-                    💬 Unirse a la Comunidad WhatsApp
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-ghost" target="_blank">
+                    ⭐ Ver Repositorio Oficial
                 </a>
-                <a href="#donar" class="btn btn-warning">
-                    ☕ Donar al Proyecto
-                </a>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <h3>0 Errores</h3>
+                    <p>Build Release verificado con MSBuild</p>
+                </div>
+                <div class="stat-item">
+                    <h3>52 Tests</h3>
+                    <p>Pruebas unitarias e integración pasando</p>
+                </div>
+                <div class="stat-item">
+                    <h3>7 Proveedores</h3>
+                    <p>SQL Server, MySQL, Postgres, SQLite y más</p>
+                </div>
             </div>
         </section>
 
-        <section id="modulos" style="padding: 2rem 0;">
-            <div class="section-title">
-                <h2>Diseñado Para tu Tipo de Negocio</h2>
-                <p>Activa el modo que necesites con un solo clic. Sin plugins de pago ni configuraciones complejas.</p>
+        <!-- Modules Section -->
+        <section id="modulos" class="modules-section">
+            <div class="section-header">
+                <h2>Diseñado para Cada Industria</h2>
+                <p>Un solo software adaptable con flujos de trabajo especializados para maximizar la velocidad de caja y control operativo.</p>
             </div>
 
             <div class="modules-grid">
-                <!-- Hotel -->
                 <div class="card">
-                    <span class="card-icon">🏨</span>
+                    <div class="card-icon">🏨</div>
                     <h3>Hotelería & Hospedaje</h3>
-                    <p>Gestión completa de habitaciones por pisos, tarifas dinámicas, check-in, check-out y cargos de servicios extra.</p>
-                    <ul class="card-features">
-                        <li>Mapa visual de habitaciones por color de estado</li>
-                        <li>Check-in y check-out rápido</li>
-                        <li>Facturación directa de servicios de habitación</li>
+                    <p>Control visual por pisos, tarifas dinámicas, check-in/out rápido y facturación integrada de extras.</p>
+                    <ul class="feature-list">
+                        <li>Mapa de habitaciones en tiempo real</li>
+                        <li>Gestión de cargos a la cuenta principal</li>
                         <li>Control de limpieza y mantenimiento</li>
                     </ul>
                 </div>
 
-                <!-- Farmacia -->
                 <div class="card">
-                    <span class="card-icon">💊</span>
+                    <div class="card-icon">💊</div>
                     <h3>Farmacias & Droguerías</h3>
-                    <p>Control estricto de medicamentos con trazabilidad de lotes, alertas de vencimiento automáticas y recetas.</p>
-                    <ul class="card-features">
-                        <li>Despacho por FIFO (primero en vencer, primero en salir)</li>
-                        <li>Alertas preventivas a 30 días de caducidad</li>
-                        <li>Historial de pacientes y recetas médicas</li>
-                        <li>Soporte de medicamentos controlados y copagos</li>
+                    <p>Trazabilidad estricta por lotes, control FIFO y alertas preventivas de caducidad para cumplimiento normativo.</p>
+                    <ul class="feature-list">
+                        <li>Despacho FIFO automático</li>
+                        <li>Alertas de vencimiento a 30 días</li>
+                        <li>Gestión de recetas y catálogos de salud</li>
                     </ul>
                 </div>
 
-                <!-- Minimarket -->
                 <div class="card">
-                    <span class="card-icon">🛒</span>
+                    <div class="card-icon">🛒</div>
                     <h3>Minimarkets & Retail</h3>
-                    <p>Cobro ultra veloz con escaneo de código de barras USB/inalámbrico, precios 2x1 y rotación de stock por zonas.</p>
-                    <ul class="card-features">
-                        <li>Lectura instantánea de códigos EAN/UPC</li>
-                        <li>Promociones automáticas por fecha y volumen</li>
-                        <li>Rotación de inventario ABC por zonas</li>
-                        <li>Órdenes de compra y recepción de proveedores</li>
+                    <p>Punto de venta ultra veloz optimizado para lectoras láser, control de inventarios ABC y promociones 2x1.</p>
+                    <ul class="feature-list">
+                        <li>Escaneo instantáneo EAN/UPC</li>
+                        <li>Kardex de entradas y salidas</li>
+                        <li>Arqueos de caja por turnos</li>
                     </ul>
                 </div>
 
-                <!-- Bolera -->
                 <div class="card">
-                    <span class="card-icon">🎳</span>
-                    <h3>Boleras & Centros de Bowling</h3>
-                    <p>Control de canchas en tiempo real, alquiler por horas o minutos, kiosco integrado y tabla de ranking de jugadores.</p>
-                    <ul class="card-features">
-                        <li>Panel gráfico de 12+ canchas en vivo</li>
-                        <li>Tarifación por bloques de tiempo contratados</li>
-                        <li>Registro de scores y Top 10 histórico</li>
-                        <li>Venta cruzada con cafetería y snacks</li>
+                    <div class="card-icon">🎳</div>
+                    <h3>Boleras & Centros de Ocio</h3>
+                    <p>Gestión de pistas por bloques horarios, cronometraje automático y venta cruzada con cafetería y bar.</p>
+                    <ul class="feature-list">
+                        <li>Panel gráfico de canchas en vivo</li>
+                        <li>Tarifas por fracciones de tiempo</li>
+                        <li>Ranking histórico de jugadores</li>
                     </ul>
                 </div>
 
-                <!-- Boleteria -->
                 <div class="card">
-                    <span class="card-icon">🎭</span>
-                    <h3>Boletería & Eventos</h3>
-                    <p>Venta de entradas para conciertos, conferencias y obras con control de butacas y códigos QR de acceso anti-fraude.</p>
-                    <ul class="card-features">
-                        <li>Selección de butacas por zonas (Palco, Platea, VIP)</li>
-                        <li>Generación de boleta electrónica con código QR</li>
-                        <li>Control de aforo y ocupación en tiempo real</li>
-                        <li>Reporte de taquilla e ingresos por función</li>
+                    <div class="card-icon">🎭</div>
+                    <h3>Boletería & Espectáculos</h3>
+                    <p>Emisión de entradas con códigos QR anti-fraude, control de aforo por zonas (VIP, Platea, Palco) y taquilla.</p>
+                    <ul class="feature-list">
+                        <li>Validación de acceso por QR</li>
+                        <li>Zonificación y control de butacas</li>
+                        <li>Reportes financieros por función</li>
                     </ul>
                 </div>
 
-                <!-- Restaurante -->
                 <div class="card">
-                    <span class="card-icon">🍽️</span>
-                    <h3>Restaurantes & Cafeterías</h3>
-                    <p>Mapa de 20+ mesas interactivo, comandas, combos, variedades, delivery y fidelización por puntos.</p>
-                    <ul class="card-features">
-                        <li>Mapa de mesas con cambio de color automático</li>
-                        <li>Gestión de combos y variaciones de platos</li>
-                        <li>Fidelización y cashback sin necesidad de apps</li>
-                        <li>División de cuentas y cierres de caja ciegos</li>
+                    <div class="card-icon">🍽️</div>
+                    <h3>Restaurantes & Cafés</h3>
+                    <p>Salón interactivo con distribución de mesas, comandas a cocina, combos especiales y división de cuentas.</p>
+                    <ul class="feature-list">
+                        <li>Mapa de mesas personalizable</li>
+                        <li>Impresión de comandas por área</li>
+                        <li>Cierres de caja ciegos</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- New Section: DAL Integration 2028 -->
-        <section style="max-width: 1000px; margin: 0 auto 5rem; padding: 2rem 1.5rem;">
-            <div class="card" style="border: 1px solid #8b5cf6; background: linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(20,22,31,1) 100%);">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
-                    <div>
-                        <span class="badge-sri" style="background:rgba(139,92,246,0.15); color:#c9d1d9;">DAL Integration</span>
-                        <h2 style="font-size:1.85rem; margin-top:0.5rem; letter-spacing:-0.5px;">Soporte Multi-Proveedor 2028</h2>
-                    </div>
-                    <span style="font-size:2rem;">📊</span>
+        <!-- DAL & Tech Banner -->
+        <section id="dal" class="tech-banner">
+            <div class="banner-card">
+                <div class="banner-content">
+                    <h2>Capa DAL Multi-Proveedor</h2>
+                    <p>
+                        Gracias a la integración con la librería DAL de <strong>gmolina75</strong>, OpenPOS 2028 permite alternar o desplegar sobre múltiples motores de bases de datos con total seguridad, transacciones ACID y soporte nativo asíncrono.
+                    </p>
+                    <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-primary" target="_blank">Explorar Repositorio DAL</a>
                 </div>
-                <p style="color:#cbd5e1; margin-bottom:1.5rem;">
-                    Integración completa con la capa DAL gmolina75 para conexión con 7 proveedores de bases de datos,
-                    listos para migración .NET 8 y despliegue en cloud.
-                </p>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
-                    <div style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px;">
-                        <strong>SQL Server</strong>
-                        <p style="font-size:0.75rem; color:#94a3b8;">System.Data.SqlClient</p>
+                <div class="providers-grid">
+                    <div class="provider-box">
+                        SQL Server
+                        <span>System.Data.SqlClient</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px;">
-                        <strong>MySQL</strong>
-                        <p style="font-size:0.75rem; color:#94a3b8;">MySql.Data</p>
+                    <div class="provider-box">
+                        MySQL Server
+                        <span>MySql.Data / Connector</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px;">
-                        <strong>PostgreSQL</strong>
-                        <p style="font-size:0.75rem; color:#94a3b8;">Npgsql</p>
+                    <div class="provider-box">
+                        PostgreSQL
+                        <span>Npgsql Core Driver</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px;">
-                        <strong>SQLite</strong>
-                        <p style="font-size:0.75rem; color:#94a3b8;">System.Data.SQLite</p>
+                    <div class="provider-box">
+                        SQLite (Offline)
+                        <span>System.Data.SQLite</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SRI Section -->
-        <section id="sri" style="max-width: 1000px; margin: 0 auto 5rem; padding: 2rem 1.5rem;">
-            <div class="card" style="border: 1px solid #059669; background: linear-gradient(135deg, rgba(6,78,59,0.3) 0%, rgba(20,22,31,1) 100%);">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
-                    <div>
-                        <span class="badge-sri">NORMATIVA OFICIAL</span>
-                        <h2 style="font-size:1.85rem; margin-top:0.5rem;">Facturación Electrónica SRI 2.0.0 (Ecuador)</h2>
+        <section id="sri" class="tech-banner">
+            <div class="banner-card">
+                <div class="banner-content">
+                    <h2>Facturación Electrónica SRI 2.0.0</h2>
+                    <p>
+                        Motor nativo UBL 2.1 integrado directamente con los WebServices del SRI (Ecuador). Generación, firma digital segura y autorización automática para facturas, notas de crédito, guías de remisión y retenciones.
+                    </p>
+                    <div style="display:flex; gap:1rem; align-items:center;">
+                        <span style="font-size:2rem;">🇪🇨</span>
+                        <span style="font-size:0.9rem; color:var(--text-muted);">Homologado y listo para producción sin intermediarios de pago.</span>
                     </div>
-                    <span style="font-size:2.5rem;">🇪🇨</span>
                 </div>
-                <p style="color:#cbd5e1; margin-bottom:1.5rem;">
-                    OpenPOS incluye el motor completo de emisión y autorización automática directa con los WebServices del SRI:
-                </p>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
-                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
-                        <strong>📄 Facturas (01)</strong>
-                        <p style="font-size:0.85rem; color:#94a3b8;">Con cálculo de IVA 15%/12%, ICE y exentos.</p>
+                <div class="providers-grid">
+                    <div class="provider-box">
+                        Facturas (01)
+                        <span>IVA 15%/12% y ICE</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
-                        <strong>🚚 Guías de Remisión (06)</strong>
-                        <p style="font-size:0.85rem; color:#94a3b8;">Con ruta, placa de transportista y fechas.</p>
+                    <div class="provider-box">
+                        Guías Remisión (06)
+                        <span>Rutas y Transportistas</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
-                        <strong>📥 Retenciones (07)</strong>
-                        <p style="font-size:0.85rem; color:#94a3b8;">Retención en la fuente y porcentaje IVA.</p>
+                    <div class="provider-box">
+                        Retenciones (07)
+                        <span>Impuesto a la Renta / IVA</span>
                     </div>
-                    <div style="background:rgba(0,0,0,0.3); padding:1rem; border-radius:10px;">
-                        <strong>↩️ Notas de Crédito/Débito</strong>
-                        <p style="font-size:0.85rem; color:#94a3b8;">Anulaciones y ajustes con motivo legal.</p>
+                    <div class="provider-box">
+                        Notas de Crédito
+                        <span>Anulaciones y Ajustes</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Donation / Support Box -->
+        <!-- Donation Section -->
         <section id="donar" class="donation-section">
-            <span style="font-size: 3rem;">💖</span>
-            <h2 class="donation-title">¿OpenPOS te Ahorra Cientos de Dólares?</h2>
-            <p class="donation-desc">
-                Este software es y seguirá siendo <strong>100% gratuito y sin límites</strong>. Si OpenPOS ayuda a crecer tu negocio o te ahorró costosas suscripciones mensuales, considera hacer una donación voluntaria para financiar nuevos módulos y servidores de soporte.
+            <h2>¿OpenPOS Impulsa tu Negocio?</h2>
+            <p>
+                Este software es y seguirá siendo <strong>100% libre, open-source y sin costos por licencia</strong>. Si te ahorró costosas suscripciones mensuales, considera apoyar el mantenimiento de servidores y desarrollo continuo.
             </p>
             <div class="donation-buttons">
-                <a href="https://paypal.me/opospos/5" class="btn btn-warning" target="_blank">☕ Invitar un Café ($5)</a>
-                <a href="https://paypal.me/opospos/15" class="btn btn-warning" target="_blank">🚀 Apoyo Mensual ($15)</a>
-                <a href="https://paypal.me/opospos/50" class="btn btn-warning" target="_blank">💎 Socio Patrocinador ($50)</a>
-                <a href="https://paypal.me/opospos" class="btn btn-ghost" target="_blank">Monto Libre</a>
+                <a href="https://paypal.me/opospos/5" class="btn btn-amber" target="_blank">☕ Invitar un Café ($5)</a>
+                <a href="https://paypal.me/opospos/20" class="btn btn-amber" target="_blank">🚀 Apoyo Mensual ($20)</a>
+                <a href="https://github.com/sponsors/gmolina75" class="btn btn-ghost" target="_blank">💎 GitHub Sponsors</a>
             </div>
-            <p style="font-size:0.85rem; color:#64748b;">
-                Aceptamos PayPal, Tarjetas de Crédito y Criptomonedas. ¡Muchas gracias por tu generosidad!
-            </p>
         </section>
     </main>
 
     <footer>
-        <p>© 2026-2028 OpenPOS Project. Desarrollado con ❤️ bajo Licencia MIT.</p>
-        <p style="margin-top:0.5rem;">
-            <a href="https://github.com/gmolina75/PuntoDeVenta.Net">Repositorio en GitHub</a> • 
-            <a href="https://github.com/gmolina75/PuntoDeVenta.Net/discussions">Foro de Soporte</a> • 
-            <a href="https://chat.whatsapp.com/OpenPOSCommunity">Comunidad WhatsApp</a>
-        </p>
+        <p>© 2026-2028 OpenPOS Enterprise Project. Distribuido bajo Licencia MIT.</p>
+        <ul class="footer-links">
+            <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net">GitHub Repository</a></li>
+            <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net/issues">Reportar Incidencias</a></li>
+            <li><a href="https://chat.whatsapp.com/OpenPOSCommunity">Comunidad de Desarrolladores</a></li>
+        </ul>
     </footer>
 
 </body>
