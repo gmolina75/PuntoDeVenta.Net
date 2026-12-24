@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.Common;
 using System.Collections.Generic;
 using DAL;
+using OpenPOS.Logging;
 
 namespace OpenPOS.DataLayer
 {
@@ -14,6 +15,7 @@ namespace OpenPOS.DataLayer
     public static class OpenPOSDataLayer
     {
         private static readonly DataAccess _dal = new DataAccess();
+        private static readonly string _component = "OpenPOSDataLayer";
 
         /// <summary>
         /// Configura la conexión a la base de datos usando DAL de gmolina75
@@ -32,6 +34,8 @@ namespace OpenPOS.DataLayer
             catch (Exception ex)
             {
                 _lastError = ex.Message;
+                Logger.Error(new Exception($"ConfigurarConexion falló para proveedor {provider}", ex),
+                    $"[{_component}] Error al configurar conexión");
                 return false;
             }
         }
