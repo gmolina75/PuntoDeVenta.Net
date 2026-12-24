@@ -33,7 +33,7 @@ namespace OpenPOS.Datos
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                OpenPOS.Logging.Logger.Error(ex, "Dclientes.insertar_clientes falló");
                 return false;
             }
             finally
