@@ -97,7 +97,7 @@ function Invoke-Tests {
             return $false
         }
     } else {
-        Write-Host "[!] Tests.exe no encontrado en $testPath"
+        Write-Host "WARNING" -NoNewline; Write-Host " Tests.exe no encontrado en $testPath"
         return $false
     }
 }

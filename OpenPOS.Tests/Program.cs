@@ -550,6 +550,126 @@ namespace OpenPOS.Tests
                 ThemeService.SetTheme(originalMode);
             });
 
+            // Sprint 8: Coverage >90% - Edge cases y métodos sin cubrir
+            Console.WriteLine("");
+            Console.WriteLine("=== Sprint 8: Coverage >90% - Edge Cases ===");
+
+            Check("CacheService - Get non-generic caches and returns factory value", () =>
+            {
+                string key = "sprint8:get:nongeneric";
+                CacheService.Remove(key);
+                int calls = 0;
+                object first = CacheService.Get(key, () => { calls++; return (object)"valor1"; });
+                Assert(object.Equals(first, "valor1"), "Get no devolvió el valor de la fábrica");
+                object second = CacheService.Get(key, () => { calls++; return (object)"valor2"; });
+                Assert(calls == 1, "La fábrica se ejecutó dos veces (caché no aplicó)");
+                Assert(object.Equals(second, "valor1"), "Get no devolvió el valor en caché");
+                CacheService.Remove(key);
+            });
+
+            Check("CacheService - Remove elimina la clave y Exists refleja el cambio", () =>
+            {
+                string key = "sprint8:remove";
+                CacheService.GetOrSet(key, () => "dato");
+                Assert(CacheService.Exists(key), "Exists debe ser true tras GetOrSet");
+                CacheService.Remove(key);
+                Assert(!CacheService.Exists(key), "Exists debe ser false tras Remove");
+            });
+
+            Check("CacheService - Clear vacía todas las claves", () =>
+            {
+                string k1 = "sprint8:clear:1";
+                string k2 = "sprint8:clear:2";
+                CacheService.GetOrSet(k1, () => "a");
+                CacheService.GetOrSet(k2, () => "b");
+                Assert(CacheService.Exists(k1) && CacheService.Exists(k2), "Las claves deben existir antes de Clear");
+                CacheService.Clear();
+                Assert(!CacheService.Exists(k1) && !CacheService.Exists(k2), "Clear no eliminó las claves");
+            });
+
+            Check("CacheService - GetOrSet con expiración personalizada", () =>
+            {
+                string key = "sprint8:customexpiry";
+                CacheService.Remove(key);
+                var value = CacheService.GetOrSet(key, () => "temporal", TimeSpan.FromMilliseconds(50));
+                Assert(value == "temporal", "GetOrSet no devolvió el valor esperado");
+                Assert(CacheService.Exists(key), "La clave debe existir antes de expirar");
+                System.Threading.Thread.Sleep(80);
+                Assert(!CacheService.Exists(key), "La clave debió expirar con la política personalizada");
+                CacheService.Remove(key);
+            });
+
+            Check("CacheService - Keys predefinidas no están vacías", () =>
+            {
+                Assert(!string.IsNullOrEmpty(CacheService.Keys.ConfiguracionEmpresa), "ConfiguracionEmpresa vacía");
+                Assert(!string.IsNullOrEmpty(CacheService.Keys.TiposComprobantes), "TiposComprobantes vacía");
+                Assert(!string.IsNullOrEmpty(CacheService.Keys.Monedas), "Monedas vacía");
+                Assert(!string.IsNullOrEmpty(CacheService.Keys.Ubigeo), "Ubigeo vacía");
+            });
+
+            Check("CredentialHelper - Encrypt/Decrypt con cadena vacía", () =>
+            {
+                Assert(CredentialHelper.Encrypt("") == "", "Encrypt de cadena vacía debe devolver vacío");
+                Assert(CredentialHelper.Decrypt("") == "", "Decrypt de cadena vacía debe devolver vacío");
+            });
+
+            Check("CredentialHelper - Caracteres especiales y Unicode", () =>
+            {
+                string original = "C0ntraseña!@#ñáéíóú¥€ 2028";
+                string encrypted = CredentialHelper.Encrypt(original);
+                string decrypted = CredentialHelper.Decrypt(encrypted);
+                Assert(decrypted == original, "Unicode/roundtrip falló: " + decrypted);
+            });
+
+            Check("PasswordHasher - EsHash valida el prefijo correctamente", () =>
+            {
+                Assert(PasswordHasher.EsHash(PasswordHasher.Hash("x")), "EsHash debe aceptar un hash generado");
+                Assert(!PasswordHasher.EsHash(null), "EsHash debe rechazar null");
+                Assert(!PasswordHasher.EsHash(""), "EsHash debe rechazar cadena vacía");
+                Assert(!PasswordHasher.EsHash("plaintext"), "EsHash debe rechazar texto plano");
+                Assert(!PasswordHasher.EsHash("P2$abc$def"), "EsHash debe rechazar prefijo incorrecto");
+            });
+
+            Check("PasswordHasher - Verificar rechaza formatos corruptos", () =>
+            {
+                var hash = PasswordHasher.Hash("secreto");
+                Assert(!PasswordHasher.Verificar(null, hash), "Verificar con password null debe fallar");
+                Assert(!PasswordHasher.Verificar("secreto", null), "Verificar con hash null debe fallar");
+                Assert(!PasswordHasher.Verificar("secreto", "P1$@@@@"), "Verificar con formato inválido debe fallar");
+                Assert(!PasswordHasher.Verificar("secreto", "P1$no-base64$$invalido$"), "Verificar con base64 inválido debe fallar si no lanza");
+            });
+
+            Check("PasswordHasher - Verificar rechaza hash con partes incorrectas", () =>
+            {
+                Assert(!PasswordHasher.Verificar("x", "P1$onlyonepart"), "Formato con 1 parte debe fallar");
+                Assert(!PasswordHasher.Verificar("x", "P1$a$b$c$d"), "Formato con demasiadas partes debe fallar");
+            });
+
+            Check("Logger - Info y Warn escriben sin lanzar excepciones", () =>
+            {
+                OpenPOS.Logging.Logger.Info("Sprint 8 - mensaje INFO de prueba");
+                OpenPOS.Logging.Logger.Warn("Sprint 8 - mensaje WARN de prueba");
+                Assert(!string.IsNullOrEmpty(OpenPOS.Logging.Logger.LogDirectory), "LogDirectory no debe ser vacío");
+            });
+
+            Check("Logger - Error con y sin excepción", () =>
+            {
+                OpenPOS.Logging.Logger.Error("Sprint 8 - error simple");
+                OpenPOS.Logging.Logger.Error(new Exception("Sprint 8 - excepción de prueba"), "contexto");
+                OpenPOS.Logging.Logger.Error(null, "mensaje con excepción null");
+            });
+
+            Check("PasswordHasher - Roundtrip con contraseñas de longitud variable", () =>
+            {
+                string[] passwords = { "a", "abc123", "Una contraseña muy larga con espacios y símbolos !@#$% 2028", "p" + new string('x', 100) };
+                foreach (var pwd in passwords)
+                {
+                    var h = PasswordHasher.Hash(pwd);
+                    Assert(PasswordHasher.Verificar(pwd, h), "Verificar falló para longitud " + pwd.Length);
+                    Assert(!PasswordHasher.Verificar(pwd + "!", h), "Verificar incorrecto pasó para longitud " + pwd.Length);
+                }
+            });
+
             Console.WriteLine();
             Console.WriteLine(string.Format("Pruebas ejecutadas: {0}, fallos: {1}", _ejecutadas, _fallos));
             return _fallos == 0 ? 0 : 1;
