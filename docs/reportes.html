@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenPOS 2028 — Centro de Reportes y KPIs Empresariales</title>
+    <meta name="description" content="Centro de reportes de OpenPOS con más de 60 reportes operativos y de configuración, y más de 50 KPIs para el estado del negocio y la operación en tiempo real.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #07090e;
+            --bg-secondary: #0d111a;
+            --surface: #131824;
+            --surface-hover: #1a2233;
+            --border: #212c42;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.05) 50%, transparent 70%);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .logo-badge {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--text-main); }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { background: var(--surface-hover); border-color: #3b82f6; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 9rem 2rem 4rem;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.25rem;
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            padding: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .section-header .section-meta {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-emerald);
+            margin-top: 1rem;
+        }
+
+        /* Content Wrapper */
+        .content-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem;
+        }
+
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .category-card .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .category-card .count {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            margin-top: 0.75rem;
+        }
+
+        /* Report Tables */
+        .report-table {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .report-table thead {
+            background: var(--surface-hover);
+        }
+
+        .report-table th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.3px;
+        }
+
+        .report-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--border);
+            color: #cbd5e1;
+        }
+
+        .report-table tbody tr:last-child td { border-bottom: none; }
+        .report-table tbody tr:hover { background: var(--surface-hover); }
+
+        .report-table .num {
+            font-family: var(--font-mono);
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+        }
+
+        .report-table .category-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+        }
+
+        .tag-operacion { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+        .tag-config { background: rgba(139, 92, 246, 0.12); color: #c084fc; }
+        .tag-finance { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+        .tag-facturacion { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+        .tag-sistema { background: rgba(236, 72, 153, 0.12); color: #f472b6; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-emerald), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .kpi-card:hover::before { opacity: 1; }
+
+        .kpi-card .kpi-num {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-emerald);
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .kpi-card .kpi-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .kpi-card .kpi-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Export Button row */
+        .export-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--bg-secondary);
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            list-style: none;
+        }
+
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover { color: var(--accent-blue); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .report-table { display: block; overflow-x: auto; }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">⚡</div>
+                <span>OpenPOS</span>
+                <span class="logo-badge">Reportes 2028</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#modulos">Soluciones</a></li>
+                <li><a href="index.html#dal">DAL</a></li>
+                <li><a href="index.html#sri">Facturación</a></li>
+                <li><a href="reportes.html" class="active">Reportes & KPIs</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net" class="btn btn-ghost" target="_blank">GitHub</a>
+                <a href="https://github.com/gmolina75/PuntoDeVenta.Net/releases" class="btn btn-primary">Descargar v2028</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-pill">
+                <span>📊</span> Centro de Reportes & KPIs • 60+ Reportes • 55+ Métricas
+            </div>
+            <h1>Reportes e Indicadores <span>para la Operación</span></h1>
+            <p>
+                Con más de 60 reportes especializados para operación y configuración, y más de 50 KPIs que evitan la toma de decisiones basada en la intuición: todo centralizado y listo para exportar.
+            </p>
+            <div class="hero-buttons">
+                <a href="#reportes" class="btn btn-primary">📋 Ver 60+ Reportes</a>
+                <a href="#kpis" class="btn btn-ghost">📈 Ver 55+ KPIs</a>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <h3>60+</h3>
+                    <p>Reportes operativos y de configuración</p>
+                </div>
+                <div class="stat-item">
+                    <h3>55+</h3>
+                    <p>KPIs de negocio y operación</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4</h3>
+                    <p>Categorías de reportes</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-wrapper">
+
+            <!-- Categories -->
+            <section style="margin: 5rem 0;">
+                <div class="section-header">
+                    <h2>Categorías de Reportes</h2>
+                    <p>Organizados por dominio para localizar rápido lo que necesitas.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <div class="icon-box" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2);">💵</div>
+                        <h3>Ventas y Facturación</h3>
+                        <p>Reportes de ventas por periodo, vendedor, producto, comprobante y cierre de caja con arqueo.</p>
+                        <div class="count">18 reportes</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="icon-box" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2);">📦</div>
+                        <h3>Inventario y Compras</h3>
+                        <p>Kardex, movimientos, compras, proveedores y análisis de rotación para optimizar el stock.</p>
+                        <div class="count">12 reportes</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="icon-box" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2);">👥</div>
+                        <h3>Clientes y Cartera</h3>
+                        <p>Perfiles, saldos, edades de deuda y seguimiento de clientes para la gestión financiera.</p>
+                        <div class="count">10 reportes</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="icon-box" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">🔧</div>
+                        <h3>Configuración y Sistema</h3>
+                        <p>Usuarios, roles, módulos, parámetros, licencias, auditoría y respaldos del sistema.</p>
+                        <div class="count">20+ reportes</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reportes -->
+            <section id="reportes">
+                <div class="section-header">
+                    <h2>Reportes Importantes</h2>
+                    <p>Listado completo de reportes disponibles en la plataforma.</p>
+                    <div class="section-meta">Total: 60+ reportes</div>
+                </div>
+
+                <!-- 1. Operación: Ventas -->
+                <h3 style="font-size:1.4rem; font-weight:700; margin:2rem 0 1rem; color: var(--accent-blue);">1. Operación — Ventas y Facturación (18)</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Reporte</th><th>Categoría</th><th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="num">01</td><td>Reporte de Ventas por Periodo</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Total diario/semanal/mensual de ventas</td></tr>
+                        <tr><td class="num">02</td><td>Reporte de Ventas por Vendedor/Empleado</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Comparativa de desempeño de cada operador</td></tr>
+                        <tr><td class="num">03</td><td>Reporte de Ventas por Producto</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Ranking de productos vendidos por cantidad y monto</td></tr>
+                        <tr><td class="num">04</td><td>Reporte de Ventas por Categoría</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Mapeo de categorías y performance</td></tr>
+                        <tr><td class="num">05</td><td>Reporte de Ventas por Zona/Turno</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Correlación caja/zona/horario</td></tr>
+                        <tr><td class="num">06</td><td>Detalle de Ticket/Comprobante</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Línea por línea de un comprobante</td></tr>
+                        <tr><td class="num">07</td><td>Cierre de Caja por Turno</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Suma de movimientos y total de caja por turno</td></tr>
+                        <tr><td class="num">08</td><td>Arqueo de Caja</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Conciliación de efectivo vs. declarado</td></tr>
+                        <tr><td class="num">09</td><td>Movimientos de Caja</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Entradas/salidas de dinero y justificaciones</td></tr>
+                        <tr><td class="num">10</td><td>Reporte de Ventas por Método de Pago</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Distribución efectivo, tarjeta, transferencia, etc.</td></tr>
+                        <tr><td class="num">11</td><td>Reporte de Ventas por Cliente</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Histórico de compras por cliente</td></tr>
+                        <tr><td class="num">12</td><td>Reporte de Ventas por Periodo y Producto</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Matriz periodo × producto</td></tr>
+                        <tr><td class="num">13</td><td>Reporte de Devoluciones/Anulaciones</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Reversos, motivos y su impacto neto</td></tr>
+                        <tr><td class="num">14</td><td>Reporte de Ventas Promedio y Ticket</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Ticket promedio, máximo, mínimo y desviación</td></tr>
+                        <tr><td class="num">15</td><td>Reporte de Utilidad por Venta</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Margen por transacción</td></tr>
+                        <tr><td class="num">16</td><td>Reporte de Ventas por Zona Geográfica (si aplica)</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Distribución por ubicación</td></tr>
+                        <tr><td class="num">17</td><td>Reporte de Comparativa entre Turnos</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Rendimiento por turno de trabajo</td></tr>
+                        <tr><td class="num">18</td><td>Reporte de Caja por Operador</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Movimientos por usuario/caja</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- 2. Operación: Inventario y Compras -->
+                <h3 style="font-size:1.4rem; font-weight:700; margin:2rem 0 1rem; color: var(--accent-purple);">2. Operación — Inventario y Compras (12)</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Reporte</th><th>Categoría</th><th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="num">19</td><td>Kardex de Inventario</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Entradas y salidas por producto y fecha</td></tr>
+                        <tr><td class="num">20</td><td>Movimientos de Inventario</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Todas las transacciones de stock</td></tr>
+                        <tr><td class="num">21</td><td>Salidas por Motivo</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Mermas, pérdidas y traslados</td></tr>
+                        <tr><td class="num">22</td><td>Entradas de Inventario</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Recepciones y ajustes de stock</td></tr>
+                        <tr><td class="num">23</td><td>Reporte de Compras a Proveedores</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Compras, proveedores y montos</td></tr>
+                        <tr><td class="num">24</td><td>Reporte de Gastos/Compras</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Gastos operativos por categoría</td></tr>
+                        <tr><td class="num">25</td><td>Productos sin Venta</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Inmovilización de stock</td></tr>
+                        <tr><td class="num">26</td><td>Productos de Alta Rotación</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Top vendidos y su rotación</td></tr>
+                        <tr><td class="num">27</td><td>Rotación de Inventario (ABC)</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Clasificación A/B/C de valor</td></tr>
+                        <tr><td class="num">28</td><td>Reporte de Margen por Producto/Categoría</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Rentabilidad por SKU</td></tr>
+                        <tr><td class="num">29</td><td>Reporte de Stock y Alertas</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Stock mínimo/seguridad y alertas</td></tr>
+                        <tr><td class="num">30</td><td>Reporte de Inventario General</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Snapshot de stock total</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- 3. Operación: Clientes y Cartera -->
+                <h3 style="font-size:1.4rem; font-weight:700; margin:2rem 0 1rem; color: var(--accent-amber);">3. Operación — Clientes y Cartera (10)</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Reporte</th><th>Categoría</th><th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="num">31</td><td>Cartera de Clientes</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Saldos por cliente</td></tr>
+                        <tr><td class="num">32</td><td>Saldos de Clientes (Detalle)</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Detallado por factura/pago</td></tr>
+                        <tr><td class="num">33</td><td>Edad de Cartera</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Antigüedad de deudas (0-30, 31-90, 90+ días)</td></tr>
+                        <tr><td class="num">34</td><td>Tasa de Recuperación</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Cobros vs. deuda generada</td></tr>
+                        <tr><td class="num">35</td><td>Clientes Nuevos</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Alta por periodo</td></tr>
+                        <tr><td class="num">36</td><td>Clientes Activos/Inactivos</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Frecuencia de compra</td></tr>
+                        <tr><td class="num">37</td><td>Reporte de Clientes por Compras</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Histórico y frecuencia</td></tr>
+                        <tr><td class="num">38</td><td>Clientes con Mejores Compras</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Top por monto/frecuencia</td></tr>
+                        <tr><td class="num">39</td><td>Reporte de Pagos/Transferencias</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Cartera pagada y vencida</td></tr>
+                        <tr><td class="num">40</td><td>Reporte de Cuentas por Cobrar</td><td><span class="category-tag tag-operacion">Operación</span></td><td>Balance de crédito</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- 4. Configuración y Sistema -->
+                <h3 style="font-size:1.4rem; font-weight:700; margin:2rem 0 1rem; color: var(--accent-cyan);">4. Configuración y Sistema (20+)</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Reporte</th><th>Categoría</th><th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="num">41</td><td>Usuarios y Roles</td><td><span class="category-tag tag-config">Config</span></td><td>Inventario de usuarios y permisos</td></tr>
+                        <tr><td class="num">42</td><td>Permisos por Rol</td><td><span class="category-tag tag-config">Config</span></td><td>Matriz rol → módulo/acción</td></tr>
+                        <tr><td class="num">43</td><td>Módulos y Funcionalidades</td><td><span class="category-tag tag-config">Config</span></td><td>Catálogo de funcionalidades activas</td></tr>
+                        <tr><td class="num">44</td><td>Empresa/Comercio</td><td><span class="category-tag tag-config">Config</span></td><td>Datos maestros de la empresa</td></tr>
+                        <tr><td class="num">45</td><td>Impuestos/Tipos de Comprobantes</td><td><span class="category-tag tag-config">Config</span></td><td>Reglas fiscales configuradas</td></tr>
+                        <tr><td class="num">46</td><td>Monedas y Tipos de Cambio</td><td><span class="category-tag tag-config">Config</span></td><td>Parámetros de divisa</td></tr>
+                        <tr><td class="num">47</td><td>Parámetros del Sistema</td><td><span class="category-tag tag-config">Config</span></td><td>Configuración global (clave/valores)</td></tr>
+                        <tr><td class="num">48</td><td>Licencias y Fechas de Expiración</td><td><span class="category-tag tag-config">Config</span></td><td>Estado de licencias y versiones</td></tr>
+                        <tr><td class="num">49</td><td>Auditoría de Accesos</td><td><span class="category-tag tag-config">Config</span></td><td>Logs de login/operaciones sensibles</td></tr>
+                        <tr><td class="num">50</td><td>Integridad de Base de Datos</td><td><span class="category-tag tag-config">Config</span></td><td>Verificación y saneamiento</td></tr>
+                        <tr><td class="num">51</td><td>Migraciones de Esquema</td><td><span class="category-tag tag-config">Config</span></td><td>Historial de cambios de esquema</td></tr>
+                        <tr><td class="num">52</td><td>Copias de Seguridad</td><td><span class="category-tag tag-config">Config</span></td><td>Historial de respaldos y restauraciones</td></tr>
+                        <tr><td class="num">53</td><td>Integraciones/API/Endpoints</td><td><span class="category-tag tag-config">Config</span></td><td>Estado de integraciones externas</td></tr>
+                        <tr><td class="num">54</td><td>Configuración de Base de Datos</td><td><span class="category-tag tag-config">Config</span></td><td>Parámetros del motor/proveedor</td></tr>
+                        <tr><td class="num">55</td><td>Credenciales y Cifrado</td><td><span class="category-tag tag-config">Config</span></td><td>Estado de cifrado/DPAPI y claves</td></tr>
+                        <tr><td class="num">56</td><td>Alertas/Eventos del Sistema</td><td><span class="category-tag tag-config">Config</span></td><td>Eventos y alertas críticas</td></tr>
+                        <tr><td class="num">57</td><td>Despliegue/Versiones</td><td><span class="category-tag tag-config">Config</span></td><td>Versiones y despliegues</td></tr>
+                        <tr><td class="num">58</td><td>Plantillas de Facturación</td><td><span class="category-tag tag-facturacion">Facturación</span></td><td>Plantillas y formatos SRI</td></tr>
+                        <tr><td class="num">59</td><td>Parámetros Fiscales/SRI</td><td><span class="category-tag tag-facturacion">Facturación</span></td><td>Configuración de emisión y firmas</td></tr>
+                        <tr><td class="num">60</td><td>Imprentas/Impresoras/Epson</td><td><span class="category-tag tag-config">Config</span></td><td>Estado de dispositivos de impresión</td></tr>
+                        <tr><td class="num">61</td><td>Preferencias de Usuario</td><td><span class="category-tag tag-config">Config</span></td><td>Ajustes por usuario/tema/idioma</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="export-bar">
+                    <button class="btn btn-ghost">⬇ Exportar Reportes (CSV/PDF)</button>
+                    <button class="btn btn-primary">📅 Programar Reportes</button>
+                </div>
+            </section>
+
+            <!-- KPIs -->
+            <section id="kpis" style="margin-top: 5rem;">
+                <div class="section-header">
+                    <h2>KPIs del Negocio y Operación</h2>
+                    <p>Más de 50 indicadores que demuestran el estado real del negocio y la operación.</p>
+                    <div class="section-meta">Total: 55+ KPIs</div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-01</div>
+                        <div class="kpi-name">Ventas Totales del Periodo</div>
+                        <div class="kpi-desc">Suma neto de todas las ventas por rango temporal.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-02</div>
+                        <div class="kpi-name">Número de Transacciones</div>
+                        <div class="kpi-desc">Cantidad total de comprobantes/tickets procesados.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-03</div>
+                        <div class="kpi-name">Ticket Promedio</div>
+                        <div class="kpi-desc">Valor medio por venta = Ventas totales / Nº transacciones.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-04</div>
+                        <div class="kpi-name">Ticket Máximo</div>
+                        <div class="kpi-desc">Mayor valor de comprobante registrado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-05</div>
+                        <div class="kpi-name">Ticket Mínimo</div>
+                        <div class="kpi-desc">Menor valor de comprobante registrado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-06</div>
+                        <div class="kpi-name">Tasa de Conversión</div>
+                        <div class="kpi-desc">Ventas / intentos de compra.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-07</div>
+                        <div class="kpi-name">Margen Bruto</div>
+                        <div class="kpi-desc">Ingresos - Costo de mercancía vendida.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-08</div>
+                        <div class="kpi-name">Margen Neto</div>
+                        <div class="kpi-desc">Utilidad final tras todos los gastos operativos.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-09</div>
+                        <div class="kpi-name">Valor de Inventario (Peso)</div>
+                        <div class="kpi-desc">Valor monetario total del stock actual.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-10</div>
+                        <div class="kpi-name">Rotación de Inventario</div>
+                        <div class="kpi-desc">Ventas / Inventario promedio en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-11</div>
+                        <div class="kpi-name">Clasificación ABC (Ruta)</div>
+                        <div class="kpi-desc">Agrupación A/B/C de productos por valor de venta.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-12</div>
+                        <div class="kpi-name">Saldo de Cartera Total</div>
+                        <div class="kpi-desc">Total de crédito pendiente acumulado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-13</div>
+                        <div class="kpi-name">Edad Promedio de Cartera</div>
+                        <div class="kpi-desc">Días promedio que la deuda permanece impaga.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-14</div>
+                        <div class="kpi-name">Tasa de Recuperación</div>
+                        <div class="kpi-desc">Cobros realizados / deuda generada.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-15</div>
+                        <div class="kpi-name">Clientes Nuevos</div>
+                        <div class="kpi-desc">Cantidad de clientes registrados en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-16</div>
+                        <div class="kpi-name">Clientes Activos</div>
+                        <div class="kpi-desc">Clientes con al menos una compra en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-17</div>
+                        <div class="kpi-name">Frecuencia de Compra</div>
+                        <div class="kpi-desc">Promedio de compras por cliente en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-18</div>
+                        <div class="kpi-name">Ticket Promedio por Cliente</div>
+                        <div class="kpi-desc">Valor medio por cliente y transacción.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-19</div>
+                        <div class="kpi-name">Productos Vendidos (Unidades)</div>
+                        <div class="kpi-desc">Total de unidades movidas en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-20</div>
+                        <div class="kpi-name">Productos Sin Venta</div>
+                        <div class="kpi-desc">SKU con cero ventas en el periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-21</div>
+                        <div class="kpi-name">Productos de Alta Rotación</div>
+                        <div class="kpi-desc">Top productos por volumen de venta.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-22</div>
+                        <div class="kpi-name">Tasa de Vencimiento</div>
+                        <div class="kpi-desc">Productos cuya fecha de vencimiento pasó.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-23</div>
+                        <div class="kpi-name">Tasa de Merma</div>
+                        <div class="kpi-desc">Pérdidas/inventario inicial (mermas, rotos).</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-24</div>
+                        <div class="kpi-name">Caja por Turno</div>
+                        <div class="kpi-desc">Total movido y utilizable por turno de caja.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-25</div>
+                        <div class="kpi-name">Arqueo de Caja</div>
+                        <div class="kpi-desc">Diferencia entre efectivo contado y declarado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-26</div>
+                        <div class="kpi-name">Tasa de Devolución</div>
+                        <div class="kpi-desc">Devoluciones / ventas totales.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-27</div>
+                        <div class="kpi-name">Tasa de Anulación</div>
+                        <div class="kpi-desc">Comprobantes anulados / total comprobados.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-28</div>
+                        <div class="kpi-name">IVA Recaudado</div>
+                        <div class="kpi-desc">Impuesto al valor agregado cobrado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-29</div>
+                        <div class="kpi-name">Retenciones Recaudadas</div>
+                        <div class="kpi-desc">Impuestos retenidos por terceros.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-30</div>
+                        <div class="kpi-name">Impuestos Totales</div>
+                        <div class="kpi-desc">Suma de todos los impuestos aplicados.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-31</div>
+                        <div class="kpi-name">Utilidad Neta</div>
+                        <div class="kpi-desc">Ingresos - Costo - Gastos operativos - Impuestos.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-32</div>
+                        <div class="kpi-name">Costo de Adquisición (COGS)</div>
+                        <div class="kpi-desc">Costo de los bienes vendidos.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-33</div>
+                        <div class="kpi-name">Costo de Operación</div>
+                        <div class="kpi-desc">Gastos operativos totales del periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-34</div>
+                        <div class="kpi-name">Beneficio por Turno</div>
+                        <div class="kpi-desc">Utilidad atribuida a cada turno de caja.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-35</div>
+                        <div class="kpi-name">Productividad por Empleado</div>
+                        <div class="kpi-desc">Ventas / horas o tickets por empleado.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-36</div>
+                        <div class="kpi-name">Velocidad de Proceso (seg/ticket)</div>
+                        <div class="kpi-desc">Tiempo medio de atención por comprobante.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-37</div>
+                        <div class="kpi-name">Tasa de Errores</div>
+                        <div class="kpi-desc">Transacciones con error / total transacciones.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-38</div>
+                        <div class="kpi-name">Nivel de Servicio (SLA)</div>
+                        <div class="kpi-desc">% de solicitudes atendidas en plazo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-39</div>
+                        <div class="kpi-name">Disponibilidad del Sistema (Uptime)</div>
+                        <div class="kpi-desc">% de tiempo el sistema está operativo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-40</div>
+                        <div class="kpi-name">Tiempo de Respuesta (Latencia)</div>
+                        <div class="kpi-desc">Latencia promedio de respuesta de la aplicación/BD.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-41</div>
+                        <div class="kpi-name">Concurrencia de Usuarios</div>
+                        <div class="kpi-desc">Usuarios simultáneos en el sistema.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-42</div>
+                        <div class="kpi-name">Uso de Base de Datos</div>
+                        <div class="kpi-desc">% de uso de recursos/almacenamiento.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-43</div>
+                        <div class="kpi-name">Tamaño de Base de Datos</div>
+                        <div class="kpi-desc">MB/GB totales de datos almacenados.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-44</div>
+                        <div class="kpi-name">Backups Exitosos</div>
+                        <div class="kpi-desc">Respaldos completados sin error.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-45</div>
+                        <div class="kpi-name">Errores del Log</div>
+                        <div class="kpi-desc">Cantidad de errores registrados en el sistema.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-46</div>
+                        <div class="kpi-name">Alertas Críticas</div>
+                        <div class="kpi-desc">Eventos/alertas de severidad crítica.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-47</div>
+                        <div class="kpi-name">Riesgos/Eventos</div>
+                        <div class="kpi-desc">Riesgos y eventos identificados.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-48</div>
+                        <div class="kpi-name">Satisfacción del Usuario (NPS/CSAT)</div>
+                        <div class="kpi-desc">Métricas de experiencia y satisfacción del usuario.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-49</div>
+                        <div class="kpi-name">Cuota de Mercado (Proxy)</div>
+                        <div class="kpi-desc">Indicador proxy de participación relativa.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-50</div>
+                        <div class="kpi-name">Precio Promedio</div>
+                        <div class="kpi-desc">Precio medio de venta por unidad.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-51</div>
+                        <div class="kpi-name">Costo de Ventas</div>
+                        <div class="kpi-desc">Gasto directo asociado a generar ventas.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-52</div>
+                        <div class="kpi-name">Flujo de Caja Neto</div>
+                        <div class="kpi-desc">Ingresos - Egresos de caja del periodo.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-53</div>
+                        <div class="kpi-name">Capital de Trabajo</div>
+                        <div class="kpi-desc">Activos corrientes - Pasivos corrientes.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-54</div>
+                        <div class="kpi-name">Rentabilidad por Turno</div>
+                        <div class="kpi-desc">Margen atribuido al turno de caja.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">KPI-55</div>
+                        <div class="kpi-name">Tasa de Rotación de Cartera</div>
+                        <div class="kpi-desc">Ventas / Cartera promedio.</div>
+                    </div>
+                </div>
+
+                <div class="export-bar">
+                    <button class="btn btn-ghost">⬇ Exportar KPI Report</button>
+                    <button class="btn btn-primary">📊 Dashboard en Vivo</button>
+                </div>
+            </section>
+
+            <!-- Resumen de cobertura -->
+            <section style="margin: 5rem 0 0;">
+                <div class="section-header">
+                    <h2>Resumen de Cobertura</h2>
+                    <p>Total consolidado de reportes y KPIs disponibles.</p>
+                </div>
+                <div class="stats-bar" style="margin-top: 2rem;">
+                    <div class="stat-item">
+                        <h3>61</h3>
+                        <p>Reportes de operación y configuración</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>55</h3>
+                        <p>KPIs de negocio y operación</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>116</h3>
+                        <p>Métricas y reportes consolidados</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4</h3>
+                        <p>Categorías principales</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026-2028 OpenPOS Enterprise Project. Distribuido bajo Licencia MIT.</p>
+        <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net">GitHub Repository</a></li>
+            <li><a href="https://github.com/gmolina75/PuntoDeVenta.Net/issues">Reportar Incidencias</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>
