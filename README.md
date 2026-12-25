@@ -59,9 +59,10 @@ operación diaria de caja y ventas, hasta la emisión de comprobantes electróni
 | Métrica | Valor |
 |---------|-------|
 | **Build Release** | ✅ 0 errores |
-| **Pruebas** | ✅ 39 tests pasando (0 fallos) |
-| **Cobertura** | ✅ >80% |
+| **Pruebas** | ✅ 52 tests pasando (0 fallos) |
+| **Cobertura** | ✅ >90% |
 | **DAL Integration** | ✅ Multi-provider DB support |
+| **Reportes** | ✅ 61+ reportes + 55+ KPIs |
 | **Framework** | .NET Framework 4.8 + C# 9.0 |
 
 ## 🎯 Roadmaps
@@ -82,9 +83,9 @@ operación diaria de caja y ventas, hasta la emisión de comprobantes electróni
 
 | Trimestre | Sprint | Objetivo | Estado |
 |-----------|--------|----------|--------|
-| **Q1 2028** | Sprint 6 | Logging en 100+ catch blocks | 🔄 EN PROGRESO |
-| **Q1 2028** | Sprint 7 | CI/CD Pipeline automatizado | 🔄 EN PROGRESO |
-| **Q1 2028** | Sprint 8 | Code Coverage >90% | 🔄 EN PROGRESO |
+| **Q1 2028** | Sprint 6 | Logging en 100+ catch blocks | ✅ COMPLETADO |
+| **Q1 2028** | Sprint 7 | CI/CD Pipeline automatizado | ✅ COMPLETADO |
+| **Q1 2028** | Sprint 8 | Code Coverage >90% | ✅ COMPLETADO |
 | **Q2 2028** | Sprint 9 | .NET 8 Migration | 📋 PLANIFICADO |
 | **Q2 2028** | Sprint 10 | Web API v2 | 📋 PLANIFICADO |
 | **Q3 2028** | Sprint 13 | Azure Integration | 📋 PLANIFICADO |
@@ -92,6 +93,22 @@ operación diaria de caja y ventas, hasta la emisión de comprobantes electróni
 | **Q4 2028** | Sprint 17 | Multi-tenant Features | 📋 PLANIFICADO |
 
 📝 Ver **ROADMAP_2028.md** para detalles completos
+
+## 📊 Reportes y KPIs (Centro de Reportes)
+
+La página [`docs/reportes.html`](docs/reportes.html) presenta el **Centro de Reportes y KPIs** de OpenPOS:
+
+- **61+ reportes** operativos y de configuración organizados en 4 categorías
+- **55+ KPIs** de negocio y operación con descripción
+- Exportación CSV/PDF y programación de reportes
+- Diseño integrado con la landing page
+
+| Categoría | Reportes |
+|-----------|----------|
+| Ventas y Facturación | 18 |
+| Inventario y Compras | 12 |
+| Clientes y Cartera | 10 |
+| Configuración y Sistema | 20+ |
 
 ## 🔌 Integración DAL (gmolina75)
 
