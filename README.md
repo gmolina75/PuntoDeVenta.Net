@@ -47,15 +47,28 @@
 
 ---
 
-## Funcionalidades
+## Funcionalidades por Vertical de Negocio
 
-| Módulo | Capacidades |
-|--------|-------------|
+OpenPOS es un sistema modular que se adapta a más de **15 verticales de negocio** con flujos de trabajo especializados para cada industria:
+
+| Vertical de Negocio | Funcionalidades Especializadas |
+|---------------------|-------------------------------|
 | **Punto de Venta (POS)** | Venta rápida con búsqueda por código, nombre o lectora; venta por peso (balanza); múltiples comprobantes; división de cuentas |
-| **Clientes** | Alta, edición y búsqueda por DNI/RUC; historial de compras; cartera de créditos |
-| **Caja** | Apertura/cierre por turno; arqueo; movimientos de efectivo; cierres ciegos |
-| **Inventarios** | Kardex de entradas/salidas; stock y precios; alertas de stock mínimo; rotación ABC |
-| **Compras** | Registro a proveedores; recepción; órdenes de compra; control de gastos |
+| **Minimarkets & Tiendas de Abarrotes** | Escaneo instantáneo EAN/UPC, kardex de entradas/salidas, control de inventarios ABC, promociones 2x1, gestión de lotes |
+| **Farmacias & Droguerías** | Trazabilidad por lotes, control FIFO, alertas preventivas de caducidad, gestión de recetas y catálogos de salud |
+| **Restaurantes & Cafés** | Salón interactivo con distribución de mesas, comandas a cocina, combos especiales, división de cuentas, impresión por área |
+| **Hoteles & Hospedaje** | Control visual por pisos, check-in/out rápido, facturación integrada de extras, cargos a cuenta principal, control de limpieza |
+| **Agencias de Viajes & Turismo** | Gestión de paquetes, reservas de vuelos/hoteles, control de comisiones, itinerarios, facturación de servicios turísticos |
+| **Mecánicas & Talleres** | Órdenes de servicio, control de vehículos, historial de mantenimiento, gestión de repuestos, cotizaciones de reparación |
+| **Lubricadoras** | Cambios de aceite y filtros, control de niveles de fluidos, recordatorios de servicio preventivo, gestión de inventario de lubricantes |
+| **Lavanderías** | Control de prendas por cliente, peso y conteo, tickets de lavado, tiempos de entrega, gestión de clientes frecuentes |
+| **Panaderías & Pastelerías** | Control de producción diaria, vencimiento de productos frescos, ventas por mostrador, pedidos por encargo |
+| **Clínicas Pequeñas** | Citas médicas, expedientes de pacientes, control de inventario médico, facturación de consultas y procedimientos |
+| **Asesores de Servicios** | Gestión de citas, control de horas facturables, cobro por servicio, historial de clientes, reportes de productividad |
+| **Boleterías & Espectáculos** | Emisión de entradas con QR anti-fraude, control de aforo por zonas, validación de acceso, reportes por función |
+| **Boleras & Centros de Ocio** | Panel gráfico de canchas en vivo, tarifas por tiempo, cronometraje automático, venta cruzada cafetería/bar |
+| **Caja & Turnos** | Apertura/cierre por turno, arqueo, movimientos de efectivo, cierres ciegos |
+| **Compras** | Registro a proveedores, recepción, órdenes de compra, control de gastos |
 | **Facturación Electrónica** | Facturas, notas de crédito/débito, guías de remisión, retenciones, CDR |
 | **Reportes y KPIs** | 61+ reportes operativos + 55+ KPIs de negocio y operación |
 | **Multi-País** | Soporte para Ecuador (SRI 2.0.0) y Perú (SUNAT UBL 2.1) |
