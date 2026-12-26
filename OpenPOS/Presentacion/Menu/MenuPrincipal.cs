@@ -76,7 +76,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control", "Tema" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control", "Tema", "Lavanderías", "Pizzerías", "Tiendas Ropa", "Agencias Viaje", "Asesores" };
 
             foreach (string boton in botones)
             {
@@ -173,6 +173,26 @@ namespace OpenPOS.Presentacion.Menu
             {
                 ToggleTheme();
             }
+            else if (texto == "Lavanderías")
+            {
+                Lavanderias();
+            }
+            else if (texto == "Pizzerías")
+            {
+                Pizzerias();
+            }
+            else if (texto == "Tiendas Ropa")
+            {
+                TiendasRopa();
+            }
+            else if (texto == "Agencias Viaje")
+            {
+                AgenciasViaje();
+            }
+            else if (texto == "Asesores")
+            {
+                Asesores();
+            }
         }
 
         private void ToggleTheme()
@@ -243,6 +263,41 @@ namespace OpenPOS.Presentacion.Menu
         {
             panelVisor.Controls.Clear();
             var ctl = new ProgramaFidelizacion();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Lavanderias()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.Lavanderia.PanelLavanderia();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Pizzerias()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.Pizzeria.PanelPizzeria();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void TiendasRopa()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.RopaYCalzado.PanelRopa();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void AgenciasViaje()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.AgenciasViaje.PanelAgenciaViaje();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void Asesores()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.Asesores.PanelAsesores();
             ctl.Dock = DockStyle.Fill;
             panelVisor.Controls.Add(ctl);
         }
