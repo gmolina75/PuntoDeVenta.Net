@@ -49,29 +49,143 @@
 
 ## Funcionalidades por Vertical de Negocio
 
-OpenPOS es un sistema modular que se adapta a más de **15 verticales de negocio** con flujos de trabajo especializados para cada industria:
+OpenPOS es un sistema modular con flujos de trabajo **específicos para cada industria**. Cada vertical tiene funcionalidades únicas adaptadas a su operación real:
 
-| Vertical de Negocio | Funcionalidades Especializadas |
-|---------------------|-------------------------------|
-| **Punto de Venta (POS)** | Venta rápida con búsqueda por código, nombre o lectora; venta por peso (balanza); múltiples comprobantes; división de cuentas |
-| **Minimarkets & Tiendas de Abarrotes** | Escaneo instantáneo EAN/UPC, kardex de entradas/salidas, control de inventarios ABC, promociones 2x1, gestión de lotes |
-| **Farmacias & Droguerías** | Trazabilidad por lotes, control FIFO, alertas preventivas de caducidad, gestión de recetas y catálogos de salud |
-| **Restaurantes & Cafés** | Salón interactivo con distribución de mesas, comandas a cocina, combos especiales, división de cuentas, impresión por área |
-| **Hoteles & Hospedaje** | Control visual por pisos, check-in/out rápido, facturación integrada de extras, cargos a cuenta principal, control de limpieza |
-| **Agencias de Viajes & Turismo** | Gestión de paquetes, reservas de vuelos/hoteles, control de comisiones, itinerarios, facturación de servicios turísticos |
-| **Mecánicas & Talleres** | Órdenes de servicio, control de vehículos, historial de mantenimiento, gestión de repuestos, cotizaciones de reparación |
-| **Lubricadoras** | Cambios de aceite y filtros, control de niveles de fluidos, recordatorios de servicio preventivo, gestión de inventario de lubricantes |
-| **Lavanderías** | Control de prendas por cliente, peso y conteo, tickets de lavado, tiempos de entrega, gestión de clientes frecuentes |
-| **Panaderías & Pastelerías** | Control de producción diaria, vencimiento de productos frescos, ventas por mostrador, pedidos por encargo |
-| **Clínicas Pequeñas** | Citas médicas, expedientes de pacientes, control de inventario médico, facturación de consultas y procedimientos |
-| **Asesores de Servicios** | Gestión de citas, control de horas facturables, cobro por servicio, historial de clientes, reportes de productividad |
-| **Boleterías & Espectáculos** | Emisión de entradas con QR anti-fraude, control de aforo por zonas, validación de acceso, reportes por función |
-| **Boleras & Centros de Ocio** | Panel gráfico de canchas en vivo, tarifas por tiempo, cronometraje automático, venta cruzada cafetería/bar |
-| **Caja & Turnos** | Apertura/cierre por turno, arqueo, movimientos de efectivo, cierres ciegos |
-| **Compras** | Registro a proveedores, recepción, órdenes de compra, control de gastos |
-| **Facturación Electrónica** | Facturas, notas de crédito/débito, guías de remisión, retenciones, CDR |
-| **Reportes y KPIs** | 61+ reportes operativos + 55+ KPIs de negocio y operación |
-| **Multi-País** | Soporte para Ecuador (SRI 2.0.0) y Perú (SUNAT UBL 2.1) |
+### 🍽️ Restaurantes & Cafés
+- **Interfaz táctil optimizada** para mesero con navegación rápida por categorías
+- **Comandas a cocina** impresas por estación (parrilla, barra, cocina caliente, postres)
+- **División de cuentas por mesa** o por comensal individual
+- **Combos personalizables** con opciones de ingredientes y modificadores
+- **Gestión de mesas en tiempo real** con estados (libre, ocupada, sucia, reservada)
+- **Impresión de tickets de cocina** por área de producción
+- **Control de mesas abiertas** y tiempo de ocupación
+- **Sin gestión de inventario de materias primas** (opcional según configuración)
+
+### 💊 Farmacias & Droguerías
+- **Control de lotes con fecha de vencimiento** y alertas automáticas a 30/60/90 días
+- **Sistema FIFO estricto** (Primero en Entrar, Primero en Salir) para despacho
+- **Gestión de recetas médicas** con validez y control de sustancias controladas
+- **Inventario por lote** con trazabilidad completa de producto
+- **Alertas de stock mínimo** por medicamento crítico
+- **Venta con receta** y control de cantidad autorizada
+- **Códigos de barras** para medicamentos genéricos y de marca
+
+### 🏨 Hoteles & Hospedaje
+- **Control de habitaciones por estado** (disponible, ocupada, sucia, en limpieza, fuera de servicio)
+- **Check-in / Check-out rápido** con asignación automática de habitación
+- **Cargos a habitación** (minibar, restaurante, lavandería, servicios)
+- **Facturación integrada de extras** al folio del huésped
+- **Control de limpieza por piso** y estado de habitación
+- **Tarifas por temporada** y tipo de habitación
+- **Gestión de reservas** con fechas de entrada y salida
+
+### 🛒 Minimarkets & Tiendas de Abarrotes
+- **Lectora de código de barras EAN/UPC** para ventas instantáneas
+- **Venta por peso** con integración de balanza digital
+- **Promociones 2x1, 3x2 y descuentos por volumen**
+- **Control de inventario ABC** (productos A = rotación alta, C = rotación baja)
+- **Gestión de lotes y vencimiento** para productos perecibles
+- **Reposición automática** basada en niveles mínimos de stock
+- **Venta a granel** con precio por kilo o unidad
+
+### 🔧 Mecánicas & Talleres Automotrices
+- **Órdenes de servicio** por vehículo con diagnóstico y reparación
+- **Historial completo por vehículo** (placa, modelo, servicios previos)
+- **Cotizaciones de reparación** con desglose de mano de obra y repuestos
+- **Gestión de inventario de repuestos** con stock mínimo y proveedores
+- **Mano de obra por hora** o por tarea específica
+- **Control de garantías** en reparaciones realizadas
+- **Programación de citas** de servicio y mantenimiento
+
+### ⛽ Lubricadoras
+- **Cambio de aceite y filtro** con registro de tipo y marca
+- **Control de niveles de fluidos** (frenos, dirección, transmisión, limpiaparabrisas)
+- **Registro de kilometraje** en cada servicio para recordatorios
+- **Recordatorio de próximo servicio** basado en kilómetros o meses
+- **Gestión de inventario de lubricantes** y filtros por tipo de vehículo
+- **Tickets de servicio** con checklist de verificación del vehículo
+- **Historial de mantenimiento** por placa y cliente
+
+### 👔 Lavanderías
+- **Registro de prendas por cliente** con descripción y cantidad
+- **Control por peso o por prenda** con precios diferenciados
+- **Tickets numerados** para identificación y entrega de prendas
+- **Tiempos de entrega** programados (24h, 48h, express)
+- **Gestión de clientes frecuentes** con descuentos acumulativos
+- **Control de prendas perdidas o dañadas** con reporte de incidentes
+- **Facturación por ciclo de lavado** o por prenda individual
+
+### 🥐 Panaderías & Pastelerías
+- **Control de producción diaria** con recetas y rendimientos
+- **Vencimiento de productos frescos** con descuento automático al día siguiente
+- **Ventas por mostrador** con selección rápida de productos
+- **Pedidos por encargo** (tartas, panes especiales) con fecha de entrega
+- **Control de inventario de insumos** (harina, azúcar, levadura, huevos)
+- **Categorización por tipo** (pan, repostería, bollería, pastelería)
+- **Precios por unidad o por peso** según tipo de producto
+
+### 🏥 Clínicas Pequeñas
+- **Citas médicas por doctor** con disponibilidad en tiempo real
+- **Expedientes digitales de pacientes** con historial clínico
+- **Facturación de consultas y procedimientos** médicos
+- **Control de inventario de insumos médicos** y medicamentos
+- **Recetas médicas** con validez y control de sustancias
+- **Recordatorio de citas** y seguimiento de asistencia
+- **Reportes de facturación por doctor** y por especialidad
+
+### 💼 Asesores de Servicios (Contadores, Abogados, Consultores)
+- **Sin gestión de inventario** (servicios intangibles)
+- **Agendamiento de citas de asesoría** por cliente y tipo de servicio
+- **Control de horas facturables** con registro de tiempo trabajado
+- **Cobro por servicio prestado** o paquete mensual
+- **Historial de clientes** con servicios contratados y fechas
+- **Reportes de productividad por asesor** y por tipo de servicio
+- **Facturación de honorarios profesionales** con retenciones aplicables
+
+### 🎭 Boleterías & Espectáculos
+- **Emisión de entradas con código QR** anti-falsificación
+- **Control de aforo por zona** (VIP, Platea, Palco, General)
+- **Validación de acceso** por escaneo de QR en entrada
+- **Reportes financieros por función** o evento
+- **Gestión de butacas numeradas** y disponibilidad en tiempo real
+- **Precios por categoría** de entrada y zona
+- **Control de taquilla** y reportes de taquillero
+
+### 🎳 Boleras & Centros de Ocio
+- **Panel gráfico de canchas en vivo** con estado (libre, ocupada, reservada)
+- **Tarifas por fracción de tiempo** (hora, media hora, juego)
+- **Cronometraje automático** de juego por cancha
+- **Venta cruzada** con cafetería y bar integrada
+- **Ranking histórico de jugadores** y puntuaciones
+- **Gestión de grupos** y eventos privados
+- **Control de calzado** y equipamiento por cancha
+
+### 👕 Tiendas de Ropa & Calzado
+- **Control de inventario por talla y color** (S, M, L, XL / Rojo, Azul, Negro)
+- **Gestión por temporada** (Verano, Invierno, Otoño, Primavera)
+- **Descuentos por colección** y liquidación de temporada
+- **Control de probadores** y prendas en prueba
+- **Cambios y devoluciones** con control de estado de prenda
+- **Venta cruzada** de complementos y accesorios
+- **Precios por variante** (misma prenda, diferente precio por talla o color)
+
+### 🍕 Pizzerías
+- **Tamaños de pizza** (Personal, Mediana, Grande, Familiar) con precios diferenciados
+- **Ingredientes adicionales** con cargo por extra (queso, pepperoni, champiñones, etc.)
+- **Combos personalizables** (pizza + bebida + postre)
+- **Gestión de delivery a domicilio** con dirección y tiempo de entrega
+- **Estado de pedido** (En preparación, Horno, En reparto, Entregado)
+- **Impresión de comanda de cocina** por estación de preparación
+- **Control de inventario de insumos** (masa, salsa, queso, ingredientes)
+
+### 🧳 Agencias de Viajes & Turismo
+- **Gestión de paquetes turísticos** con itinerario y precios
+- **Reservas de vuelos y hoteles** con códigos de confirmación
+- **Control de comisiones** por proveedor y agencia
+- **Itinerarios de viaje** detallados por cliente
+- **Facturación de servicios turísticos** con impuestos aplicables
+- **Control de pagos** y saldos pendientes por paquete
+- **Reportes de ocupación** y rentabilidad por destino
 
 ---
 
