@@ -513,6 +513,13 @@
     <Compile Include="Servicios\Helpers\CacheService.cs" />
     <Compile Include="Servicios\Sincronizacion\SyncService.cs" />
     <Compile Include="Servicios\HealthChecks\HealthCheckService.cs" />
+    <Compile Include="Servicios\Notificaciones\TelegramService.cs" />
+    <Compile Include="Servicios\Notificaciones\WhatsAppService.cs" />
+    <Compile Include="Servicios\Notificaciones\EmailService.cs" />
+    <Compile Include="Servicios\Notificaciones\NotificationHub.cs" />
+    <Compile Include="Servicios\Fidelizacion\LoyaltyModels.cs" />
+    <Compile Include="Servicios\Fidelizacion\LoyaltyService.cs" />
+    <Compile Include="Servicios\RedesSociales\SocialMediaOrderService.cs" />
     <Compile Include="Presentacion\Reportes\ReportesKardex\REPORTES_DE_INVENTARIOS_todos\FormMovimientosBuscar.cs">
       <SubType>Form</SubType>
     </Compile>
