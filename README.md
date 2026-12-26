@@ -1,7 +1,20 @@
-# openPOS — Sistema de Punto de Venta con Facturación Electrónica
+<div align="center">
 
-> **Plataforma POS Enterprise** orientada a comercios medianos y grandes.  
-> Control de caja, inventario, compras, cartera de créditos y facturación electrónica multi-país en una única solución de escritorio de alto rendimiento.
+# ⚡ OpenPOS 2028
+
+### Enterprise Point of Sale System
+
+[![Build Status](https://img.shields.io/badge/Build-Release%200%20Errors-brightgreen?style=for-the-badge)](https://github.com/gmolina75/PuntoDeVenta.Net)
+[![Tests](https://img.shields.io/badge/Tests-52%2F52%20Passing-brightgreen?style=for-the-badge)](https://github.com/gmolina75/PuntoDeVenta.Net)
+[![Coverage](https://img.shields.io/badge/Coverage-%3E90%25-brightgreen?style=for-the-badge)](https://github.com/gmolina75/PuntoDeVenta.Net)
+[![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-blue?style=for-the-badge)](https://dotnet.microsoft.com/download/dotnet-framework/net48)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+
+**Plataforma POS Enterprise** • Multi-País • Multi-Base de Datos • 100% Open Source
+
+[📥 Descargar Instalador](https://github.com/gmolina75/PuntoDeVenta.Net/releases) • [📚 Documentación](docs/) • [📊 Reportes](docs/reportes.html) • [💬 Comunidad](https://chat.whatsapp.com/OpenPOSCommunity)
+
+</div>
 
 ---
 
@@ -15,20 +28,20 @@
 - [Roadmap 2028](#roadmap-2028)
 - [Reportes y KPIs](#reportes-y-kpis)
 - [Integración DAL](#integración-dal)
-- [Build y Despliegue](#build-y-despliegue)
+- [Cómo Instalar](#-cómo-instalar-openpos)
 - [Créditos y Licencia](#créditos-y-licencia)
 
 ---
 
 ## Descripción General
 
-**openPOS** es un sistema de punto de venta de escritorio que cubre el ciclo operativo completo de un negocio:
+**OpenPOS** es un sistema de punto de venta de escritorio enterprise que cubre el ciclo operativo completo de un negocio:
 
 - **Configuración inicial** — Creación de base de datos, usuarios, roles y parámetros fiscales
 - **Operación diaria** — Caja por turnos, ventas rápidas, inventario (kardex), compras a proveedores
 - **Facturación electrónica** — Emisión de comprobantes aceptados por SRI (Ecuador) y SUNAT (Perú)
 - **Cartera de créditos** — Seguimiento de saldos, pagos y envejecimiento de deuda
-- **Reportes y KPIs** — Más de 60 reportes operativos y 55+ indicadores de negocio
+- **Reportes y KPIs** — 61+ reportes operativos y 55+ indicadores de negocio
 
 > **Fork de estudio / demostración.** Derivado del proyecto original. Actualmente **mantenido por Giancarlo Molina**, con labores de documentación, modernización del build y eliminación de dependencias comerciales.
 
@@ -211,46 +224,6 @@ DataSet result = OpenPOS.DataLayer.OpenPOSDataLayer.EjecutarConsulta(
 - `OpenPOS/DataLayer/ProviderConfig.cs` — Configuración multi-proveedor
 - `DAL_Integration/README_INTEGRACION.md` — Documentación completa
 - `DAL_Integration/dal/` — Proyecto DAL clonado
-
----
-
-## Build y Despliegue
-
-### Build Script
-
-```powershell
-# Build completo
-.\build.ps1 -Configuration Release -Action all
-
-# Solo compilación
-.\build.ps1 -Configuration Release -Action build
-
-# Solo pruebas
-.\build.ps1 -Configuration Release -Action test
-```
-
-### CI/CD Pipeline (GitHub Actions)
-
-El pipeline automatizado (`.github/workflows/ci.yml`) incluye:
-
-1. **Checkout** del código
-2. **Setup** de .NET SDK 8.0
-3. **Restore** de paquetes NuGet
-4. **Build DAL** — Compilación del proyecto DAL multi-proveedor
-5. **Build Solution** — Compilación de OpenPOS.sln en Release
-6. **Run Tests** — Ejecución de 52 pruebas (0 fallos)
-7. **Upload Artifacts** — Generación de ejecutables (openPOS.exe, OpenPOS.Tests.exe, DAL.dll)
-8. **Test Report** — Reporte de estado del pipeline
-
-### Build Status
-
-```
-✅ MSBuild: Exit=0
-✅ 0 errores de compilación
-✅ 52 pruebas pasando (0 fallos)
-✅ Cobertura >90%
-Framework: .NET Framework 4.8 + C# 9.0
-```
 
 ---
 
@@ -569,6 +542,15 @@ openPOS Application (.NET Framework 4.8)
 6. **UI**: Diseñar visualización de insights en el dashboard
 
 ¿Te gustaría que desarrolle algún caso de uso específico (predicción de ventas, detección de fraude, etc.) o agrego más detalles técnicos a la documentación?
+
+---
+
+## Créditos y Licencia
+
+- **Fork original:** [gmolina75/PuntoDeVenta.Net](https://github.com/gmolina75/PuntoDeVenta.Net), derivado del proyecto original.
+- **Mantenido por:** Giancarlo Molina.
+- **Iconos:** los recursos gráficos se generaron a partir de la fuente [Material Icons](https://github.com/google/material-design-icons) de Google, licencia [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- **Licencia:** ver el archivo [`LICENSE`](LICENSE).
 
 ---
 
