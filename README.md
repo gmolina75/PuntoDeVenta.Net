@@ -256,155 +256,45 @@ Framework: .NET Framework 4.8 + C# 9.0
 
 ## 📦 Cómo Instalar openPOS
 
-### Requisitos previos
+### ⚠️ Importante: Instalador disponible
 
-Antes de instalar, verifica que tu sistema cumpla con los requisitos mínimos:
+**No requiere crear su propio instalador.** El proyecto genera instaladores profesionales automáticamente a través de la pipeline de CI/CD. Los instaladores están disponibles en [GitHub Releases](https://github.com/gmolina75/PuntoDeVenta.Net/releases).
 
-- **SO:** Windows 10/11 (64-bit)
-- **Framework:** .NET Framework 4.8 (ya incluido en Windows 10 May 2019 Update o superior)
-- **Base de Datos:** Microsoft SQL Server 2016+ o SQL Server Express
-- **RAM:** 4 GB mínimo (8 GB recomendado)
-- **Espacio en disco:** 500 MB libres minimum
+### Instalación Rápida
 
-### Opción 1: Instalador gráfico (recomendado) — Usando Inno Setup
+1. **Descargar instalador:** Ve a [GitHub Releases](https://github.com/gmolina75/PuntoDeVenta.Net/releases) y descarga `openPOS_Installer.exe` (última versión)
+2. **Ejecutar instalador:** Ejecuta el archivo `.exe` y sigue el asistente gráfico
+3. **Configurar en primera ejecución:** Al abrir openPOS por primera vez, configure:
+   - Conexión a base de datos (SQL Server/SQL Server Express)
+   - Parámetros fiscales (Ecuador SRI 2.0.0 o Perú SUNAT)
+   - Usuario administrador
 
-Para distribuir openPOS a usuarios finales, seguros los siguientes pasos para crear un instalador profesional:
+### Instalación Manual (avanzado)
 
-#### Paso 1: Instalar Inno Setup
-
-1. Descarga Inno Setup desde: [jedi.inno-setup.com](https://jedi.inno-setup.com/)
-2. Ejecuta el instalador y sigue los pasos estándar
-3. Inno Setup es gratuito y funciona perfecto con proyectos .NET Framework 4.8
-
-#### Paso 2: Crear el script de Inno Setup
-
-En la raíz del proyecto, crea un archivo llamado `openPOS.iss` con el siguiente contenido:
-
-```ini
-; openPOS Installer Script
-; Generated for openPOS 2028 Enterprise POS Platform
-
-[Setup]
-AppName=openPOS — Sistema de Punto de Venta
-AppVersion=2028.0.0
-AppPublisher=Giancarlo Molina
-AppPublisherURL=https://github.com/gmolina75/PuntoDeVenta.Net
-AppSupportURL=https://github.com/gmolina75/PuntoDeVenta.Net/issues
-AppUpdatesURL=https://github.com/gmolina75/PuntoDeVenta.Net/issues
-DefaultDirName={pf}\openPOS
-UninstallDisplayIcon={app}\openPOS.exe
-UninstallDisplayName=openPOS 2028
-UninstallLocation={app}
-DefaultGroupName=openPOS
-OutputBaseFilename=openPOS_Installer
-Compression=lzma
-SolidCompression=yes
-SetupIconicFileName=resources\openPOS.ico
-SetupImage=resources\openPOS.bmp
-Privilege=low
-AllowUninstallFrom=Control Panel
-WizardStyle=modern
-WizardStyleProgressBar=yes
-ShowLanguageDialog=yes
-ShowLanguageSelection=yes
- languagesAvailable=english
- language=english
-
-[Languages]
-name "english"; MessagesFile=lang:english.nsh
-
-[Tasks]
-name: "createShortcut"; description: "Crear acceso directo en el escritorio"
-
-[Files]
-; Archivos de la aplicación
-Source: "OpenPOS\bin\Release\openPOS.exe"; DestDir: "{app}"
-Source: "OpenPOS\bin\Release\*.dll"; DestDir: "{app}"
-Source: "OpenPOS.exe.config*; DestDir: "{app}"
-; Recursos opcionales
-Source: "docs\*.html"; DestDir: "{app}\docs"
-Source: "build.ps1"; DestDir: "{app}"
-
-; Accessories
-; atajo en escritorio
-Path: "{commondesktop}\openPOS.lnk"; Filename: "{app}\openPOS.exe"; Tasks: createShortcut
-
-[Icons]
-; Menú Inicio
-Name: "{group}\openPOS"; Filename: "{app}\openPOS.exe"
-Name: "{commondesktop}\openPOS"; Filename: "{app}\openPOS.exe"
-
-[Run]
-; Ejecutar después de la instalación
-Filename: "{app}\openPOS.exe"; Description: "Iniciar openPOS"; Flags: nowait
-
-[UninstallDelete]
-Type: filesandordirs; Name: "{app}"
-Type: registrykeys; Name: "Uninstall displayname"
-```
-
-#### Paso 3: Compilar el instalador
-
-1. Abre Inno Setup Script Editor
-2. Abre el archivo `openPOS.iss`
-3. Compila (Project → Compile Script)
-4. El instalador `openPOS_Installer.exe` se generará en la carpeta raíz
-
-#### Paso 4: Distribuir
-
-El instalador incluirá:
-- ✅ Atalho en menú Inicio
-- ✅ Acceso directo en el escritorio
-- ✅ Registro de desinstalación en Add/Remove Programs
-- ✅ Instalación silenciosa soportada (`/SILENT` o `/VERYSILENT`)
-
-### Opción 2: Instalación manual (línea de comandos)
-
-Para usuarios técnicos que prefieren la instalación manual:
+Si prefiere instalar sin el instalador gráfico, puede ejecutar el directamente:
 
 ```powershell
-# 1. Verificar que .NET Framework 4.8 esté instalado
-verificar-net48() {
-    $reg = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
-    if ($reg.Release -ge 528040) {
-        Write-Host ".NET Framework 4.8 detectado ✅"
-    } else {
-        Write-Host "Instalando .NET Framework 4.8..." 
-        # Descargar e instalar desde https://dotnet.microsoft.com/download/dotnet-framework/net48
-    }
-}
-
-# 2. Copiar archivos a directorio de destino
-xcopy OpenPOS\bin\Release\*.* "C:\Program Files\openPOS" /E /H /I
-
-# 3. Cre acceso directo en escritorio
-push-location "$env:USERPROFILE\Desktop"
-New-Item -ItemType SymbolicLink -Name "openPOS.exe.lnk" -Target "C:\Program Files\openPOS\openPOS.exe" | Out-Null
-pop-location
-
-# 4. Registrar en menú Inicio
-$startMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\openPOS"
-New-Item -ItemType Directory -Path $startMenu -Force | Out-Null
-New-Item -ItemType SymbolicLink -Path "$startMenu\openPOS.exe" -Target "C:\Program Files\openPOS\openPOS.exe" | Out-Null
-
-Write-Host "✅ openPOS instalado manualmente"
-```
-
-### Opción 3: Usando el script de build existente
-
-```powershell
-# Build y generar ejecutable
+# Ejecutar el build y usar el ejecutable directamente
 .\build.ps1 -Configuration Release -Action all
 
 # El ejecutable quedará en:
 OpenPOS\bin\Release\openPOS.exe
 
-# Para distribución, usar el instalador Inno Setup (Opción 1)
+# Ejecutarlo:
+OpenPOS\bin\Release\openPOS.exe
 ```
+
+### Requisitos del Sistema
+
+- **SO:** Windows 10/11 (64-bit)
+- **Framework:** .NET Framework 4.8 (incluido en Windows 10 May 2019 Update o superior)
+- **Base de Datos:** Microsoft SQL Server 2016+ o SQL Server Express
+- **RAM:** 4 GB mínimo (8 GB recomendado)
+- **Espacio en disco:** 500 MB libres minimum
 
 ### Post-Instalación
 
-Después de instalar, el usuario debe:
+Después de instalar (ya sea por instalador o manual), el usuario debe:
 
 1. **Configurar la conexión a la base de datos:**
    - Ejecutar `openPOS.exe` por primera vez
@@ -422,20 +312,19 @@ Después de instalar, el usuario debe:
    - Verificar que el reporte de ventas se genere correctamente
    - Confirmar que el KPI de "Ventas Totales" aparezca en el dashboard
 
-### Solución de problemas comunes
+### ¿Dónde encontrar el instalador?
 
-| Problema | Solución |
-|----------|----------|
-| `openPOS.exe` no se inicia | Verificar que .NET Framework 4.8 esté instalado |
-| Error de conexión a BD | Revisar los parámetros en `app.config` |
-| Facturación electrónica falla | Verificar credenciales SRI/SUNAT y configuración de contribuyente |
-| No se ven los reportes | Ejecutar `build.ps1` para regenerar reportes |
+Los instaladores oficiales se generan automáticamente en la pipeline de GitHub Actions y están disponibles en:
 
-### ¿Necesitas ayuda?
+- **GitHub Releases:** [https://github.com/gmolina75/PuntoDeVenta.Net/releases](https://github.com/gmolina75/PuntoDeVenta.Net/releases)
+- **Archivo:** `openPOS_Installer.exe` con atajos en menú Inicio y escritorio
+- **Incluye:** Registro de desinstalación, soporte silencioso (`/SILENT`), y archivo de ayuda
+
+### Soporte
 
 - Repositorio: [https://github.com/gmolina75/PuntoDeVenta.Net](https://github.com/gmolina75/PuntoDeVenta.Net)
-- Issues: [GitHub Issues](https://github.com/gmolina75/PuntoDeVenta.Net/issues)
-- Documentación completa: `docs/` carpeta del repositorio
+- Documentación: `docs/` carpeta del repositorio
+- Reportes: `docs/reportes.html` - Centro de 61 reportes + 55 KPIs
 
 ---
 
