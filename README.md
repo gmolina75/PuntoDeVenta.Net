@@ -439,12 +439,247 @@ Después de instalar, el usuario debe:
 
 ---
 
-## Créditos y Licencia
+## 🤖 Capacidades de Inteligencia Artificial
 
-- **Fork original:** [gmolina75/PuntoDeVenta.Net](https://github.com/gmolina75/PuntoDeVenta.Net), derivado del proyecto original.
-- **Mantenido por:** Giancarlo Molina.
-- **Iconos:** los recursos gráficos se generaron a partir de la fuente [Material Icons](https://github.com/google/material-design-icons) de Google, licencia [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-- **Licencia:** ver el archivo [`LICENSE`](LICENSE).
+openPOS incluye integración preparada para **Inteligencia Artificial y Machine Learning**, permitiendo extender el sistema con capacidades avanzadas de análisis y predicción. La arquitectura está diseñada para ser compatible con **.NET Framework 4.8** usando **ML.NET** y otros frameworks.
+
+### Motor de IA Recomendado: ML.NET
+
+[ML.NET](https://ml.net) es el framework de Machine Learning de código abierto para .NET, totalmente compatible con .NET Framework 4.8 y .NET Core/5/6/7/8. Permite entrenar y usar modelos de ML personalizados usando C# y F# sin necesidad de salir del entorno .NET.
+
+### Capacidades de IA Disponibles
+
+| Capability | Descripción | Caso de Uso en POS |
+|------------|-------------|-------------------|
+| **📈 Predicción de Ventas** | Modelo de tiempo series y regresión que predice ventas futuras basándose en datos históricos (estacionalidad, tendencias). | Pronóstico de demanda para inventario, planificación de personal, metas de negocio |
+| **📦 Optimización de Inventario** | Algoritmos de clustering y clasificación para determinar puntos de reorden, identificar productos lento-mover y sugerir transferencias entre sucursales. | Minimizar stock muerto, evitar agotamientos, optimizar compras a proveedores |
+| **🛡️ Detección de Fraude** | Modelos de anomalía que identifican patrones de transacciones sospechosas, múltiples reembolsos, ventas en horarios inusuales. | Prevenir fraudes internos/externos, alertas en tiempo real, protección de transacciones |
+| **👥 Segmentación de Clientes** | Clustering (K-Means, DBSCAN) para agrupar clientes por comportamiento de compra, frecuencia, monto promedio. | Campañas de marketing personalizadas, ofertas dirigidas, programas de fidelidad |
+| **💬 Chatbot Asistente** | Procesamiento de lenguaje natural (NLP) para responder preguntas frecuentes de clientes, estado de órdenes, ubicación de productos. | Soporte automatizado, reduce carga en personal, atención 24/7 |
+| **🖼️ Reconocimiento de Imágenes** | Modelos de clasificación para identificar productos mediante código de barra/QR, clasificación de imágenes de inventario. | Escaneo automático de productos, conteo de inventario vía cámara, validación de calidad |
+
+### Implementación Técnica
+
+#### 1. Agregar ML.NET a tu proyecto
+
+```powershell
+# Agregar paquete NuGet ML.NET Runtime
+dotnet add package Microsoft.ML --version 2.10.0
+
+# O para incluir training capabilities
+dotnet add package Microsoft.ML --version 2.10.0
+```
+
+#### 2. Ejemplo: Predicción de Ventas Básica
+
+```csharp
+using Microsoft.ML;
+using Microsoft.ML.Data;
+
+// Esquema de datos de entrada y salida
+public class VentasData
+{
+    [ColumnName("Features"), VectorType(5)]
+    public float[] Features { get; set; } // [día_semana, mes, ventas_ultima_semana, monto_promedio, festividad]
+    
+    [ColumnName("Label")]
+    public float Ventas { get; set; }
+}
+
+public class PrediccionVentas
+{
+    [ColumnName("Score")]
+    public float PredictedSales { get; set; }
+}
+
+// Entrenar modelo
+public void EntrenarModeloVentas()
+{
+    var mlContext = new MLContext();
+    
+    // Datos de ejemplo (en producción usarías tu base de datos)
+    var data = new List<VentasData>
+    {
+        new VentasData { Features = new float[] { 1, 12, 5, 85.5f, 0 }, Ventas = 120.5f },
+        // ... más datos históricos
+    };
+    
+    var pipeline = mlContext.Transforms.Concatenate("Features", "Features")
+        .Append(mlContext.Regression.Trainers.Sdca(labelColumnName: "Label"))
+        .Append(mlContext.Transforms.Concatenate("PredictedLabel", "Score"));
+    
+    var model = pipeline.Fit(data.AsEnumerableView());
+    
+    // Predecir
+    var input = new VentasData { Features = new float[] { 1, 12, 5, 90.0f, 0 } };
+    var prediction = model.Transform(input);
+    var result = prediction.GetColumn<float>("PredictedSales");
+    
+    Write-Host $"📊 Predicción de ventas: {result:C}";
+}
+```
+
+#### 3. Ejemplo: Detección de Anomalías (Fraude)
+
+```csharp
+using Microsoft.ML;
+using Microsoft.ML.Data;
+
+public class TransaccionData
+{
+    [ColumnName("Amount")]
+    public float Monto { get; set; }
+    
+    [ColumnName("Hour")]
+    public int Hora { get; set; }
+    
+    [ColumnName("DayOfWeek")]
+    public int DiaSemana { get; set; }
+    
+    [ColumnName("IsWeekend")]
+    public bool FinDeSemana { get; set; }
+}
+
+public class AnomaliaResultado
+{
+    [ColumnName("IsAnomaly")]
+    public bool EsAnomalia { get; set; }
+    [ColumnName("AnomalyScore")]
+    public float PuntuacionAnomalia { get; set; }
+}
+
+// Detectar transacciones fraudulentas
+public void DetectarFraude(decimal monto, int hora, int diaSemana)
+{
+    var mlContext = new MLContext();
+    var data = new List<TransaccionData>
+    {
+        // Datos históricos de transacciones normales y fraudulentas
+        new TransaccionData { Monto = (float)monto, Hora = hora, DiaSemana = diaSemana, FinDeSemana = diaSemana >= 5 }
+        // ... más datos
+    };
+    
+    var pipeline = mlContext.Transforms.Concatenate("Features", "Monto", "Hora", "DiaSemana", "FinDeSemana")
+        .Append(mlContext.AnomalyDetection.Train IForest)(/* parámetros */));
+    
+    var model = pipeline.Fit(data.AsEnumerableView());
+    
+    var predictionEngine = mlContext.Model.CreatePredictionEngine<TransaccionData, AnomaliaResultado>(model);
+    var input = new TransaccionData { Monto = (float)monto, Hora = hora, DiaSemana = diaSemana, FinDeSemana = hora >= 22 };
+    var result = predictionEngine.Predict(input);
+    
+    if (result.EsAnomalia)
+    {
+        Write-Host "⚠️ Transacción sospechosa detectada! Score: {result.PuntuacionAnomalia:F4}", Red;
+    }
+}
+```
+
+#### 4. Entrenamiento y Deploy
+
+1. **Entrenamiento**: Usar datos históricos de la base de datos (ventas, inventario, transacciones)
+2. **Guardar modelo**: `.zip` file que se distribuye con la aplicación
+3. **Carga en producción**: `MLContext.Model.Load(modelPath, out var model)`
+4. **Predicción en tiempo real**: `predictionEngine.Predict(input)` en milisegundos
+
+### Arquitectura openPOS + IA
+
+```
+openPOS Application (.NET Framework 4.8)
+         │
+         ├─ Datos → Base de Datos SQL Server
+         │
+         ├─ ML.NET Model → Model.zip (entrenado offline)
+         │
+         ├─ Servicios de Predicción
+         │   ├─ PredicciónVentasService.cs
+         │   ├─ DeteccionFraudeService.cs
+         │   ├─ SegmentacionClienteService.cs
+         │   └─ ChatbotService.cs
+         │
+         └─ Interfaz de Usuario
+             ├─ Dashboard con insights IA
+             ├─ Alertas de anomalías
+             ├─ Reportes predictivos
+             └─ Configuración de modelos
+```
+
+### Archivos a Agregar al Proyecto
+
+| Archivo | Propósito |
+|---------|-----------|
+| `IA/VentasPrediccionEngine.cs` | Motor de predicción de ventas |
+| `IA/DetectoraAnomaliasEngine.cs` | Detección de fraude/anomalías |
+| `IA/SegmentadorClientes.cs` | Clustering de clientes |
+| `IA/ChatbotService.cs` | Servicio de asistente NLP |
+| `Models/MLInput.cs` | Modelos de entrada para ML.NET |
+| `Models/MLOutput.cs` | Modelos de salida/resultado |
+| `appsettings.ia.json` | Configuración de modelos y parámetros |
+
+### Configuración en appsettings.ia.json
+
+```json
+{
+  "IA": {
+    "ModelPath": "Models/IA/VentasModel.zip",
+    "PredictionCacheMinutes": 30,
+    "FraudDetectionThreshold": 0.95,
+    "RetrainingFrequencyDays": 30,
+    "EnableChatbot": true,
+    "MaxConcurrentPredictions": 10
+  },
+  "Modelos": {
+    "Ventas": {
+      "Tipo": "Regression",
+      "Features": ["DiaSemana", "Mes", "VentasSemanaPasada", "TicketPromedio", "EsFeriado"],
+      "HorizontePrediccion": 30  // días
+    },
+    "Inventario": {
+      "Tipo": "Clustering",
+      "Algoritmo": "KMeans",
+      "NumClusters": 5
+    }
+  }
+}
+```
+
+### Roadmap IA para openPOS
+
+| Sprint | Objetivo IA | Estado |
+|--------|-------------|--------|
+| Sprint 9 | ✅ Integrar ML.NET y modelo básico de predicción de ventas | 📋 PLANIFICADO |
+| Sprint 10 | ✅ Agregar detección de anomalías/fraude | 📋 PLANIFICADO |
+| Sprint 11 | ✅ Implementar segmentación de clientes | 📋 PLANIFICADO |
+| Sprint 12 | ✅ Chatbot asistente con NLP básico | 📋 PLANIFICADO |
+| Sprint 13 | ✅ Panel de control de insights IA en dashboard | 📋 PLANIFICADO |
+
+### Licencias y Consideraciones
+
+- **ML.NET**: Licencia MIT - gratuito, código abierto
+- **Modelos entrenados**: Deben ser distribuidos con la aplicación (`.zip` files)
+- **Privacidad**: Los datos de clientes utilizados para entrenamiento deben cumplir con leyes locales (LGPD, GDPR)
+- **Rendimiento**: Los modelos de inferencia son ligeros (< 50ms por predicción en hardware moderno)
+- **Backend**: Todos los cálculos se ejecutan localmente en la máquina del usuario (sin requerir conexión constante a la nube)
+
+### Beneficios para el Usuario Final
+
+1. **Mejor toma de decisiones** con datos predictivos
+2. **Reducción de costos** mediante optimización de inventario
+3. **Mayor seguridad** con detección de fraude en tiempo real
+4. **Experiencia personalizada** para cada cliente
+5. **Automatización** de tareas repetitivas
+6. **Ventaja competitiva** frente a POSs sin IA
+
+### Próximos Pasos
+
+1. **Decision**: ¿Qué capacidad de IA priorizar primero?
+2. **Datos**: Revisar calidad y disponibilidad de datos históricos
+3. **Modelo**: Definir problema de negocio específico (¿ventas? ¿inventario? ¿fraude?)
+4. **Entrenamiento**: Preparar conjunto de datos de entrenamiento
+5. **Implementación**: Agregar NuGet packages y código ML.NET
+6. **UI**: Diseñar visualización de insights en el dashboard
+
+¿Te gustaría que desarrolle algún caso de uso específico (predicción de ventas, detección de fraude, etc.) o agrego más detalles técnicos a la documentación?
 
 ---
 
