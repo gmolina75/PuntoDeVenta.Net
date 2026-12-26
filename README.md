@@ -1,9 +1,9 @@
-# openPOS — Sistema de Punto de Venta con Facturación Electrónica (SUNAT)
+# openPOS — Sistema de Punto de Venta con Facturación Electrónica
 
 Aplicación de escritorio para **punto de venta (POS)** orientada a comercios pequeños y medianos
 (minimarkets, bodegas, farmacias, etc.). Integra venta rápida, control de caja por turnos, inventario
-(kardex), compras, cartera de créditos y **facturación electrónica SUNAT (Perú)** en un único cliente
-de escritorio.
+(kardex), compras, cartera de créditos y **facturación electrónica** en un único cliente de escritorio.
+Soporta facturación electrónica para **Ecuador (SRI 2.0.0)** y **Perú (SUNAT)**.
 
 - **Lenguaje / UI:** C# · Windows Forms
 - **Framework:** .NET Framework **4.8**
