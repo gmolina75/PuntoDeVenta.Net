@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Configuraciones
+namespace OpenPOS.Presentacion.Configuraciones
 {
     partial class Serializacionconfig
     {

@@ -1,4 +1,4 @@
-ï»¿using OpenPOS.CONEXION;
+using OpenPOS.CONEXION;
 using OpenPOS.Datos;
 using Sunat.Logica;
 using System;
@@ -53,13 +53,13 @@ namespace OpenPOS.Presentacion.CopiasBd
         }
 
         /// <summary>
-        /// Valida que el nombre de base de datos contenga solo caracteres seguros (letras, nÃºmeros, guiones y guiones bajos).
+        /// Valida que el nombre de base de datos contenga solo caracteres seguros (letras, números, guiones y guiones bajos).
         /// </summary>
         private static bool EsNombreBaseDeDatosValido(string nombre)
         {
             if (string.IsNullOrWhiteSpace(nombre))
                 return false;
-            // Solo letras, nÃºmeros, guiones bajos y guiones normales
+            // Solo letras, números, guiones bajos y guiones normales
             return Regex.IsMatch(nombre, @"^[a-zA-Z0-9_-]+$");
         }
 
@@ -80,7 +80,7 @@ namespace OpenPOS.Presentacion.CopiasBd
             if (!EsNombreBaseDeDatosValido(Base_De_datos))
             {
                 this.Invoke((MethodInvoker)delegate {
-                    MessageBox.Show($"Nombre de base de datos invÃ¡lido: {Base_De_datos}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Nombre de base de datos inválido: {Base_De_datos}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     acaba = false;
                     Pcargando.Visible = false;
                 });
@@ -92,7 +92,7 @@ namespace OpenPOS.Presentacion.CopiasBd
             if (string.IsNullOrEmpty(rutaSegura))
             {
                 this.Invoke((MethodInvoker)delegate {
-                    MessageBox.Show("Ruta de respaldo invÃ¡lida", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ruta de respaldo inválida", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     acaba = false;
                     Pcargando.Visible = false;
                 });

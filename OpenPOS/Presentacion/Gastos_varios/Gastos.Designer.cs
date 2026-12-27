@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Gastos_varios
+namespace OpenPOS.Presentacion.Gastos_varios
 {
     partial class Gastos
     {

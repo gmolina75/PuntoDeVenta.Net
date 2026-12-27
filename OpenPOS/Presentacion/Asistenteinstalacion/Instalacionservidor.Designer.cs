@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Asistenteinstalacion
+namespace OpenPOS.Presentacion.Asistenteinstalacion
 {
     partial class Instalacionservidor
     {
@@ -72,7 +72,7 @@
             this.txtCrear_procedimientos = new System.Windows.Forms.RichTextBox();
             this.txtnombre_scrypt = new System.Windows.Forms.TextBox();
             this.TXTbasededatos = new System.Windows.Forms.TextBox();
-            this.lblcontraseña = new System.Windows.Forms.TextBox();
+            this.lblcontrase�a = new System.Windows.Forms.TextBox();
             this.lblnombredeservicio = new System.Windows.Forms.TextBox();
             this.Label11 = new System.Windows.Forms.Label();
             this.Label9 = new System.Windows.Forms.Label();
@@ -363,7 +363,7 @@
             this.Panel3.Controls.Add(this.GroupBox2);
             this.Panel3.Controls.Add(this.txtnombre_scrypt);
             this.Panel3.Controls.Add(this.TXTbasededatos);
-            this.Panel3.Controls.Add(this.lblcontraseña);
+            this.Panel3.Controls.Add(this.lblcontrase�a);
             this.Panel3.Controls.Add(this.lblnombredeservicio);
             this.Panel3.Controls.Add(this.Label11);
             this.Panel3.Controls.Add(this.Label9);
@@ -617,14 +617,14 @@
             this.TXTbasededatos.TabIndex = 621;
             this.TXTbasededatos.Text = "openpos";
             // 
-            // lblcontraseña
+            // lblcontrase�a
             // 
-            this.lblcontraseña.Location = new System.Drawing.Point(216, 117);
-            this.lblcontraseña.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.lblcontraseña.Name = "lblcontraseña";
-            this.lblcontraseña.Size = new System.Drawing.Size(199, 26);
-            this.lblcontraseña.TabIndex = 621;
-            this.lblcontraseña.Text = "";
+            this.lblcontrase�a.Location = new System.Drawing.Point(216, 117);
+            this.lblcontrase�a.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.lblcontrase�a.Name = "lblcontrase�a";
+            this.lblcontrase�a.Size = new System.Drawing.Size(199, 26);
+            this.lblcontrase�a.TabIndex = 621;
+            this.lblcontrase�a.Text = "";
             // 
             // lblnombredeservicio
             // 
@@ -678,7 +678,7 @@
             this.Label6.Name = "Label6";
             this.Label6.Size = new System.Drawing.Size(132, 20);
             this.Label6.TabIndex = 618;
-            this.Label6.Text = "Contraseña SQL:";
+            this.Label6.Text = "Contrase�a SQL:";
             // 
             // Label8
             // 
@@ -788,7 +788,7 @@
         internal System.Windows.Forms.RichTextBox txtCrear_procedimientos;
         internal System.Windows.Forms.TextBox txtnombre_scrypt;
         internal System.Windows.Forms.TextBox TXTbasededatos;
-        internal System.Windows.Forms.TextBox lblcontraseña;
+        internal System.Windows.Forms.TextBox lblcontrase�a;
         internal System.Windows.Forms.TextBox lblnombredeservicio;
         internal System.Windows.Forms.Label Label11;
         internal System.Windows.Forms.Label Label9;

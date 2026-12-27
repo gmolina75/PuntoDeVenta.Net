@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.AsistenteInstalacion
+namespace OpenPOS.Presentacion.AsistenteInstalacion
 {
     partial class UsuarioPrincipal
     {
@@ -35,9 +35,9 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.LBLcontador_de_contraseña2 = new System.Windows.Forms.Label();
+            this.LBLcontador_de_contrase�a2 = new System.Windows.Forms.Label();
             this.Label7 = new System.Windows.Forms.Label();
-            this.LBLcontador_de_contraseña = new System.Windows.Forms.Label();
+            this.LBLcontador_de_contrase�a = new System.Windows.Forms.Label();
             this.Panel1 = new System.Windows.Forms.Panel();
             this.txtfechaFinalOK = new System.Windows.Forms.Label();
             this.txtfechaInicio = new System.Windows.Forms.DateTimePicker();
@@ -50,8 +50,8 @@
             this.Label2 = new System.Windows.Forms.Label();
             this.MenuStrip4 = new System.Windows.Forms.MenuStrip();
             this.ToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.txtconfirmarcontraseña = new System.Windows.Forms.TextBox();
-            this.TXTCONTRASEÑA = new System.Windows.Forms.TextBox();
+            this.txtconfirmarcontrase�a = new System.Windows.Forms.TextBox();
+            this.TXTCONTRASE�A = new System.Windows.Forms.TextBox();
             this.TXTUSUARIO = new System.Windows.Forms.TextBox();
             this.txtnombre = new System.Windows.Forms.TextBox();
             this.Label6 = new System.Windows.Forms.Label();
@@ -68,16 +68,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.DATALISTADOUSUARIOSSNUEVOS)).BeginInit();
             this.SuspendLayout();
             // 
-            // LBLcontador_de_contraseña2
+            // LBLcontador_de_contrase�a2
             // 
-            this.LBLcontador_de_contraseña2.AutoSize = true;
-            this.LBLcontador_de_contraseña2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.LBLcontador_de_contraseña2.ForeColor = System.Drawing.Color.DimGray;
-            this.LBLcontador_de_contraseña2.Location = new System.Drawing.Point(370, 150);
-            this.LBLcontador_de_contraseña2.Name = "LBLcontador_de_contraseña2";
-            this.LBLcontador_de_contraseña2.Size = new System.Drawing.Size(13, 13);
-            this.LBLcontador_de_contraseña2.TabIndex = 596;
-            this.LBLcontador_de_contraseña2.Text = "6";
+            this.LBLcontador_de_contrase�a2.AutoSize = true;
+            this.LBLcontador_de_contrase�a2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.LBLcontador_de_contrase�a2.ForeColor = System.Drawing.Color.DimGray;
+            this.LBLcontador_de_contrase�a2.Location = new System.Drawing.Point(370, 150);
+            this.LBLcontador_de_contrase�a2.Name = "LBLcontador_de_contrase�a2";
+            this.LBLcontador_de_contrase�a2.Size = new System.Drawing.Size(13, 13);
+            this.LBLcontador_de_contrase�a2.TabIndex = 596;
+            this.LBLcontador_de_contrase�a2.Text = "6";
             // 
             // Label7
             // 
@@ -90,16 +90,16 @@
             this.Label7.TabIndex = 596;
             this.Label7.Text = "Ingresa hasta 6 numeros";
             // 
-            // LBLcontador_de_contraseña
+            // LBLcontador_de_contrase�a
             // 
-            this.LBLcontador_de_contraseña.AutoSize = true;
-            this.LBLcontador_de_contraseña.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.LBLcontador_de_contraseña.ForeColor = System.Drawing.Color.DimGray;
-            this.LBLcontador_de_contraseña.Location = new System.Drawing.Point(370, 121);
-            this.LBLcontador_de_contraseña.Name = "LBLcontador_de_contraseña";
-            this.LBLcontador_de_contraseña.Size = new System.Drawing.Size(13, 13);
-            this.LBLcontador_de_contraseña.TabIndex = 596;
-            this.LBLcontador_de_contraseña.Text = "6";
+            this.LBLcontador_de_contrase�a.AutoSize = true;
+            this.LBLcontador_de_contrase�a.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.LBLcontador_de_contrase�a.ForeColor = System.Drawing.Color.DimGray;
+            this.LBLcontador_de_contrase�a.Location = new System.Drawing.Point(370, 121);
+            this.LBLcontador_de_contrase�a.Name = "LBLcontador_de_contrase�a";
+            this.LBLcontador_de_contrase�a.Size = new System.Drawing.Size(13, 13);
+            this.LBLcontador_de_contrase�a.TabIndex = 596;
+            this.LBLcontador_de_contrase�a.Text = "6";
             // 
             // Panel1
             // 
@@ -139,17 +139,17 @@
             // Panel2
             // 
             this.Panel2.BackColor = System.Drawing.Color.White;
-            this.Panel2.Controls.Add(this.LBLcontador_de_contraseña2);
+            this.Panel2.Controls.Add(this.LBLcontador_de_contrase�a2);
             this.Panel2.Controls.Add(this.Label7);
-            this.Panel2.Controls.Add(this.LBLcontador_de_contraseña);
+            this.Panel2.Controls.Add(this.LBLcontador_de_contrase�a);
             this.Panel2.Controls.Add(this.Label5);
             this.Panel2.Controls.Add(this.Label4);
             this.Panel2.Controls.Add(this.PictureBox2);
             this.Panel2.Controls.Add(this.Label3);
             this.Panel2.Controls.Add(this.Label2);
             this.Panel2.Controls.Add(this.MenuStrip4);
-            this.Panel2.Controls.Add(this.txtconfirmarcontraseña);
-            this.Panel2.Controls.Add(this.TXTCONTRASEÑA);
+            this.Panel2.Controls.Add(this.txtconfirmarcontrase�a);
+            this.Panel2.Controls.Add(this.TXTCONTRASE�A);
             this.Panel2.Controls.Add(this.TXTUSUARIO);
             this.Panel2.Controls.Add(this.txtnombre);
             this.Panel2.Controls.Add(this.Label6);
@@ -171,7 +171,7 @@
             this.Label5.Name = "Label5";
             this.Label5.Size = new System.Drawing.Size(187, 20);
             this.Label5.TabIndex = 2;
-            this.Label5.Text = "Confirmar contraseña:";
+            this.Label5.Text = "Confirmar contrase�a:";
             // 
             // Label4
             // 
@@ -183,7 +183,7 @@
             this.Label4.Name = "Label4";
             this.Label4.Size = new System.Drawing.Size(107, 20);
             this.Label4.TabIndex = 2;
-            this.Label4.Text = "Contraseña:";
+            this.Label4.Text = "Contrase�a:";
             // 
             // PictureBox2
             // 
@@ -248,25 +248,25 @@
             this.ToolStripMenuItem1.Text = "Siguiente";
             this.ToolStripMenuItem1.Click += new System.EventHandler(this.ToolStripMenuItem1_Click);
             // 
-            // txtconfirmarcontraseña
+            // txtconfirmarcontrase�a
             // 
-            this.txtconfirmarcontraseña.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtconfirmarcontraseña.Location = new System.Drawing.Point(203, 143);
-            this.txtconfirmarcontraseña.MaxLength = 6;
-            this.txtconfirmarcontraseña.Name = "txtconfirmarcontraseña";
-            this.txtconfirmarcontraseña.PasswordChar = '*';
-            this.txtconfirmarcontraseña.Size = new System.Drawing.Size(160, 23);
-            this.txtconfirmarcontraseña.TabIndex = 3;
+            this.txtconfirmarcontrase�a.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.txtconfirmarcontrase�a.Location = new System.Drawing.Point(203, 143);
+            this.txtconfirmarcontrase�a.MaxLength = 6;
+            this.txtconfirmarcontrase�a.Name = "txtconfirmarcontrase�a";
+            this.txtconfirmarcontrase�a.PasswordChar = '*';
+            this.txtconfirmarcontrase�a.Size = new System.Drawing.Size(160, 23);
+            this.txtconfirmarcontrase�a.TabIndex = 3;
             // 
-            // TXTCONTRASEÑA
+            // TXTCONTRASE�A
             // 
-            this.TXTCONTRASEÑA.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.TXTCONTRASEÑA.Location = new System.Drawing.Point(203, 114);
-            this.TXTCONTRASEÑA.MaxLength = 6;
-            this.TXTCONTRASEÑA.Name = "TXTCONTRASEÑA";
-            this.TXTCONTRASEÑA.PasswordChar = '*';
-            this.TXTCONTRASEÑA.Size = new System.Drawing.Size(160, 23);
-            this.TXTCONTRASEÑA.TabIndex = 3;
+            this.TXTCONTRASE�A.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.TXTCONTRASE�A.Location = new System.Drawing.Point(203, 114);
+            this.TXTCONTRASE�A.MaxLength = 6;
+            this.TXTCONTRASE�A.Name = "TXTCONTRASE�A";
+            this.TXTCONTRASE�A.PasswordChar = '*';
+            this.TXTCONTRASE�A.Size = new System.Drawing.Size(160, 23);
+            this.TXTCONTRASE�A.TabIndex = 3;
             // 
             // TXTUSUARIO
             // 
@@ -306,7 +306,7 @@
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(340, 20);
             this.Label1.TabIndex = 2;
-            this.Label1.Text = "¿Que cajero Principal usara el Programa?";
+            this.Label1.Text = "�Que cajero Principal usara el Programa?";
             // 
             // datalistado_empresas_nuevas
             // 
@@ -440,9 +440,9 @@
         }
 
         #endregion
-        internal System.Windows.Forms.Label LBLcontador_de_contraseña2;
+        internal System.Windows.Forms.Label LBLcontador_de_contrase�a2;
         internal System.Windows.Forms.Label Label7;
-        internal System.Windows.Forms.Label LBLcontador_de_contraseña;
+        internal System.Windows.Forms.Label LBLcontador_de_contrase�a;
         internal System.Windows.Forms.Panel Panel1;
         internal System.Windows.Forms.DateTimePicker txtfechaInicio;
         internal System.Windows.Forms.DateTimePicker txtfechaFinal;
@@ -454,8 +454,8 @@
         internal System.Windows.Forms.Label Label2;
         internal System.Windows.Forms.MenuStrip MenuStrip4;
         internal System.Windows.Forms.ToolStripMenuItem ToolStripMenuItem1;
-        internal System.Windows.Forms.TextBox txtconfirmarcontraseña;
-        internal System.Windows.Forms.TextBox TXTCONTRASEÑA;
+        internal System.Windows.Forms.TextBox txtconfirmarcontrase�a;
+        internal System.Windows.Forms.TextBox TXTCONTRASE�A;
         internal System.Windows.Forms.TextBox TXTUSUARIO;
         internal System.Windows.Forms.TextBox txtnombre;
         internal System.Windows.Forms.Label Label6;

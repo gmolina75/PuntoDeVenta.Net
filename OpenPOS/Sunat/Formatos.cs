@@ -1,8 +1,8 @@
-Ôªøusing System.Xml.Serialization;
+using System.Xml.Serialization;
 namespace OpenPOS.Sunat
 {
     // 
-    // Este c√≥digo fuente fue generado autom√°ticamente por xsd, Versi√≥n=4.8.3928.0.
+    // Este cÛdigo fuente fue generado autom·ticamente por xsd, VersiÛn=4.8.3928.0.
     // 
 
 

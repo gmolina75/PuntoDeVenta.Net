@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Cobros
+namespace OpenPOS.Presentacion.Cobros
 {
     partial class CobrosForm
     {

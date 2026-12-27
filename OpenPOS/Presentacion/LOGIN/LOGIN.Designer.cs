@@ -1,4 +1,4 @@
-ï»¿namespace OpenPOS.Presentacion
+namespace OpenPOS.Presentacion
 {
     partial class LOGIN
     {
@@ -38,7 +38,7 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblestadoLicencia = new System.Windows.Forms.Label();
             this.panel6 = new System.Windows.Forms.Panel();
-            this.PanelIngreso_de_contraseÃ±a = new System.Windows.Forms.Panel();
+            this.PanelIngreso_de_contraseña = new System.Windows.Forms.Panel();
             this.btncambioUsuario = new System.Windows.Forms.Button();
             this.btn_insertar = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -82,7 +82,7 @@
             this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
             this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.lblcaja = new System.Windows.Forms.Label();
-            this.lblResultadoContraseÃ±a = new System.Windows.Forms.Label();
+            this.lblResultadoContraseña = new System.Windows.Forms.Label();
             this.lblpermisodeCaja = new System.Windows.Forms.Label();
             this.lblnombredeCajero = new System.Windows.Forms.Label();
             this.lblusuario_queinicioCaja = new System.Windows.Forms.Label();
@@ -91,7 +91,7 @@
             this.panel1.SuspendLayout();
             this.panel10.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.PanelIngreso_de_contraseÃ±a.SuspendLayout();
+            this.PanelIngreso_de_contraseña.SuspendLayout();
             this.panel3.SuspendLayout();
             this.MenuStrip15.SuspendLayout();
             this.flowLayoutPanel2.SuspendLayout();
@@ -212,25 +212,25 @@
             this.lblPie.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.lblPie.Size = new System.Drawing.Size(359, 26);
             this.lblPie.TabIndex = 625;
-            this.lblPie.Text = "OpenPOS Â· Punto de Venta";
+            this.lblPie.Text = "OpenPOS · Punto de Venta";
             this.lblPie.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // PanelIngreso_de_contraseÃ±a
+            // PanelIngreso_de_contraseña
             // 
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.btncambioUsuario);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.btn_insertar);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.panel3);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.btn0);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.btnborrarderecha);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.btnborrartodo);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.flowLayoutPanel2);
-            this.PanelIngreso_de_contraseÃ±a.Controls.Add(this.Label3);
-            this.PanelIngreso_de_contraseÃ±a.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(15)))), ((int)(((byte)(19)))));
-            this.PanelIngreso_de_contraseÃ±a.Location = new System.Drawing.Point(17, 82);
-            this.PanelIngreso_de_contraseÃ±a.Name = "PanelIngreso_de_contraseÃ±a";
-            this.PanelIngreso_de_contraseÃ±a.Size = new System.Drawing.Size(397, 740);
-            this.PanelIngreso_de_contraseÃ±a.TabIndex = 613;
-            this.PanelIngreso_de_contraseÃ±a.Visible = false;
+            this.PanelIngreso_de_contraseña.Controls.Add(this.btncambioUsuario);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.btn_insertar);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.panel3);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.btn0);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.btnborrarderecha);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.btnborrartodo);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.flowLayoutPanel2);
+            this.PanelIngreso_de_contraseña.Controls.Add(this.Label3);
+            this.PanelIngreso_de_contraseña.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(15)))), ((int)(((byte)(19)))));
+            this.PanelIngreso_de_contraseña.Location = new System.Drawing.Point(17, 82);
+            this.PanelIngreso_de_contraseña.Name = "PanelIngreso_de_contraseña";
+            this.PanelIngreso_de_contraseña.Size = new System.Drawing.Size(397, 740);
+            this.PanelIngreso_de_contraseña.TabIndex = 613;
+            this.PanelIngreso_de_contraseña.Visible = false;
             // 
             // btncambioUsuario
             // 
@@ -305,7 +305,7 @@
             this.tver.ImageTransparentColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tver.Name = "tver";
             this.tver.Size = new System.Drawing.Size(28, 24);
-            this.tver.ToolTipText = "Ver contraseÃ±a";
+            this.tver.ToolTipText = "Ver contraseña";
             this.tver.Click += new System.EventHandler(this.tver_Click);
             // 
             // tocultar
@@ -318,7 +318,7 @@
             this.tocultar.ImageTransparentColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tocultar.Name = "tocultar";
             this.tocultar.Size = new System.Drawing.Size(28, 24);
-            this.tocultar.ToolTipText = "Ocultar contraseÃ±a";
+            this.tocultar.ToolTipText = "Ocultar contraseña";
             this.tocultar.Visible = false;
             this.tocultar.Click += new System.EventHandler(this.tocultar_Click);
             // 
@@ -623,7 +623,7 @@
             this.Label3.Name = "Label3";
             this.Label3.Size = new System.Drawing.Size(397, 58);
             this.Label3.TabIndex = 613;
-            this.Label3.Text = "Inicio de SesiÃ³n";
+            this.Label3.Text = "Inicio de Sesión";
             this.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // datalistado_movimientos_validar
@@ -747,7 +747,7 @@
             this.panel5.Controls.Add(this.richTextBox1);
             this.panel5.Controls.Add(this.lblcaja);
             this.panel5.Controls.Add(this.datalistado);
-            this.panel5.Controls.Add(this.lblResultadoContraseÃ±a);
+            this.panel5.Controls.Add(this.lblResultadoContraseña);
             this.panel5.Controls.Add(this.txtcontador);
             this.panel5.Controls.Add(this.lblpermisodeCaja);
             this.panel5.Controls.Add(this.Label2);
@@ -916,15 +916,15 @@
             this.lblcaja.TabIndex = 618;
             this.lblcaja.Text = "lblcaja";
             // 
-            // lblResultadoContraseÃ±a
+            // lblResultadoContraseña
             // 
-            this.lblResultadoContraseÃ±a.AutoSize = true;
-            this.lblResultadoContraseÃ±a.BackColor = System.Drawing.Color.White;
-            this.lblResultadoContraseÃ±a.Location = new System.Drawing.Point(19, 29);
-            this.lblResultadoContraseÃ±a.Name = "lblResultadoContraseÃ±a";
-            this.lblResultadoContraseÃ±a.Size = new System.Drawing.Size(35, 13);
-            this.lblResultadoContraseÃ±a.TabIndex = 618;
-            this.lblResultadoContraseÃ±a.Text = "label4";
+            this.lblResultadoContraseña.AutoSize = true;
+            this.lblResultadoContraseña.BackColor = System.Drawing.Color.White;
+            this.lblResultadoContraseña.Location = new System.Drawing.Point(19, 29);
+            this.lblResultadoContraseña.Name = "lblResultadoContraseña";
+            this.lblResultadoContraseña.Size = new System.Drawing.Size(35, 13);
+            this.lblResultadoContraseña.TabIndex = 618;
+            this.lblResultadoContraseña.Text = "label4";
             // 
             // lblpermisodeCaja
             // 
@@ -967,7 +967,7 @@
             this.ClientSize = new System.Drawing.Size(1189, 733);
             this.Controls.Add(this.PanelUsuarios);
             this.Controls.Add(this.panel5);
-            this.Controls.Add(this.PanelIngreso_de_contraseÃ±a);
+            this.Controls.Add(this.PanelIngreso_de_contraseña);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "LOGIN";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -978,7 +978,7 @@
             this.panel1.ResumeLayout(false);
             this.panel10.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.PanelIngreso_de_contraseÃ±a.ResumeLayout(false);
+            this.PanelIngreso_de_contraseña.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.MenuStrip15.ResumeLayout(false);
@@ -1000,7 +1000,7 @@
         internal System.Windows.Forms.Label Label2;
         private System.Windows.Forms.Panel PanelUsuarios;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private System.Windows.Forms.Panel PanelIngreso_de_contraseÃ±a;
+        private System.Windows.Forms.Panel PanelIngreso_de_contraseña;
         internal System.Windows.Forms.Button btncambioUsuario;
         internal System.Windows.Forms.Button btn_insertar;
         private System.Windows.Forms.Panel panel3;
@@ -1028,7 +1028,7 @@
         private System.Windows.Forms.Label txtcontador;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Label lblResultadoContraseÃ±a;
+        private System.Windows.Forms.Label lblResultadoContraseña;
         private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.DataGridView datalistado_caja;
         private System.Windows.Forms.DataGridViewImageColumn dataGridViewImageColumn1;

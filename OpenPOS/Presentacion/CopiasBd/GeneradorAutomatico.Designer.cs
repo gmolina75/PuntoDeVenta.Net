@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.CopiasBd
+namespace OpenPOS.Presentacion.CopiasBd
 {
     partial class GeneradorAutomatico
     {

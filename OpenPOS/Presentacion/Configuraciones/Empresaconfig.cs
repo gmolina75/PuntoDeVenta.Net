@@ -1,4 +1,4 @@
-Ôªøusing System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -29,7 +29,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         // Carga inicial: primero los ubigeos disponibles, luego los datos de la empresa.
-        // Cada paso es defensivo para que la pantalla jam√°s se caiga por datos faltantes.
+        // Cada paso es defensivo para que la pantalla jam·s se caiga por datos faltantes.
         private void Empresaconfig_Load(object sender, EventArgs e)
         {
             try
@@ -39,12 +39,12 @@ namespace OpenPOS.Presentacion.Configuraciones
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar la configuraci√≥n de la empresa:\n" + ex.Message,
+                MessageBox.Show("Error al cargar la configuraciÛn de la empresa:\n" + ex.Message,
                                 "Empresaconfig", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
 
-        // -- campos de estado interno (evitan consultar la BD en cada acci√≥n) --
+        // -- campos de estado interno (evitan consultar la BD en cada acciÛn) --
         int PorcImpuesto;
         string Trabajasconimpuestos;
         string Modobusqueda;
@@ -54,8 +54,8 @@ namespace OpenPOS.Presentacion.Configuraciones
 
         /// <summary>
         /// Llena los combos de Departamento, Provincia y Distrito con el listado de ubigeos.
-        /// Si la consulta devuelve una tabla sin las columnas esperadas (o vac√≠a),
-        /// deja los combos sin datos en vez de lanzar una excepci√≥n.
+        /// Si la consulta devuelve una tabla sin las columnas esperadas (o vacÌa),
+        /// deja los combos sin datos en vez de lanzar una excepciÛn.
         /// </summary>
         private void Cargarubigeos()
         {
@@ -70,7 +70,7 @@ namespace OpenPOS.Presentacion.Configuraciones
                 if (dt.Columns.Contains("Provincia")) txtprovincia.DisplayMember = "Provincia";
                 if (dt.Columns.Contains("Distrito")) txtdistrito.DisplayMember = "Distrito";
 
-                // Asignar DataSource aunque est√© vac√≠o: el combo mostrar√° vac√≠o, sin error.
+                // Asignar DataSource aunque estÈ vacÌo: el combo mostrar· vacÌo, sin error.
                 txtdepartamento.Sorted = false;
                 txtdepartamento.DataSource = dt;
                 txtprovincia.DataSource = dt;
@@ -86,8 +86,8 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// A partir del c√≥digo de ubigeo rellena los campos de departamento/provincia/distrito.
-        /// Si no hay coincidencia (por ejemplo, el ubigeo guardado ya no existe), los deja vac√≠os
+        /// A partir del cÛdigo de ubigeo rellena los campos de departamento/provincia/distrito.
+        /// Si no hay coincidencia (por ejemplo, el ubigeo guardado ya no existe), los deja vacÌos
         /// en lugar de explotar con Rows[0].
         /// </summary>
         private void ObtenerUbicaionXubigeo()
@@ -122,7 +122,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Recalcula el c√≥digo de ubigeo seg√∫n el texto actual de los tres combos.
+        /// Recalcula el cÛdigo de ubigeo seg˙n el texto actual de los tres combos.
         /// </summary>
         private void ObtenercodigoUbigeo()
         {
@@ -136,7 +136,7 @@ namespace OpenPOS.Presentacion.Configuraciones
 
         /// <summary>
         /// Pinta los campos con los datos de la empresa registrada.
-        /// Defensivo: si la tabla est√° vac√≠a (empresa a√∫n no registrada) muestra valores
+        /// Defensivo: si la tabla est· vacÌa (empresa a˙n no registrada) muestra valores
         /// por defecto en vez de un IndexOutOfRange; el logo nulo/corrupto cae al logo oficial.
         /// </summary>
         private void mostrarEmpresa()
@@ -145,7 +145,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             var dt = new DataTable();
             funcion.mostrar_empresa(ref dt);
 
-            // Sin registro de empresa todav√≠a: la carnada en blanco no debe tumbar la pantalla.
+            // Sin registro de empresa todavÌa: la carnada en blanco no debe tumbar la pantalla.
             if (dt == null || dt.Rows.Count == 0)
             {
                 SiNoHayEmpresa();
@@ -164,12 +164,12 @@ namespace OpenPOS.Presentacion.Configuraciones
             Codigoubigeo = UtilesSeguros.Celda(dt, 0, 17);
             txtRuc.Text = UtilesSeguros.Celda(dt, 0, 14);
             txtCertificado.Text = UtilesSeguros.Celda(dt, 0, 20);
-            txtContrase√±aCert.Text = UtilesSeguros.Celda(dt, 0, 21);
+            txtContraseÒaCert.Text = UtilesSeguros.Celda(dt, 0, 21);
             txtUsuarioSunat.Text = UtilesSeguros.Celda(dt, 0, 22);
-            txtContrase√±aSunat.Text = UtilesSeguros.Celda(dt, 0, 23);
+            txtContraseÒaSunat.Text = UtilesSeguros.Celda(dt, 0, 23);
             Servidor = UtilesSeguros.Celda(dt, 0, 19);
 
-            // -- logo de la empresa: si la BD no trae una imagen v√°lida se usa el logo oficial --
+            // -- logo de la empresa: si la BD no trae una imagen v·lida se usa el logo oficial --
             Image logo = UtilesSeguros.Imagen(UtilesSeguros.Bytes(dt, 0, 1));
             ImagenEmpresa.BackgroundImage = null;
             ImagenEmpresa.Image = logo ?? Properties.Resources.openposlogo;
@@ -187,7 +187,7 @@ namespace OpenPOS.Presentacion.Configuraciones
                 PanelImpuesto.Visible = false;
             }
 
-            // -- modo de b√∫squeda de productos --
+            // -- modo de b˙squeda de productos --
             if (Modobusqueda == "LECTORA")
             {
                 txtlectora.Checked = true;
@@ -199,7 +199,7 @@ namespace OpenPOS.Presentacion.Configuraciones
                 txtteclado.Checked = true;
             }
 
-            // -- conexi√≥n SUNAT --
+            // -- conexiÛn SUNAT --
             if (Conectarsunat == "SI")
             {
                 checConectarsunat.Checked = true;
@@ -211,7 +211,7 @@ namespace OpenPOS.Presentacion.Configuraciones
                 panelSunat.Visible = false;
             }
 
-            // -- servidor SUNAT: distingue pruebas (beta) de producci√≥n --
+            // -- servidor SUNAT: distingue pruebas (beta) de producciÛn --
             if (Servidor != null && Servidor.Contains("beta"))
             {
                 cbxServidor.Text = "Pruebas";
@@ -240,9 +240,9 @@ namespace OpenPOS.Presentacion.Configuraciones
             txtprovincia.Text = "";
             txtdistrito.Text = "";
             txtCertificado.Text = "";
-            txtContrase√±aCert.Text = "";
+            txtContraseÒaCert.Text = "";
             txtUsuarioSunat.Text = "";
-            txtContrase√±aSunat.Text = "";
+            txtContraseÒaSunat.Text = "";
             ImagenEmpresa.Image = Properties.Resources.openposlogo;
             ImagenEmpresa.SizeMode = PictureBoxSizeMode.Zoom;
             no.Checked = true;
@@ -253,22 +253,22 @@ namespace OpenPOS.Presentacion.Configuraciones
 
         /// <summary>
         /// Guarda los datos generales de la empresa. Valida antes de persistir:
-        /// raz√≥n social obligatoria, porcentaje num√©rico cuando se trabaja con impuestos.
+        /// razÛn social obligatoria, porcentaje numÈrico cuando se trabaja con impuestos.
         /// </summary>
         private void btnguardar_Click(object sender, EventArgs e)
         {
-            // Validaci√≥n m√≠nima: no se puede guardar una empresa sin raz√≥n social.
+            // ValidaciÛn mÌnima: no se puede guardar una empresa sin razÛn social.
             if (string.IsNullOrWhiteSpace(txtrazonsocial.Text))
             {
-                MessageBox.Show("El campo Raz√≥n Social es obligatorio.", "Validaci√≥n",
+                MessageBox.Show("El campo RazÛn Social es obligatorio.", "ValidaciÛn",
                                 MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
-            // Si se trabaja con impuestos el porcentaje debe ser num√©rico.
+            // Si se trabaja con impuestos el porcentaje debe ser numÈrico.
             if (si.Checked && !EsPorcentajeValido())
             {
-                MessageBox.Show("El porcentaje de impuesto debe ser num√©rico (0-100).", "Validaci√≥n",
+                MessageBox.Show("El porcentaje de impuesto debe ser numÈrico (0-100).", "ValidaciÛn",
                                 MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
@@ -285,7 +285,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Verifica que el porcentaje ingresado sea num√©rico y est√© entre 0 y 100.
+        /// Verifica que el porcentaje ingresado sea numÈrico y estÈ entre 0 y 100.
         /// </summary>
         private bool EsPorcentajeValido()
         {
@@ -295,7 +295,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Persiste los cambios de la empresa. El logo se env√≠a solo si hay imagen v√°lida.
+        /// Persiste los cambios de la empresa. El logo se envÌa solo si hay imagen v·lida.
         /// </summary>
         private void Editarempresa()
         {
@@ -331,7 +331,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Decide si se guarda la conexi√≥n SUNAT (SI/NO) y valida esa secci√≥n cuando est√© activada.
+        /// Decide si se guarda la conexiÛn SUNAT (SI/NO) y valida esa secciÛn cuando estÈ activada.
         /// </summary>
         private void ValidarConexionsunat()
         {
@@ -348,7 +348,7 @@ namespace OpenPOS.Presentacion.Configuraciones
 
         /// <summary>
         /// Calcula el porcentaje de impuesto. Si se trabaja sin impuestos, deja 0.
-        /// Usa parseo seguro para no caerse con texto vac√≠o.
+        /// Usa parseo seguro para no caerse con texto vacÌo.
         /// </summary>
         private void ValidarImpuestos()
         {
@@ -365,7 +365,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Guarda los datos de conexi√≥n SUNAT (RUC, direcci√≥n, ubigeo, servidor y certificado).
+        /// Guarda los datos de conexiÛn SUNAT (RUC, direcciÛn, ubigeo, servidor y certificado).
         /// </summary>
         private void Validarsunat()
         {
@@ -379,15 +379,15 @@ namespace OpenPOS.Presentacion.Configuraciones
             parametros.Ubigeo = Codigoubigeo;
             parametros.Servidor = Servidor;
             parametros.CarpetaCertificado = txtCertificado.Text.Trim();
-            parametros.Passcertificado = txtContrase√±aCert.Text;
+            parametros.Passcertificado = txtContraseÒaCert.Text;
             parametros.UserSecundario = txtUsuarioSunat.Text.Trim();
-            parametros.PassSecundario = txtContrase√±aSunat.Text;
+            parametros.PassSecundario = txtContraseÒaSunat.Text;
             parametros.CodMoneda = txtCodigoMoneda.Text.Trim();
             funcion.editarSunatEmpresa(parametros);
         }
 
         /// <summary>
-        /// Traduce la opci√≥n "Pruebas/Producci√≥n" a la URL oficial del servicio de SUNAT.
+        /// Traduce la opciÛn "Pruebas/ProducciÛn" a la URL oficial del servicio de SUNAT.
         /// </summary>
         private void Validarservidor()
         {

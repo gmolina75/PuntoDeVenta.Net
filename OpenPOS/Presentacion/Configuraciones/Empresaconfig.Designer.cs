@@ -1,15 +1,15 @@
-ï»¿
+
 namespace OpenPOS.Presentacion.Configuraciones
 {
     partial class Empresaconfig
     {
-        /// <summary> 
-        /// Variable del diseÃ±ador necesaria.
+        /// <summary>
+        /// Variable del diseñador necesaria.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
-        /// Limpiar los recursos que se estÃ©n usando.
+        /// <summary>
+        /// Limpiar los recursos que se estén usando.
         /// </summary>
         /// <param name="disposing">true si los recursos administrados se deben desechar; false en caso contrario.</param>
         protected override void Dispose(bool disposing)
@@ -21,11 +21,11 @@ namespace OpenPOS.Presentacion.Configuraciones
             base.Dispose(disposing);
         }
 
-        #region CÃ³digo generado por el DiseÃ±ador de componentes
+        #region Código generado por el Diseñador de componentes
 
-        /// <summary> 
-        /// MÃ©todo necesario para admitir el DiseÃ±ador. No se puede modificar
-        /// el contenido de este mÃ©todo con el editor de cÃ³digo.
+        /// <summary>
+        /// Método necesario para admitir el Diseñador. No se puede modificar
+        /// el contenido de este método con el editor de código.
         /// </summary>
         private void InitializeComponent()
         {
@@ -85,7 +85,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.label11 = new System.Windows.Forms.Label();
             this.panel20 = new System.Windows.Forms.Panel();
             this.label10 = new System.Windows.Forms.Label();
-            this.txtContraseÃ±aSunat = new System.Windows.Forms.TextBox();
+            this.txtContraseñaSunat = new System.Windows.Forms.TextBox();
             this.panel21 = new System.Windows.Forms.Panel();
             this.panel18 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
@@ -93,7 +93,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.panel19 = new System.Windows.Forms.Panel();
             this.panel14 = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
-            this.txtContraseÃ±aCert = new System.Windows.Forms.TextBox();
+            this.txtContraseñaCert = new System.Windows.Forms.TextBox();
             this.panel17 = new System.Windows.Forms.Panel();
             this.psunat = new System.Windows.Forms.PictureBox();
             this.panel9 = new System.Windows.Forms.Panel();
@@ -335,7 +335,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(402, 20);
             this.Label1.TabIndex = 342;
-            this.Label1.Text = "Â¿Como Buscaras tus Productos Con Frecuencia?";
+            this.Label1.Text = "¿Como Buscaras tus Productos Con Frecuencia?";
             // 
             // Label16
             // 
@@ -400,7 +400,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.txtmoneda.IntegralHeight = false;
             this.txtmoneda.Items.AddRange(new object[] {
             "$",
-            "â‚¡",
+            "¢",
             "Q",
             "L",
             "C$",
@@ -413,11 +413,11 @@ namespace OpenPOS.Presentacion.Configuraciones
             "$",
             "$",
             "$",
-            "â‚²",
+            "?",
             "S/.",
             "$",
             "Bs F",
-            "â‚¬"});
+            "€"});
             this.txtmoneda.Location = new System.Drawing.Point(220, 72);
             this.txtmoneda.Name = "txtmoneda";
             this.txtmoneda.Size = new System.Drawing.Size(83, 28);
@@ -793,7 +793,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             // panel20
             // 
             this.panel20.Controls.Add(this.label10);
-            this.panel20.Controls.Add(this.txtContraseÃ±aSunat);
+            this.panel20.Controls.Add(this.txtContraseñaSunat);
             this.panel20.Controls.Add(this.panel21);
             this.panel20.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel20.Location = new System.Drawing.Point(0, 209);
@@ -811,22 +811,22 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(264, 20);
             this.label10.TabIndex = 620;
-            this.label10.Text = "ContraseÃ±a secundaria SUNAT:";
+            this.label10.Text = "Contraseña secundaria SUNAT:";
             // 
-            // txtContraseÃ±aSunat
+            // txtContraseñaSunat
             // 
-            this.txtContraseÃ±aSunat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.txtContraseÃ±aSunat.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtContraseÃ±aSunat.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.txtContraseÃ±aSunat.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.txtContraseÃ±aSunat.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.txtContraseÃ±aSunat.ForeColor = System.Drawing.Color.Black;
-            this.txtContraseÃ±aSunat.Location = new System.Drawing.Point(0, 29);
-            this.txtContraseÃ±aSunat.Name = "txtContraseÃ±aSunat";
-            this.txtContraseÃ±aSunat.PasswordChar = '*';
-            this.txtContraseÃ±aSunat.Size = new System.Drawing.Size(456, 22);
-            this.txtContraseÃ±aSunat.TabIndex = 618;
-            this.txtContraseÃ±aSunat.Text = "--------";
+            this.txtContraseñaSunat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.txtContraseñaSunat.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtContraseñaSunat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.txtContraseñaSunat.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.txtContraseñaSunat.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.txtContraseñaSunat.ForeColor = System.Drawing.Color.Black;
+            this.txtContraseñaSunat.Location = new System.Drawing.Point(0, 29);
+            this.txtContraseñaSunat.Name = "txtContraseñaSunat";
+            this.txtContraseñaSunat.PasswordChar = '*';
+            this.txtContraseñaSunat.Size = new System.Drawing.Size(456, 22);
+            this.txtContraseñaSunat.TabIndex = 618;
+            this.txtContraseñaSunat.Text = "--------";
             // 
             // panel21
             // 
@@ -886,7 +886,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             // panel14
             // 
             this.panel14.Controls.Add(this.label5);
-            this.panel14.Controls.Add(this.txtContraseÃ±aCert);
+            this.panel14.Controls.Add(this.txtContraseñaCert);
             this.panel14.Controls.Add(this.panel17);
             this.panel14.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel14.Location = new System.Drawing.Point(0, 91);
@@ -904,22 +904,22 @@ namespace OpenPOS.Presentacion.Configuraciones
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(196, 20);
             this.label5.TabIndex = 620;
-            this.label5.Text = "ContraseÃ±a certificado:";
+            this.label5.Text = "Contraseña certificado:";
             // 
-            // txtContraseÃ±aCert
+            // txtContraseñaCert
             // 
-            this.txtContraseÃ±aCert.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.txtContraseÃ±aCert.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtContraseÃ±aCert.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.txtContraseÃ±aCert.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.txtContraseÃ±aCert.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.txtContraseÃ±aCert.ForeColor = System.Drawing.Color.Black;
-            this.txtContraseÃ±aCert.Location = new System.Drawing.Point(0, 34);
-            this.txtContraseÃ±aCert.Name = "txtContraseÃ±aCert";
-            this.txtContraseÃ±aCert.PasswordChar = '*';
-            this.txtContraseÃ±aCert.Size = new System.Drawing.Size(456, 22);
-            this.txtContraseÃ±aCert.TabIndex = 618;
-            this.txtContraseÃ±aCert.Text = "--------";
+            this.txtContraseñaCert.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.txtContraseñaCert.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtContraseñaCert.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.txtContraseñaCert.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.txtContraseñaCert.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.txtContraseñaCert.ForeColor = System.Drawing.Color.Black;
+            this.txtContraseñaCert.Location = new System.Drawing.Point(0, 34);
+            this.txtContraseñaCert.Name = "txtContraseñaCert";
+            this.txtContraseñaCert.PasswordChar = '*';
+            this.txtContraseñaCert.Size = new System.Drawing.Size(456, 22);
+            this.txtContraseñaCert.TabIndex = 618;
+            this.txtContraseñaCert.Text = "--------";
             // 
             // panel17
             // 
@@ -1182,7 +1182,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         internal System.Windows.Forms.Label label11;
         private System.Windows.Forms.Panel panel20;
         internal System.Windows.Forms.Label label10;
-        internal System.Windows.Forms.TextBox txtContraseÃ±aSunat;
+        internal System.Windows.Forms.TextBox txtContraseñaSunat;
         internal System.Windows.Forms.Panel panel21;
         private System.Windows.Forms.Panel panel18;
         internal System.Windows.Forms.Label label6;
@@ -1190,7 +1190,7 @@ namespace OpenPOS.Presentacion.Configuraciones
         internal System.Windows.Forms.Panel panel19;
         private System.Windows.Forms.Panel panel14;
         internal System.Windows.Forms.Label label5;
-        internal System.Windows.Forms.TextBox txtContraseÃ±aCert;
+        internal System.Windows.Forms.TextBox txtContraseñaCert;
         internal System.Windows.Forms.Panel panel17;
         private System.Windows.Forms.PictureBox psunat;
         private System.Windows.Forms.Panel panel9;

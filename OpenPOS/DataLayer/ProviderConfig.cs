@@ -42,7 +42,7 @@ namespace OpenPOS.DataLayer
 
             /// <summary>
             /// MySQL
-            /// Server=servidor;Database=base;Uid=usuario;Pwd=clave;
+            Server=servidor;Database=base;Uid=usuario;Pwd=clave;
             /// </summary>
             public static string MySQL(string server = "localhost", string database = "openpos", string user = "root", string password = "")
             {
@@ -51,7 +51,7 @@ namespace OpenPOS.DataLayer
 
             /// <summary>
             /// PostgreSQL
-            /// Host=servidor;Port=puerto;Database=base;Username=usuario;Password=clave;
+            Host=servidor;Port=puerto;Database=base;Username=usuario;Password=clave;
             /// </summary>
             public static string PostgreSQL(string host = "localhost", int port = 5432, string database = "openpos", string user = "postgres", string password = "")
             {
@@ -59,7 +59,7 @@ namespace OpenPOS.DataLayer
             }
 
             /// <summary>
-            /// Oracle (ODP.NET)
+            Oracle (ODP.NET)
             /// Data Source=servidor:puerto/servicio;User Id=usuario;Password=clave;
             /// </summary>
             public static string Oracle(string dsn = "localhost:1521/XE", string user = "USER", string password = "PASS")
@@ -78,7 +78,7 @@ namespace OpenPOS.DataLayer
 
             /// <summary>
             /// ODBC
-            /// Driver={nombre driver};Server=servidor;Database=base;Uid=usuario;Pwd=clave;
+            Driver={nombre driver};Server=servidor;Database=base;Uid=usuario;Pwd=clave;
             /// </summary>
             public static string ODBC(string driver, string server = "", string database = "", string user = "", string password = "")
             {

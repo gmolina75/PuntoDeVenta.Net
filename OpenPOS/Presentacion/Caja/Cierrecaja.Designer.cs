@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.CAJA
+namespace OpenPOS.Presentacion.CAJA
 {
     partial class Cierrecaja
     {

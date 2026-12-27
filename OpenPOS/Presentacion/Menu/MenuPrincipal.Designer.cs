@@ -1,4 +1,4 @@
-﻿
+
 namespace OpenPOS.Presentacion.Menu
 {
     partial class MenuPrincipal

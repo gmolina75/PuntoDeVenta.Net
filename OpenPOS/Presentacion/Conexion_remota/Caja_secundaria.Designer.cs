@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Conexion_remota
+namespace OpenPOS.Presentacion.Conexion_remota
 {
     partial class Caja_secundaria
     {

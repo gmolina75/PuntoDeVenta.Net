@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Asistenteinstalacion
+namespace OpenPOS.Presentacion.Asistenteinstalacion
 {
     partial class Opcionesprincipales
     {
@@ -249,7 +249,7 @@
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(473, 46);
             this.Label1.TabIndex = 605;
-            this.Label1.Text = "¿Esta Computadora es?";
+            this.Label1.Text = "�Esta Computadora es?";
             // 
             // Panel1
             // 

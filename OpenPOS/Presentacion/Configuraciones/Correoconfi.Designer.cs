@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Configuraciones
+namespace OpenPOS.Presentacion.Configuraciones
 {
     partial class Correoconfi
     {
@@ -104,7 +104,7 @@
             this.Label2.Name = "Label2";
             this.Label2.Size = new System.Drawing.Size(134, 18);
             this.Label2.TabIndex = 608;
-            this.Label2.Text = "Ingrese contraseña";
+            this.Label2.Text = "Ingrese contrase�a";
             // 
             // MenuStrip15
             // 
@@ -131,7 +131,7 @@
             this.tver.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.tver.Name = "tver";
             this.tver.Size = new System.Drawing.Size(28, 24);
-            this.tver.ToolTipText = "Ver contraseña";
+            this.tver.ToolTipText = "Ver contrase�a";
             // 
             // tocultar
             // 
@@ -142,7 +142,7 @@
             this.tocultar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.tocultar.Name = "tocultar";
             this.tocultar.Size = new System.Drawing.Size(28, 24);
-            this.tocultar.ToolTipText = "Ocultar contraseña";
+            this.tocultar.ToolTipText = "Ocultar contrase�a";
             this.tocultar.Visible = false;
             // 
             // Panel5
@@ -183,7 +183,7 @@
             this.txtpass.PasswordChar = '*';
             this.txtpass.Size = new System.Drawing.Size(267, 17);
             this.txtpass.TabIndex = 604;
-            this.txtpass.Text = "Contraseña";
+            this.txtpass.Text = "Contrase�a";
             // 
             // PictureBox2
             // 
@@ -253,7 +253,7 @@
             this.Label7.Name = "Label7";
             this.Label7.Size = new System.Drawing.Size(323, 47);
             this.Label7.TabIndex = 610;
-            this.Label7.Text = "Te enseñamos Como";
+            this.Label7.Text = "Te ense�amos Como";
             this.Label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // Label5

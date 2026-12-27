@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.CAJA
+namespace OpenPOS.Presentacion.CAJA
 {
     partial class CierreTurno
     {
@@ -73,7 +73,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(249, 20);
             this.label2.TabIndex = 196;
-            this.label2.Text = "¿Cuanto de Efectivo hay en Caja?";
+            this.label2.Text = "�Cuanto de Efectivo hay en Caja?";
             // 
             // txthay
             // 

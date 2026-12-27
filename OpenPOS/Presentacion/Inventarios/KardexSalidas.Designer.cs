@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.INVENTARIOS_KARDEX
+namespace OpenPOS.Presentacion.INVENTARIOS_KARDEX
 {
     partial class KardexSalidas
     {

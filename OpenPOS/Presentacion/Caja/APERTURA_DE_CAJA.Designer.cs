@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.CAJA
+namespace OpenPOS.Presentacion.CAJA
 {
     partial class APERTURA_DE_CAJA
     {
@@ -149,7 +149,7 @@
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(317, 31);
             this.Label1.TabIndex = 511;
-            this.Label1.Text = "¿Efectivo inicial en Caja?";
+            this.Label1.Text = "�Efectivo inicial en Caja?";
             // 
             // APERTURA_DE_CAJA
             // 

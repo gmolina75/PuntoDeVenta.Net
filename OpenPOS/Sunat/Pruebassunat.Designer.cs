@@ -1,4 +1,4 @@
-﻿
+
 namespace OpenPOS.Sunat
 {
     partial class Pruebassunat

@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Ingresos_varios
+namespace OpenPOS.Presentacion.Ingresos_varios
 {
     partial class IngresosVarios
     {

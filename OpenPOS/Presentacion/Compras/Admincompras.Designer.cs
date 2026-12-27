@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Compras
+namespace OpenPOS.Presentacion.Compras
 {
     partial class Admincompras
     {

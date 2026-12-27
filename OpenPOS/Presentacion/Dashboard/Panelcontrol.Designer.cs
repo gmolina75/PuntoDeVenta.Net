@@ -1,4 +1,4 @@
-ï»¿namespace OpenPOS.Presentacion.Dashboard
+namespace OpenPOS.Presentacion.Dashboard
 {
     partial class Panelcontrol
     {
@@ -261,10 +261,10 @@
             this.Label32 = new System.Windows.Forms.Label();
             this.Panel2 = new System.Windows.Forms.Panel();
             this.chartGastosMes = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.chartGastosAÃ±o = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartGastosAño = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.Panel3 = new System.Windows.Forms.Panel();
             this.txtmes_gasto = new System.Windows.Forms.ComboBox();
-            this.txtaÃ±o_gasto = new System.Windows.Forms.ComboBox();
+            this.txtaño_gasto = new System.Windows.Forms.ComboBox();
             this.Label4 = new System.Windows.Forms.Label();
             this.Label3 = new System.Windows.Forms.Label();
             this.Panel24 = new System.Windows.Forms.Panel();
@@ -345,7 +345,7 @@
             this.MenuStrip6.SuspendLayout();
             this.Panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartGastosMes)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartGastosAÃ±o)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartGastosAño)).BeginInit();
             this.Panel24.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox17)).BeginInit();
@@ -2895,10 +2895,10 @@
             this.Panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(39)))), ((int)(((byte)(39)))));
             this.Panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.Panel2.Controls.Add(this.chartGastosMes);
-            this.Panel2.Controls.Add(this.chartGastosAÃ±o);
+            this.Panel2.Controls.Add(this.chartGastosAño);
             this.Panel2.Controls.Add(this.Panel3);
             this.Panel2.Controls.Add(this.txtmes_gasto);
-            this.Panel2.Controls.Add(this.txtaÃ±o_gasto);
+            this.Panel2.Controls.Add(this.txtaño_gasto);
             this.Panel2.Controls.Add(this.Label4);
             this.Panel2.Controls.Add(this.Label3);
             this.Panel2.Location = new System.Drawing.Point(5, 560);
@@ -2955,10 +2955,10 @@
             this.chartGastosMes.TabIndex = 614;
             this.chartGastosMes.Text = "chart1";
             // 
-            // chartGastosAÃ±o
+            // chartGastosAño
             // 
-            this.chartGastosAÃ±o.BackColor = System.Drawing.Color.Transparent;
-            this.chartGastosAÃ±o.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.TileFlipX;
+            this.chartGastosAño.BackColor = System.Drawing.Color.Transparent;
+            this.chartGastosAño.BackImageWrapMode = System.Windows.Forms.DataVisualization.Charting.ChartImageWrapMode.TileFlipX;
             chartArea4.AxisX.LabelStyle.ForeColor = System.Drawing.Color.White;
             chartArea4.AxisX.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             chartArea4.AxisX.MajorGrid.LineColor = System.Drawing.Color.DimGray;
@@ -2974,13 +2974,13 @@
             chartArea4.AxisY.MinorTickMark.Size = 0F;
             chartArea4.BackColor = System.Drawing.Color.Transparent;
             chartArea4.Name = "ChartArea1";
-            this.chartGastosAÃ±o.ChartAreas.Add(chartArea4);
+            this.chartGastosAño.ChartAreas.Add(chartArea4);
             legend4.BackColor = System.Drawing.Color.Transparent;
             legend4.ForeColor = System.Drawing.Color.White;
             legend4.Name = "Legend1";
-            this.chartGastosAÃ±o.Legends.Add(legend4);
-            this.chartGastosAÃ±o.Location = new System.Drawing.Point(13, 52);
-            this.chartGastosAÃ±o.Name = "chartGastosAÃ±o";
+            this.chartGastosAño.Legends.Add(legend4);
+            this.chartGastosAño.Location = new System.Drawing.Point(13, 52);
+            this.chartGastosAño.Name = "chartGastosAño";
             series4.BackSecondaryColor = System.Drawing.Color.Transparent;
             series4.BorderColor = System.Drawing.Color.Transparent;
             series4.ChartArea = "ChartArea1";
@@ -2999,10 +2999,10 @@
             series4.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.Yes;
             series4.SmartLabelStyle.CalloutLineAnchorCapStyle = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.Diamond;
             series4.SmartLabelStyle.CalloutLineColor = System.Drawing.Color.Red;
-            this.chartGastosAÃ±o.Series.Add(series4);
-            this.chartGastosAÃ±o.Size = new System.Drawing.Size(481, 175);
-            this.chartGastosAÃ±o.TabIndex = 613;
-            this.chartGastosAÃ±o.Text = "chart1";
+            this.chartGastosAño.Series.Add(series4);
+            this.chartGastosAño.Size = new System.Drawing.Size(481, 175);
+            this.chartGastosAño.TabIndex = 613;
+            this.chartGastosAño.Text = "chart1";
             // 
             // Panel3
             // 
@@ -3024,17 +3024,17 @@
             this.txtmes_gasto.TabIndex = 534;
             this.txtmes_gasto.SelectedIndexChanged += new System.EventHandler(this.txtmes_gasto_SelectedIndexChanged);
             // 
-            // txtaÃ±o_gasto
+            // txtaño_gasto
             // 
-            this.txtaÃ±o_gasto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.txtaÃ±o_gasto.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.txtaÃ±o_gasto.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
-            this.txtaÃ±o_gasto.FormattingEnabled = true;
-            this.txtaÃ±o_gasto.Location = new System.Drawing.Point(241, 17);
-            this.txtaÃ±o_gasto.Name = "txtaÃ±o_gasto";
-            this.txtaÃ±o_gasto.Size = new System.Drawing.Size(86, 26);
-            this.txtaÃ±o_gasto.TabIndex = 534;
-            this.txtaÃ±o_gasto.SelectedIndexChanged += new System.EventHandler(this.txtaÃ±o_gasto_SelectedIndexChanged);
+            this.txtaño_gasto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.txtaño_gasto.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.txtaño_gasto.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.txtaño_gasto.FormattingEnabled = true;
+            this.txtaño_gasto.Location = new System.Drawing.Point(241, 17);
+            this.txtaño_gasto.Name = "txtaño_gasto";
+            this.txtaño_gasto.Size = new System.Drawing.Size(86, 26);
+            this.txtaño_gasto.TabIndex = 534;
+            this.txtaño_gasto.SelectedIndexChanged += new System.EventHandler(this.txtaño_gasto_SelectedIndexChanged);
             // 
             // Label4
             // 
@@ -3045,7 +3045,7 @@
             this.Label4.Name = "Label4";
             this.Label4.Size = new System.Drawing.Size(201, 18);
             this.Label4.TabIndex = 415;
-            this.Label4.Text = "Â¿Deseas saber en que mes?:";
+            this.Label4.Text = "¿Deseas saber en que mes?:";
             // 
             // Label3
             // 
@@ -3056,7 +3056,7 @@
             this.Label3.Name = "Label3";
             this.Label3.Size = new System.Drawing.Size(220, 18);
             this.Label3.TabIndex = 415;
-            this.Label3.Text = "En que Gastaste mas en el AÃ±o:";
+            this.Label3.Text = "En que Gastaste mas en el Año:";
             // 
             // Panel24
             // 
@@ -3091,7 +3091,7 @@
             this.Label28.Name = "Label28";
             this.Label28.Size = new System.Drawing.Size(186, 30);
             this.Label28.TabIndex = 1;
-            this.Label28.Text = "NÂ° PRODUCTOS";
+            this.Label28.Text = "N° PRODUCTOS";
             this.Label28.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // LinkLabel11
@@ -3362,7 +3362,7 @@
             this.Label24.Name = "Label24";
             this.Label24.Size = new System.Drawing.Size(186, 30);
             this.Label24.TabIndex = 1;
-            this.Label24.Text = "NÂ° CLIENTES";
+            this.Label24.Text = "N° CLIENTES";
             this.Label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // LinkLabel10
@@ -3495,7 +3495,7 @@
             this.Panel2.ResumeLayout(false);
             this.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartGastosMes)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartGastosAÃ±o)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartGastosAño)).EndInit();
             this.Panel24.ResumeLayout(false);
             this.Panel24.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox6)).EndInit();
@@ -3715,7 +3715,7 @@
         internal System.Windows.Forms.Panel Panel2;
         internal System.Windows.Forms.Panel Panel3;
         internal System.Windows.Forms.ComboBox txtmes_gasto;
-        internal System.Windows.Forms.ComboBox txtaÃ±o_gasto;
+        internal System.Windows.Forms.ComboBox txtaño_gasto;
         internal System.Windows.Forms.Label Label4;
         internal System.Windows.Forms.Label Label3;
         internal System.Windows.Forms.Panel Panel24;
@@ -3753,7 +3753,7 @@
         internal System.Windows.Forms.OpenFileDialog dlg;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartVentas;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartProductos;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartGastosAÃ±o;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartGastosAño;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartGastosMes;
     }
 }

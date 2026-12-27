@@ -55,7 +55,7 @@ namespace OpenPOS.Servicios.Pasarelas
                 {
                     ["amount"] = (int)(amount * 100), // Stripe usa centavos
                     ["currency"] = currency.ToLower() == "mxn" ? "mxn" : "usd",
-                    ["source"] => new Dictionary<string, object>
+                    ["source"] = new Dictionary<string, object>
                     {
                         ["number"] = cardNumber,
                         ["exp_month"] = expiry.Split('/')[0],

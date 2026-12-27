@@ -10,8 +10,8 @@ using OpenPOS.Logging;
 namespace OpenPOS.Servicios.WebApi
 {
     /// <summary>
-    * Modelos para pedidos recibidos desde la web (e-commerce, tienda online, etc.)
-    * </summary>
+    /// Modelos para pedidos recibidos desde la web (e-commerce, tienda online, etc.)
+    /// </summary>
     public class WebOrderRequest
     {
         public string OrderNumber { get; set; }
@@ -46,9 +46,9 @@ namespace OpenPOS.Servicios.WebApi
     }
 
     /// <summary>
-    * Servicio para recibir y procesar pedidos desde la web mediante API REST.
-    * Actúa como consumidor de pedidos desde tiendas online, e-commerce, etc.
-    * </summary>
+    /// Servicio para recibir y procesar pedidos desde la web mediante API REST.
+    /// Actúa como consumidor de pedidos desde tiendas online, e-commerce, etc.
+    /// </summary>
     public class WebOrderService
     {
         private readonly HttpListener _listener;
@@ -67,8 +67,8 @@ namespace OpenPOS.Servicios.WebApi
         }
 
         /// <summary>
-        * Inicia el servidor API para recibir pedidos web
-        * </summary>
+        /// Inicia el servidor API para recibir pedidos web
+        /// </summary>
         public void Start()
         {
             try
@@ -85,8 +85,8 @@ namespace OpenPOS.Servicios.WebApi
         }
 
         /// <summary>
-        * Detiene el servidor API
-        * </summary>
+        /// Detiene el servidor API
+        /// </summary>
         public void Stop()
         {
             _isRunning = false;
@@ -213,8 +213,8 @@ namespace OpenPOS.Servicios.WebApi
         }
 
         /// <summary>
-        * Obtiene los pedidos pendientes recibidos desde la web
-        * </summary>
+        /// Obtiene los pedidos pendientes recibidos desde la web
+        /// </summary>
         public List<WebOrderRequest> ObtenerPedidosPendientes()
         {
             lock (_lock)
@@ -226,8 +226,8 @@ namespace OpenPOS.Servicios.WebApi
         }
 
         /// <summary>
-        * Verifica si el servidor está corriendo
-        * </summary>
+        /// Verifica si el servidor está corriendo
+        /// </summary>
         public bool IsRunning => _isRunning;
     }
 }

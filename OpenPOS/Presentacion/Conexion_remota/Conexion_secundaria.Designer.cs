@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Conexion_remota
+namespace OpenPOS.Presentacion.Conexion_remota
 {
     partial class Conexion_secundaria
     {
@@ -179,7 +179,7 @@
             this.Label7.Name = "Label7";
             this.Label7.Size = new System.Drawing.Size(103, 20);
             this.Label7.TabIndex = 639;
-            this.Label7.Text = "Contraseña:";
+            this.Label7.Text = "Contrase�a:";
             // 
             // Conexion_secundaria
             // 

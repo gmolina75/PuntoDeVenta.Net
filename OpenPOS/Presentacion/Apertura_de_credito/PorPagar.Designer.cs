@@ -1,4 +1,4 @@
-﻿namespace OpenPOS.Presentacion.Apertura_de_credito
+namespace OpenPOS.Presentacion.Apertura_de_credito
 {
     partial class PorPagar
     {

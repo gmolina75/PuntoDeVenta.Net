@@ -213,8 +213,8 @@ namespace OpenPOS.Presentacion.Restaurante
     }
 
     /// <summary>
-    * Panel individual de comanda de cocina
-    * </summary>
+    /// Panel individual de comanda de cocina
+    /// </summary>
     public class PanelComanda : Panel
     {
         public string Numero { get; set; }

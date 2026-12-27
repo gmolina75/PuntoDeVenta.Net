@@ -1,4 +1,4 @@
-Ôªøusing System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -87,13 +87,13 @@ namespace OpenPOS.Presentacion.Configuraciones
         }
 
         /// <summary>
-        /// Valida que el nombre de base de datos contenga solo caracteres seguros (letras, n√∫meros, guiones y guiones bajos).
+        /// Valida que el nombre de base de datos contenga solo caracteres seguros (letras, n˙meros, guiones y guiones bajos).
         /// </summary>
         private static bool EsNombreBaseDeDatosValido(string nombre)
         {
             if (string.IsNullOrWhiteSpace(nombre))
                 return false;
-            // Solo letras, n√∫meros, guiones bajos y guiones normales
+            // Solo letras, n˙meros, guiones bajos y guiones normales
             return Regex.IsMatch(nombre, @"^[a-zA-Z0-9_-]+$");
         }
 
@@ -114,7 +114,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             if (!EsNombreBaseDeDatosValido(Base_De_datos))
             {
                 this.Invoke((MethodInvoker)delegate {
-                    MessageBox.Show($"Nombre de base de datos inv√°lido: {Base_De_datos}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Nombre de base de datos inv·lido: {Base_De_datos}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     acaba = false;
                     Pcargando.Visible = false;
                 });
@@ -126,7 +126,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             if (string.IsNullOrEmpty(rutaSegura))
             {
                 this.Invoke((MethodInvoker)delegate {
-                    MessageBox.Show("Ruta de respaldo inv√°lida", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ruta de respaldo inv·lida", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     acaba = false;
                     Pcargando.Visible = false;
                 });
@@ -165,7 +165,7 @@ namespace OpenPOS.Presentacion.Configuraciones
             {
                 string v_nombre_respaldo = Base_De_datos + ".bak";
                 CONEXIONMAESTRA.abrir();
-                // Usar par√°metros para la ruta y validar el nombre de BD
+                // Usar par·metros para la ruta y validar el nombre de BD
                 string nombreDbSeguro = SqlScriptRunner.IdentificadorSeguro(Base_De_datos);
                 string backupPath = System.IO.Path.Combine(SubCarpeta, v_nombre_respaldo);
                 SqlCommand cmd = new SqlCommand($"BACKUP DATABASE [{nombreDbSeguro}] TO DISK = @ruta", CONEXIONMAESTRA.conectar);

@@ -1,4 +1,4 @@
-﻿namespace RestCsharp.Presentacion.Configuraciones
+namespace RestCsharp.Presentacion.Configuraciones
 {
     partial class Usuariosconfig
     {
@@ -60,7 +60,7 @@
             this.Label11 = new System.Windows.Forms.Label();
             this.cbxRol = new System.Windows.Forms.ComboBox();
             this.txtcorreo = new System.Windows.Forms.TextBox();
-            this.txtcontraseña = new System.Windows.Forms.TextBox();
+            this.txtcontrase�a = new System.Windows.Forms.TextBox();
             this.txtusuario = new System.Windows.Forms.TextBox();
             this.txtnombre = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -179,7 +179,7 @@
             this.panelregistro.Controls.Add(this.Label11);
             this.panelregistro.Controls.Add(this.cbxRol);
             this.panelregistro.Controls.Add(this.txtcorreo);
-            this.panelregistro.Controls.Add(this.txtcontraseña);
+            this.panelregistro.Controls.Add(this.txtcontrase�a);
             this.panelregistro.Controls.Add(this.txtusuario);
             this.panelregistro.Controls.Add(this.txtnombre);
             this.panelregistro.Controls.Add(this.label6);
@@ -514,14 +514,14 @@
             this.txtcorreo.Size = new System.Drawing.Size(276, 26);
             this.txtcorreo.TabIndex = 1;
             // 
-            // txtcontraseña
+            // txtcontrase�a
             // 
-            this.txtcontraseña.Location = new System.Drawing.Point(170, 100);
-            this.txtcontraseña.MaxLength = 6;
-            this.txtcontraseña.Name = "txtcontraseña";
-            this.txtcontraseña.Size = new System.Drawing.Size(134, 26);
-            this.txtcontraseña.TabIndex = 1;
-            this.txtcontraseña.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtcontraseña_KeyPress);
+            this.txtcontrase�a.Location = new System.Drawing.Point(170, 100);
+            this.txtcontrase�a.MaxLength = 6;
+            this.txtcontrase�a.Name = "txtcontrase�a";
+            this.txtcontrase�a.Size = new System.Drawing.Size(134, 26);
+            this.txtcontrase�a.TabIndex = 1;
+            this.txtcontrase�a.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtcontrase�a_KeyPress);
             // 
             // txtusuario
             // 
@@ -582,7 +582,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(96, 20);
             this.label4.TabIndex = 0;
-            this.label4.Text = "Contraseña:";
+            this.label4.Text = "Contrase�a:";
             // 
             // label2
             // 
@@ -707,7 +707,7 @@
         internal System.Windows.Forms.Label Label11;
         private System.Windows.Forms.ComboBox cbxRol;
         private System.Windows.Forms.TextBox txtcorreo;
-        private System.Windows.Forms.TextBox txtcontraseña;
+        private System.Windows.Forms.TextBox txtcontrase�a;
         private System.Windows.Forms.TextBox txtusuario;
         private System.Windows.Forms.TextBox txtnombre;
         private System.Windows.Forms.Panel panel5;

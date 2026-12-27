@@ -1,4 +1,4 @@
-ï»¿namespace OpenPOS.Presentacion.Asistenteinstalacion
+namespace OpenPOS.Presentacion.Asistenteinstalacion
 {
     partial class Registroempresa
     {
@@ -175,7 +175,7 @@
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(402, 20);
             this.Label1.TabIndex = 342;
-            this.Label1.Text = "Â¿Como Buscaras tus Productos Con Frecuencia?";
+            this.Label1.Text = "¿Como Buscaras tus Productos Con Frecuencia?";
             // 
             // Panel12
             // 
@@ -580,7 +580,7 @@
             this.lblvendesconimpuestos.Name = "lblvendesconimpuestos";
             this.lblvendesconimpuestos.Size = new System.Drawing.Size(191, 20);
             this.lblvendesconimpuestos.TabIndex = 342;
-            this.lblvendesconimpuestos.Text = "Â¿Vendes con Impuestos?";
+            this.lblvendesconimpuestos.Text = "¿Vendes con Impuestos?";
             // 
             // datalistado_empresas_nuevas
             // 
@@ -704,7 +704,7 @@
             this.txtmoneda.IntegralHeight = false;
             this.txtmoneda.Items.AddRange(new object[] {
             "$",
-            "â‚¡",
+            "¢",
             "Q",
             "L",
             "C$",
@@ -717,11 +717,11 @@
             "$",
             "$",
             "$",
-            "â‚²",
+            "?",
             "S/.",
             "$",
             "Bs F",
-            "â‚¬"});
+            "€"});
             this.txtmoneda.Location = new System.Drawing.Point(219, 67);
             this.txtmoneda.Name = "txtmoneda";
             this.txtmoneda.Size = new System.Drawing.Size(83, 28);
@@ -1156,7 +1156,7 @@
             this.txtidpresentacion.Name = "txtidpresentacion";
             this.txtidpresentacion.Size = new System.Drawing.Size(148, 13);
             this.txtidpresentacion.TabIndex = 529;
-            this.txtidpresentacion.Text = "Describa la presentaciÃ²n";
+            this.txtidpresentacion.Text = "Describa la presentaciòn";
             this.txtidpresentacion.Visible = false;
             // 
             // Label5
@@ -1212,7 +1212,7 @@
             this.Label11.Name = "Label11";
             this.Label11.Size = new System.Drawing.Size(148, 13);
             this.Label11.TabIndex = 529;
-            this.Label11.Text = "Describa la presentaciÃ²n";
+            this.Label11.Text = "Describa la presentaciòn";
             this.Label11.Visible = false;
             // 
             // txtcontador
