@@ -524,6 +524,9 @@
     <Compile Include="Servicios\Pasarelas\StripeService.cs" />
     <Compile Include="Servicios\Pasarelas\MercadoPagoService.cs" />
     <Compile Include="Servicios\Pasarelas\PaymentHub.cs" />
+    <Compile Include="Servicios\WebApi\WebOrderService.cs" />
+    <Compile Include="Presentacion\Restaurante\PanelCocina.cs" />
+    <Compile Include="Presentacion\Restaurante\PanelCocina.Designer.cs" />
     <Compile Include="Presentacion\Reportes\ReportesKardex\REPORTES_DE_INVENTARIOS_todos\FormMovimientosBuscar.cs">
       <SubType>Form</SubType>
     </Compile>

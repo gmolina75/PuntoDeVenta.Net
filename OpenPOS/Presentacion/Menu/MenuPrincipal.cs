@@ -76,7 +76,7 @@ namespace OpenPOS.Presentacion.Menu
         private void DibujarBotones()
         {
             panelbotones.Controls.Clear();
-            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control", "Tema", "Lavanderías", "Pizzerías", "Tiendas Ropa", "Agencias Viaje", "Asesores" };
+            var botones = new string[] { "Vender", "Mesas", "Hotel", "Farmacia", "Minimarket", "Bolera", "Boleteria", "Fidelización", "SUNAT", "Configuraciones", "Reportes", "Inventarios", "Panel control", "Tema", "Lavanderías", "Pizzerías", "Tiendas Ropa", "Agencias Viaje", "Asesores", "Visor Cocina" };
 
             foreach (string boton in botones)
             {
@@ -192,6 +192,10 @@ namespace OpenPOS.Presentacion.Menu
             else if (texto == "Asesores")
             {
                 Asesores();
+            }
+            else if (texto == "Visor Cocina")
+            {
+                VisorCocina();
             }
         }
 
@@ -353,6 +357,13 @@ namespace OpenPOS.Presentacion.Menu
         {
             panelVisor.Controls.Clear();
             var ctl = new MenuConfig();
+            ctl.Dock = DockStyle.Fill;
+            panelVisor.Controls.Add(ctl);
+        }
+        private void VisorCocina()
+        {
+            panelVisor.Controls.Clear();
+            var ctl = new OpenPOS.Presentacion.Restaurante.PanelCocina();
             ctl.Dock = DockStyle.Fill;
             panelVisor.Controls.Add(ctl);
         }
